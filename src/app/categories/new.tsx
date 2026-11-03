@@ -1,6 +1,7 @@
 import { Stack, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
+import { FormSheetHeader } from '@/components/form-sheet-header';
 import { CategoryForm } from '@/components/category-form';
 import { Screen } from '@/components/screen';
 import { useCreateCategory } from '@/lib/categories';
@@ -17,12 +18,20 @@ export default function NewCategoryScreen() {
         options={{
           title: 'New category',
           presentation: 'formSheet',
-          sheetAllowedDetents: [0.75],
+          headerShown: false,
+          sheetAllowedDetents: [0.8],
           sheetGrabberVisible: true,
         }}
       />
       <Screen scroll>
         <View style={styles.container}>
+          <FormSheetHeader
+            eyebrow="NEW"
+            title="Category"
+            subtitle="Group your movements by type."
+            icon="category"
+            onClose={back}
+          />
           <CategoryForm
             submitLabel="Create"
             submitting={createCategory.isPending}

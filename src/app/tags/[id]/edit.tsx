@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { ErrorState } from '@/components/error-state';
 import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
+import { FormSheetHeader } from '@/components/form-sheet-header';
 import { TagForm } from '@/components/tag-form';
 import { confirmDestructive } from '@/lib/confirm';
 import { useDeleteTag, useEditTag, useTag } from '@/lib/tags';
@@ -31,12 +32,20 @@ export default function EditTagScreen() {
         options={{
           title: 'Edit tag',
           presentation: 'formSheet',
-          sheetAllowedDetents: [0.6],
+          headerShown: false,
+          sheetAllowedDetents: [0.7],
           sheetGrabberVisible: true,
         }}
       />
       <Screen scroll>
         <View style={styles.container}>
+          <FormSheetHeader
+            eyebrow="EDIT"
+            title="Tag"
+            subtitle="Update the name or description."
+            icon="tag"
+            onClose={back}
+          />
           {tag.isLoading ? (
             <Spinner />
           ) : tag.isError || tag.data == null ? (

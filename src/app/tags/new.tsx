@@ -2,6 +2,7 @@ import { Stack, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
+import { FormSheetHeader } from '@/components/form-sheet-header';
 import { TagForm } from '@/components/tag-form';
 import { useCreateTag } from '@/lib/tags';
 import { spacing } from '@/theme';
@@ -17,12 +18,20 @@ export default function NewTagScreen() {
         options={{
           title: 'New tag',
           presentation: 'formSheet',
-          sheetAllowedDetents: [0.6],
+          headerShown: false,
+          sheetAllowedDetents: [0.7],
           sheetGrabberVisible: true,
         }}
       />
       <Screen scroll>
         <View style={styles.container}>
+          <FormSheetHeader
+            eyebrow="NEW"
+            title="Tag"
+            subtitle="Label movements for easier filtering."
+            icon="tag"
+            onClose={back}
+          />
           <TagForm
             submitLabel="Create"
             submitting={createTag.isPending}

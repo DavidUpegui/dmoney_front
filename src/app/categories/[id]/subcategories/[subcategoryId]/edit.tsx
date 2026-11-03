@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { ErrorState } from '@/components/error-state';
 import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
+import { FormSheetHeader } from '@/components/form-sheet-header';
 import { SubcategoryForm } from '@/components/subcategory-form';
 import {
   useCategory,
@@ -45,12 +46,20 @@ export default function EditSubcategoryScreen() {
         options={{
           title: 'Edit subcategory',
           presentation: 'formSheet',
-          sheetAllowedDetents: [0.6],
+          headerShown: false,
+          sheetAllowedDetents: [0.7],
           sheetGrabberVisible: true,
         }}
       />
       <Screen scroll>
         <View style={styles.container}>
+          <FormSheetHeader
+            eyebrow="EDIT"
+            title="Subcategory"
+            subtitle="Update its details or appearance."
+            icon="list"
+            onClose={back}
+          />
           {subcategories.isLoading ? (
             <Spinner />
           ) : subcategories.isError || subcategory == null ? (

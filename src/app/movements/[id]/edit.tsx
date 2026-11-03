@@ -2,6 +2,7 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { ErrorState } from '@/components/error-state';
+import { FormSheetHeader } from '@/components/form-sheet-header';
 import { MovementForm } from '@/components/movement-form';
 import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
@@ -31,12 +32,20 @@ export default function EditMovementScreen() {
         options={{
           title: 'Edit movement',
           presentation: 'formSheet',
+          headerShown: false,
           sheetAllowedDetents: [0.9],
           sheetGrabberVisible: true,
         }}
       />
       <Screen scroll>
         <View style={styles.container}>
+          <FormSheetHeader
+            eyebrow="EDIT"
+            title="Movement"
+            subtitle="Update the details or remove it."
+            icon="wallet"
+            onClose={back}
+          />
           {movement.isLoading ? (
             <Spinner />
           ) : movement.isError || movement.data == null ? (

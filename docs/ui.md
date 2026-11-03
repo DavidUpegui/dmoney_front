@@ -25,6 +25,7 @@ covered, stop and add it here; never invent a value or a component.
 - `src/components/category-icon.tsx` — the curated Lucide catalog and the
   renderer for icons chosen by the user on categories and subcategories.
 - `src/components/fab.tsx` — the floating primary create action.
+- `src/components/form-sheet-header.tsx` — the editorial hero used by form sheets.
 - `src/lib/category-colors.ts` — the 12-token category palette (light/dark) and
   its resolution rules.
 - `src/app/dev/ui.tsx` — the gallery. Dev only; Settings → Development → UI kit.
@@ -260,7 +261,7 @@ not from more sizes. Never go below 12, except the platform tab bar.
   beyond tint. Web tabs use 11/16 600.
 
 ### Sheet
-- Native form sheet; native grabber. Title `title` in Display.
+- Native form sheet; native grabber. The in-sheet hero carries the title.
 - Primary action pinned above the bottom safe area, full width, 52.
 - Cancel 36 high with 44 hit area, in the header or as a secondary action.
 - Action bar `surface` with a 1 px top `hairline`. Keyboard-safe scroll.
@@ -270,6 +271,16 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - The backdrop fades in/out (ease-out on open, ease-in on close) while only the
   panel slides up. The backdrop itself never slides; no curtain effect.
 - No custom blurred header inside the sheet.
+
+### Form sheet header
+- Editorial hero at the top of every form sheet: 44 px icon tile
+  (`primarySurface` + `primary`), eyebrow `label` in `primary` (`NEW`/`EDIT`),
+  title `largeTitle`, subtitle `subhead` in `inkSecondary`, and a 44 px close
+  button on the right.
+- The native navigation title is hidden; keep the sheet grabber and swipe to
+  dismiss. Keep the hero inside the scroll content, with 12 px before the form.
+- Icons: `wallet` for movements, `category` for categories, `list` for
+  subcategories, `tag` for tags.
 
 ### Icon
 - Lucide outline, 2 px stroke, sizes 16 / 18 / 20 / 24 / 40.
@@ -293,9 +304,9 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - **List screen**: header → optional summary (screen-specific) → search/filter →
   list sections → FAB → tab bar. Day label `label`; day net in a pill
   (income/outcome tint); rows in a `ListGroup`.
-- **Form sheet**: title → type selector → amount hero → classification →
-  details → tags → pinned primary action. No account, avatar or invented
-  metadata.
+- **Form sheet**: editorial hero (icon, eyebrow, title, subtitle, close) → type
+  selector → amount hero → classification → details → tags → pinned primary
+  action. No account, avatar or invented metadata.
 - **Detail**: header → summary section → actions → related list.
 - One accent per screen. The amount being typed stays `ink`; semantic color is
   for recorded money, not for the input.
@@ -373,7 +384,8 @@ Sheets fade the backdrop and slide only the panel. The icon grid uses five
 flexible columns across the width, and the default/inherit row previews the
 target appearance. “No color” is a real state: neutral glyph, neutral tile, no
 teal fallback. Primary creation moved from the header to a floating `+` above
-the tab bar on the three list screens.
+the tab bar on the three list screens. Form sheets now carry an editorial hero
+(icon, eyebrow, large title, subtitle and close) instead of the native title.
 
 **2026-11-01 — probe v2.** Four palettes, five fonts, three surface models, two
 densities, two money treatments and three dark canvases, compared at 390 px in

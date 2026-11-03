@@ -2,6 +2,7 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
+import { FormSheetHeader } from '@/components/form-sheet-header';
 import { SubcategoryForm } from '@/components/subcategory-form';
 import { useCategory, useCreateSubcategory } from '@/lib/categories';
 import { spacing } from '@/theme';
@@ -19,12 +20,24 @@ export default function NewSubcategoryScreen() {
         options={{
           title: 'New subcategory',
           presentation: 'formSheet',
-          sheetAllowedDetents: [0.6],
+          headerShown: false,
+          sheetAllowedDetents: [0.7],
           sheetGrabberVisible: true,
         }}
       />
       <Screen scroll>
         <View style={styles.container}>
+          <FormSheetHeader
+            eyebrow="NEW"
+            title="Subcategory"
+            subtitle={
+              category.data?.name != null
+                ? `Inside ${category.data.name}.`
+                : 'Add it inside this category.'
+            }
+            icon="list"
+            onClose={back}
+          />
           <SubcategoryForm
             inheritedIcon={category.data?.icon ?? null}
             inheritedColor={category.data?.color ?? null}
