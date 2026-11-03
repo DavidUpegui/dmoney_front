@@ -1,9 +1,9 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
 import { FormSheetHeader } from '@/components/form-sheet-header';
+import { FormSheetTopRule } from '@/components/form-sheet-top-rule';
 import { SubcategoryForm } from '@/components/subcategory-form';
 import { useCategory, useCreateSubcategory } from '@/lib/categories';
 import { spacing } from '@/theme';
@@ -14,7 +14,6 @@ export default function NewSubcategoryScreen() {
   const { back } = useRouter();
   const category = useCategory(id);
   const createSubcategory = useCreateSubcategory();
-  const [atTop, setAtTop] = useState(true);
 
   return (
     <>
@@ -24,11 +23,11 @@ export default function NewSubcategoryScreen() {
           presentation: 'formSheet',
           headerShown: false,
           sheetAllowedDetents: [0.7],
-          sheetGrabberVisible: true,
-          gestureEnabled: atTop,
+          sheetGrabberVisible: false,
+          gestureEnabled: false,
         }}
       />
-      <Screen scroll onScrollTopChange={setAtTop}>
+      <Screen scroll header={<FormSheetTopRule />}>
         <View style={styles.container}>
           <FormSheetHeader
             eyebrow="NEW"

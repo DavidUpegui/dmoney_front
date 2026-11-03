@@ -1,8 +1,8 @@
 import { Stack, useRouter } from 'expo-router';
-import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { FormSheetHeader } from '@/components/form-sheet-header';
+import { FormSheetTopRule } from '@/components/form-sheet-top-rule';
 import { MovementForm } from '@/components/movement-form';
 import { Screen } from '@/components/screen';
 import { useCreateMovement } from '@/lib/movements';
@@ -12,7 +12,6 @@ import { errorMessage } from '@/utils/error-message';
 export default function NewMovementScreen() {
   const { back } = useRouter();
   const createMovement = useCreateMovement();
-  const [atTop, setAtTop] = useState(true);
 
   return (
     <>
@@ -22,11 +21,11 @@ export default function NewMovementScreen() {
           presentation: 'formSheet',
           headerShown: false,
           sheetAllowedDetents: [0.9],
-          sheetGrabberVisible: true,
-          gestureEnabled: atTop,
+          sheetGrabberVisible: false,
+          gestureEnabled: false,
         }}
       />
-      <Screen scroll onScrollTopChange={setAtTop}>
+      <Screen scroll header={<FormSheetTopRule />}>
         <View style={styles.container}>
           <FormSheetHeader
             eyebrow="NEW"

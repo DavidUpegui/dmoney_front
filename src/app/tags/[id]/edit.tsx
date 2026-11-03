@@ -1,11 +1,11 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ErrorState } from '@/components/error-state';
 import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
 import { FormSheetHeader } from '@/components/form-sheet-header';
+import { FormSheetTopRule } from '@/components/form-sheet-top-rule';
 import { TagForm } from '@/components/tag-form';
 import { confirmDestructive } from '@/lib/confirm';
 import { useDeleteTag, useEditTag, useTag } from '@/lib/tags';
@@ -18,7 +18,6 @@ export default function EditTagScreen() {
   const tag = useTag(id);
   const editTag = useEditTag();
   const deleteTag = useDeleteTag();
-  const [atTop, setAtTop] = useState(true);
 
   const onDelete = () => {
     confirmDestructive({
@@ -36,11 +35,11 @@ export default function EditTagScreen() {
           presentation: 'formSheet',
           headerShown: false,
           sheetAllowedDetents: [0.7],
-          sheetGrabberVisible: true,
-          gestureEnabled: atTop,
+          sheetGrabberVisible: false,
+          gestureEnabled: false,
         }}
       />
-      <Screen scroll onScrollTopChange={setAtTop}>
+      <Screen scroll header={<FormSheetTopRule />}>
         <View style={styles.container}>
           <FormSheetHeader
             eyebrow="EDIT"

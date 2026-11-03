@@ -1,11 +1,11 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ErrorState } from '@/components/error-state';
 import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
 import { FormSheetHeader } from '@/components/form-sheet-header';
+import { FormSheetTopRule } from '@/components/form-sheet-top-rule';
 import { SubcategoryForm } from '@/components/subcategory-form';
 import {
   useCategory,
@@ -24,7 +24,6 @@ export default function EditSubcategoryScreen() {
   const subcategories = useSubcategories(id);
   const editSubcategory = useEditSubcategory();
   const deleteSubcategory = useDeleteSubcategory();
-  const [atTop, setAtTop] = useState(true);
 
   const subcategory = (subcategories.data ?? []).find(
     (item) => item.subcategoryId === subcategoryId,
@@ -50,11 +49,11 @@ export default function EditSubcategoryScreen() {
           presentation: 'formSheet',
           headerShown: false,
           sheetAllowedDetents: [0.7],
-          sheetGrabberVisible: true,
-          gestureEnabled: atTop,
+          sheetGrabberVisible: false,
+          gestureEnabled: false,
         }}
       />
-      <Screen scroll onScrollTopChange={setAtTop}>
+      <Screen scroll header={<FormSheetTopRule />}>
         <View style={styles.container}>
           <FormSheetHeader
             eyebrow="EDIT"

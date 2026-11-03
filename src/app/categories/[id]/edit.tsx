@@ -1,8 +1,8 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { FormSheetHeader } from '@/components/form-sheet-header';
+import { FormSheetTopRule } from '@/components/form-sheet-top-rule';
 import { CategoryForm } from '@/components/category-form';
 import { ErrorState } from '@/components/error-state';
 import { Screen } from '@/components/screen';
@@ -16,7 +16,6 @@ export default function EditCategoryScreen() {
   const { back } = useRouter();
   const category = useCategory(id);
   const editCategory = useEditCategory();
-  const [atTop, setAtTop] = useState(true);
 
   return (
     <>
@@ -26,11 +25,11 @@ export default function EditCategoryScreen() {
           presentation: 'formSheet',
           headerShown: false,
           sheetAllowedDetents: [0.8],
-          sheetGrabberVisible: true,
-          gestureEnabled: atTop,
+          sheetGrabberVisible: false,
+          gestureEnabled: false,
         }}
       />
-      <Screen scroll onScrollTopChange={setAtTop}>
+      <Screen scroll header={<FormSheetTopRule />}>
         <View style={styles.container}>
           <FormSheetHeader
             eyebrow="EDIT"

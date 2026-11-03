@@ -1,9 +1,9 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ErrorState } from '@/components/error-state';
 import { FormSheetHeader } from '@/components/form-sheet-header';
+import { FormSheetTopRule } from '@/components/form-sheet-top-rule';
 import { MovementForm } from '@/components/movement-form';
 import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
@@ -18,7 +18,6 @@ export default function EditMovementScreen() {
   const movement = useMovement(id);
   const editMovement = useEditMovement();
   const deleteMovement = useDeleteMovement();
-  const [atTop, setAtTop] = useState(true);
 
   const onDelete = () => {
     confirmDestructive({
@@ -36,11 +35,11 @@ export default function EditMovementScreen() {
           presentation: 'formSheet',
           headerShown: false,
           sheetAllowedDetents: [0.9],
-          sheetGrabberVisible: true,
-          gestureEnabled: atTop,
+          sheetGrabberVisible: false,
+          gestureEnabled: false,
         }}
       />
-      <Screen scroll onScrollTopChange={setAtTop}>
+      <Screen scroll header={<FormSheetTopRule />}>
         <View style={styles.container}>
           <FormSheetHeader
             eyebrow="EDIT"

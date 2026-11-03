@@ -1,9 +1,9 @@
 import { Stack, useRouter } from 'expo-router';
-import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
 import { FormSheetHeader } from '@/components/form-sheet-header';
+import { FormSheetTopRule } from '@/components/form-sheet-top-rule';
 import { TagForm } from '@/components/tag-form';
 import { useCreateTag } from '@/lib/tags';
 import { spacing } from '@/theme';
@@ -12,7 +12,6 @@ import { errorMessage } from '@/utils/error-message';
 export default function NewTagScreen() {
   const { back } = useRouter();
   const createTag = useCreateTag();
-  const [atTop, setAtTop] = useState(true);
 
   return (
     <>
@@ -22,11 +21,11 @@ export default function NewTagScreen() {
           presentation: 'formSheet',
           headerShown: false,
           sheetAllowedDetents: [0.7],
-          sheetGrabberVisible: true,
-          gestureEnabled: atTop,
+          sheetGrabberVisible: false,
+          gestureEnabled: false,
         }}
       />
-      <Screen scroll onScrollTopChange={setAtTop}>
+      <Screen scroll header={<FormSheetTopRule />}>
         <View style={styles.container}>
           <FormSheetHeader
             eyebrow="NEW"
