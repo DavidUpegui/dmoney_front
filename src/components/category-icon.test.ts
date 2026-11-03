@@ -21,4 +21,8 @@ describe('category icons', () => {
     const slugs = CATEGORY_ICON_OPTIONS.map((option) => option.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
   });
+
+  it('offers the expanded catalog', () => {
+    expect(CATEGORY_ICON_OPTIONS.length).toBeGreaterThanOrEqual(130);
+  });
 });
