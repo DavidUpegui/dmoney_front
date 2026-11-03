@@ -1,10 +1,10 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
-import { FormSheetHeader } from '@/components/form-sheet-header';
-import { FormSheetTopRule } from '@/components/form-sheet-top-rule';
 import { CategoryForm } from '@/components/category-form';
 import { ErrorState } from '@/components/error-state';
+import { Header } from '@/components/header';
+import { IconButton } from '@/components/icon-button';
 import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
 import { useCategory, useEditCategory } from '@/lib/categories';
@@ -22,23 +22,21 @@ export default function EditCategoryScreen() {
       <Stack.Screen
         options={{
           title: 'Edit category',
-          presentation: 'formSheet',
           headerShown: false,
-          sheetAllowedDetents: [0.8],
-          sheetGrabberVisible: false,
-          sheetCornerRadius: 10,
-          sheetExpandsWhenScrolledToEdge: false,
-          gestureEnabled: false,
         }}
       />
-      <Screen scroll header={<FormSheetTopRule />}>
-        <View style={styles.container}>
-          <FormSheetHeader
-            eyebrow="EDIT"
+      <Screen
+        scroll
+        header={
+          <Header
             title="Category"
             icon="grid"
-            onClose={back}
+            eyebrow="EDIT"
+            leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
           />
+        }
+      >
+        <View style={styles.container}>
           {category.isLoading ? (
             <Spinner />
           ) : category.isError || category.data == null ? (
@@ -87,7 +85,6 @@ export default function EditCategoryScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    paddingTop: 0,
-    paddingBottom: spacing.lg,
+    paddingVertical: spacing.lg,
   },
 });

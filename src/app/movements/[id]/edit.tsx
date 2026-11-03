@@ -2,9 +2,9 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { ErrorState } from '@/components/error-state';
-import { FormSheetHeader } from '@/components/form-sheet-header';
-import { FormSheetTopRule } from '@/components/form-sheet-top-rule';
 import { MovementForm } from '@/components/movement-form';
+import { Header } from '@/components/header';
+import { IconButton } from '@/components/icon-button';
 import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
 import { confirmDestructive } from '@/lib/confirm';
@@ -32,23 +32,21 @@ export default function EditMovementScreen() {
       <Stack.Screen
         options={{
           title: 'Edit movement',
-          presentation: 'formSheet',
           headerShown: false,
-          sheetAllowedDetents: [0.9],
-          sheetGrabberVisible: false,
-          sheetCornerRadius: 10,
-          sheetExpandsWhenScrolledToEdge: false,
-          gestureEnabled: false,
         }}
       />
-      <Screen scroll header={<FormSheetTopRule />}>
-        <View style={styles.container}>
-          <FormSheetHeader
-            eyebrow="EDIT"
+      <Screen
+        scroll
+        header={
+          <Header
             title="Movement"
             icon="movements"
-            onClose={back}
+            eyebrow="EDIT"
+            leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
           />
+        }
+      >
+        <View style={styles.container}>
           {movement.isLoading ? (
             <Spinner />
           ) : movement.isError || movement.data == null ? (
@@ -79,7 +77,6 @@ export default function EditMovementScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    paddingTop: 0,
-    paddingBottom: spacing.lg,
+    paddingVertical: spacing.lg,
   },
 });

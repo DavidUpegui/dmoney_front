@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   Animated,
   Easing,
   Modal,
+  PanResponder,
   Pressable,
   StyleSheet,
   useWindowDimensions,
@@ -47,7 +48,44 @@ export function Sheet({
   const { height } = useWindowDimensions();
   const [rendered, setRendered] = useState(visible);
   const [progress] = useState(() => new Animated.Value(visible ? 1 : 0));
+  const [dragY] = useState(() => new Animated.Value(0));
   const previousVisible = useRef(visible);
+
+  const panResponder = useMemo(
+    () =>
+      PanResponder.create({
+        onMoveShouldSetPanResponder: (_event, gesture) =>
+          gesture.dy > 6 && Math.abs(gesture.dy) > Math.abs(gesture.dx),
+        onPanResponderMove: (_event, gesture) => {
+          dragY.setValue(Math.max(0, gesture.dy));
+        },
+        onPanResponderRelease: (_event, gesture) => {
+          if (gesture.dy > 80 || gesture.vy > 0.6) {
+            Animated.timing(dragY, {
+              toValue: height,
+              duration: 180,
+              easing: Easing.in(Easing.cubic),
+              useNativeDriver: true,
+            }).start();
+            onClose();
+            return;
+          }
+          Animated.spring(dragY, {
+            toValue: 0,
+            bounciness: 0,
+            useNativeDriver: true,
+          }).start();
+        },
+        onPanResponderTerminate: () => {
+          Animated.spring(dragY, {
+            toValue: 0,
+            bounciness: 0,
+            useNativeDriver: true,
+          }).start();
+        },
+      }),
+    [dragY, height, onClose],
+  );
 
   useEffect(() => {
     const changed = previousVisible.current !== visible;
@@ -61,6 +99,7 @@ export function Sheet({
       if (!changed) {
         return;
       }
+      dragY.setValue(0);
       progress.stopAnimation();
       if (reduceMotion) {
         progress.setValue(1);
@@ -95,7 +134,7 @@ export function Sheet({
         setRendered(false);
       }
     });
-  }, [visible, rendered, reduceMotion, progress]);
+  }, [visible, rendered, reduceMotion, progress, dragY]);
 
   const translateY = progress.interpolate({
     inputRange: [0, 1],
@@ -130,7 +169,7 @@ export function Sheet({
               boxShadow: shadows.raised,
               maxHeight,
               paddingBottom: insets.bottom + spacing.md,
-              transform: [{ translateY }],
+              transform: [{ translateY: Animated.add(translateY, dragY) }],
             },
             contentStyle,
           ]}
@@ -139,6 +178,9 @@ export function Sheet({
             pointerEvents="none"
             style={[styles.topAccent, { backgroundColor: colors.primary }]}
           />
+          <View style={styles.dragArea} {...panResponder.panHandlers}>
+            <View style={[styles.grabber, { backgroundColor: colors.hairline }]} />
+          </View>
           {children}
         </Animated.View>
       </View>
@@ -175,6 +217,16 @@ const styles = StyleSheet.create({
     left: layout.screenPadding,
     right: layout.screenPadding,
     height: 1,
+    borderRadius: radius.full,
+  },
+  dragArea: {
+    height: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  grabber: {
+    width: 40,
+    height: 5,
     borderRadius: radius.full,
   },
 });

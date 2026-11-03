@@ -6,8 +6,7 @@ import { SegmentedControl } from '@/components/segmented-control';
 import { Sheet } from '@/components/sheet';
 import { TextInput } from '@/components/text-input';
 import { ThemedText } from '@/components/themed-text';
-import { useColors } from '@/lib/theme';
-import { layout, radius, spacing } from '@/theme';
+import { layout, spacing } from '@/theme';
 import type { MovementFilters, MovementType } from '@/types';
 import { hasActiveFilters } from '@/utils/movement-filters';
 
@@ -51,12 +50,10 @@ export function FilterSheet({
   subcategories,
   tags,
 }: FilterSheetProps) {
-  const colors = useColors();
   const active = hasActiveFilters(filters);
 
   return (
     <Sheet visible={visible} onClose={onClose} dismissLabel="Close filters" maxHeight="88%">
-      <View style={[styles.grabber, { backgroundColor: colors.hairline }]} />
       <View style={styles.header}>
         <ThemedText variant="title">Filters</ThemedText>
         <Pressable
@@ -164,13 +161,6 @@ export function FilterSheet({
 }
 
 const styles = StyleSheet.create({
-  grabber: {
-    alignSelf: 'center',
-    width: 40,
-    height: 5,
-    borderRadius: radius.full,
-    marginBottom: spacing.sm,
-  },
   header: {
     flexDirection: 'row',
     alignItems: 'center',

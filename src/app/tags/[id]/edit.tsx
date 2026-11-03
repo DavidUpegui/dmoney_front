@@ -2,10 +2,10 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { ErrorState } from '@/components/error-state';
+import { Header } from '@/components/header';
+import { IconButton } from '@/components/icon-button';
 import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
-import { FormSheetHeader } from '@/components/form-sheet-header';
-import { FormSheetTopRule } from '@/components/form-sheet-top-rule';
 import { TagForm } from '@/components/tag-form';
 import { confirmDestructive } from '@/lib/confirm';
 import { useDeleteTag, useEditTag, useTag } from '@/lib/tags';
@@ -32,23 +32,21 @@ export default function EditTagScreen() {
       <Stack.Screen
         options={{
           title: 'Edit tag',
-          presentation: 'formSheet',
           headerShown: false,
-          sheetAllowedDetents: [0.7],
-          sheetGrabberVisible: false,
-          sheetCornerRadius: 10,
-          sheetExpandsWhenScrolledToEdge: false,
-          gestureEnabled: false,
         }}
       />
-      <Screen scroll header={<FormSheetTopRule />}>
-        <View style={styles.container}>
-          <FormSheetHeader
-            eyebrow="EDIT"
+      <Screen
+        scroll
+        header={
+          <Header
             title="Tag"
             icon="tag"
-            onClose={back}
+            eyebrow="EDIT"
+            leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
           />
+        }
+      >
+        <View style={styles.container}>
           {tag.isLoading ? (
             <Spinner />
           ) : tag.isError || tag.data == null ? (
@@ -78,7 +76,6 @@ export default function EditTagScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    paddingTop: 0,
-    paddingBottom: spacing.lg,
+    paddingVertical: spacing.lg,
   },
 });

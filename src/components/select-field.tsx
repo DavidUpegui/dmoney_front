@@ -127,7 +127,6 @@ export function SelectField({
         dismissLabel={`Dismiss ${label.toLowerCase()} list`}
         maxHeight="82%"
       >
-        <View style={[styles.grabber, { backgroundColor: colors.hairline }]} />
         <View style={styles.header}>
           <ThemedText variant="title">{title ?? label}</ThemedText>
           <Pressable
@@ -214,13 +213,6 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.7,
-  },
-  grabber: {
-    alignSelf: 'center',
-    width: 40,
-    height: 5,
-    borderRadius: radius.full,
-    marginBottom: spacing.sm,
   },
   header: {
     flexDirection: 'row',

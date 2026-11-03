@@ -2,10 +2,10 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { ErrorState } from '@/components/error-state';
+import { Header } from '@/components/header';
+import { IconButton } from '@/components/icon-button';
 import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
-import { FormSheetHeader } from '@/components/form-sheet-header';
-import { FormSheetTopRule } from '@/components/form-sheet-top-rule';
 import { SubcategoryForm } from '@/components/subcategory-form';
 import {
   useCategory,
@@ -46,23 +46,21 @@ export default function EditSubcategoryScreen() {
       <Stack.Screen
         options={{
           title: 'Edit subcategory',
-          presentation: 'formSheet',
           headerShown: false,
-          sheetAllowedDetents: [0.7],
-          sheetGrabberVisible: false,
-          sheetCornerRadius: 10,
-          sheetExpandsWhenScrolledToEdge: false,
-          gestureEnabled: false,
         }}
       />
-      <Screen scroll header={<FormSheetTopRule />}>
-        <View style={styles.container}>
-          <FormSheetHeader
-            eyebrow="EDIT"
+      <Screen
+        scroll
+        header={
+          <Header
             title="Subcategory"
             icon="list"
-            onClose={back}
+            eyebrow="EDIT"
+            leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
           />
+        }
+      >
+        <View style={styles.container}>
           {subcategories.isLoading ? (
             <Spinner />
           ) : subcategories.isError || subcategory == null ? (
@@ -121,7 +119,6 @@ export default function EditSubcategoryScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    paddingTop: 0,
-    paddingBottom: spacing.lg,
+    paddingVertical: spacing.lg,
   },
 });

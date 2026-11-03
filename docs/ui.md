@@ -229,7 +229,7 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - Editorial hero shared with form sheets: 44 px icon tile (`primarySurface` +
   `primary`), optional eyebrow `label` in `primary`, `largeTitle` title and
   optional leading/trailing actions.
-- Detail screens use a leading back `IconButton` with the same hero.
+- Detail and edit screens use a leading back `IconButton` with the same hero.
 - The icon is vertically centered against the text block.
 - Icons: `movements` (`arrow-left-right`) for Movements, `grid` for Categories,
   `tag` for Tags, `settings` for Settings.
@@ -274,7 +274,8 @@ not from more sizes. Never go below 12, except the platform tab bar.
   the title.
 - Custom sheets (pickers, filters, date) use a 1 px top/side border, a 1 px
   `primary` accent line touching the border and a soft `shadows.raised` to lift
-  them from the backdrop.
+  them from the backdrop. They render a built-in grabber that can be dragged
+  down to dismiss the sheet.
 - Primary action pinned above the bottom safe area, full width, 52.
 - Cancel 36 high with 44 hit area, in the header or as a secondary action.
 - Action bar `surface` with a 1 px top `hairline`. Keyboard-safe scroll.
@@ -286,8 +287,10 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - No custom blurred header inside the sheet.
 
 ### Form sheet header
+- Create forms use this sheet header; edit forms are full screens with the normal
+  `Header` and a leading back button.
 - Same editorial hero as normal screens: icon tile, eyebrow `label` in `primary`
-  (`NEW`/`EDIT`), `largeTitle` title and a 44 px close button as trailing.
+  (`NEW`), `largeTitle` title and a 44 px close button as trailing.
 - The icon is vertically centered against the title block.
 - The real border is the native sheet edge, rounded 10 px. A fixed 1 px
   `primary` line sits 5 px below it, with 10 px before the hero; it stays
