@@ -2,17 +2,21 @@ import { type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { HeroHeader } from '@/components/hero-header';
+import { Icon, type IconName } from '@/components/icon';
 import { useColors } from '@/lib/theme';
 import { control, layout, radius, spacing } from '@/theme';
-import { Icon, type IconName } from './icon';
 import { ThemedText } from './themed-text';
 
 type HeaderProps = {
   title: string;
   action?: ReactNode;
+  icon?: IconName;
+  eyebrow?: string;
+  subtitle?: string;
 };
 
-export function Header({ title, action }: HeaderProps) {
+export function Header({ title, action, icon, eyebrow, subtitle }: HeaderProps) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
 
@@ -28,10 +32,13 @@ export function Header({ title, action }: HeaderProps) {
         },
       ]}
     >
-      <ThemedText variant="title" style={styles.title} numberOfLines={1}>
-        {title}
-      </ThemedText>
-      {action}
+      <HeroHeader
+        title={title}
+        icon={icon}
+        eyebrow={eyebrow}
+        subtitle={subtitle}
+        trailing={action}
+      />
     </View>
   );
 }
@@ -73,13 +80,7 @@ export function HeaderAction({
 
 const styles = StyleSheet.create({
   bar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
     paddingBottom: spacing.md,
-  },
-  title: {
-    flex: 1,
   },
   action: {
     minHeight: control.sm,

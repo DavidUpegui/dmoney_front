@@ -25,7 +25,10 @@ covered, stop and add it here; never invent a value or a component.
 - `src/components/category-icon.tsx` — the curated Lucide catalog and the
   renderer for icons chosen by the user on categories and subcategories.
 - `src/components/fab.tsx` — the floating primary create action.
-- `src/components/form-sheet-header.tsx` — the editorial hero used by form sheets.
+- `src/components/hero-header.tsx` — the shared editorial hero used by normal
+  screens and form sheets.
+- `src/components/form-sheet-header.tsx` — the form-sheet wrapper with a close
+  action.
 - `src/lib/category-colors.ts` — the 12-token category palette (light/dark) and
   its resolution rules.
 - `src/app/dev/ui.tsx` — the gallery. Dev only; Settings → Development → UI kit.
@@ -222,11 +225,14 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - A 6 px dot marks the selected type. Do not rely on color alone.
 
 ### Header
-- Title `title` in Display. Optional eyebrow `label` in `inkSecondary`.
-- Optional secondary action: pill 36 high with 44 hit area, `primary`, a 16 px
-  icon and a short label. Primary creation is a FAB, not a header action.
-- The bar adds 12 px below the safe area so the title sits lower.
-- Respect the top safe area. No avatar, no decorative gradient.
+- Editorial hero shared with form sheets: 44 px icon tile (`primarySurface` +
+  `primary`), optional eyebrow `label` in `primary`, `largeTitle` title,
+  optional `subhead` subtitle and optional trailing action.
+- The icon is vertically centered against the text block.
+- Icons: `list` for Movements, `grid` for Categories, `tag` for Tags,
+  `settings` for Settings.
+- The bar adds 12 px below the safe area; no avatar or decorative gradient.
+- Primary creation is a FAB, not a header action.
 
 ### Fab
 - 56 px circle, `primary`, 24 px `plus` in `onPrimary`.
@@ -273,13 +279,14 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - No custom blurred header inside the sheet.
 
 ### Form sheet header
-- Editorial hero at the top of every form sheet: 44 px icon tile
-  (`primarySurface` + `primary`), eyebrow `label` in `primary` (`NEW`/`EDIT`),
-  title `largeTitle`, subtitle `subhead` in `inkSecondary`, and a 44 px close
-  button on the right.
+- Same editorial hero as normal screens: icon tile, eyebrow `label` in `primary`
+  (`NEW`/`EDIT`), `largeTitle` title, `subhead` subtitle and a 44 px close
+  button as trailing.
+- The icon is vertically centered and the subtitle keeps a transparent
+  background plus a 4 px gap so descenders are not clipped.
 - The native navigation title is hidden; keep the sheet grabber and swipe to
   dismiss. Keep the hero inside the scroll content, with 12 px before the form.
-- Icons: `wallet` for movements, `category` for categories, `list` for
+- Icons: `wallet` for movements, `grid` for categories, `list` for
   subcategories, `tag` for tags.
 
 ### Icon
@@ -386,6 +393,7 @@ target appearance. “No color” is a real state: neutral glyph, neutral tile, 
 teal fallback. Primary creation moved from the header to a floating `+` above
 the tab bar on the three list screens. Form sheets now carry an editorial hero
 (icon, eyebrow, large title, subtitle and close) instead of the native title.
+Normal screen headers share the same hero, with matching icons and subtitles.
 
 **2026-11-01 — probe v2.** Four palettes, five fonts, three surface models, two
 densities, two money treatments and three dark canvases, compared at 390 px in

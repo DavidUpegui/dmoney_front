@@ -22,7 +22,14 @@ export default function TagsScreen() {
   return (
     <Screen
       scroll
-      header={<Header title="Tags" />}
+      header={
+        <Header
+          title="Tags"
+          icon="tag"
+          eyebrow="TRACKER"
+          subtitle="Label movements for easier filtering."
+        />
+      }
       fab={
         hasContent ? (
           <Fab accessibilityLabel="New tag" onPress={() => push('/tags/new')} />

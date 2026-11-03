@@ -33,7 +33,7 @@ export default function EditCategoryScreen() {
             eyebrow="EDIT"
             title="Category"
             subtitle="Update the name, type or appearance."
-            icon="category"
+            icon="grid"
             onClose={back}
           />
           {category.isLoading ? (

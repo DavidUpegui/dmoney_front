@@ -27,7 +27,14 @@ export default function CategoriesScreen() {
   return (
     <Screen
       scroll
-      header={<Header title="Categories" />}
+      header={
+        <Header
+          title="Categories"
+          icon="grid"
+          eyebrow="TRACKER"
+          subtitle="Group your movements by type."
+        />
+      }
       fab={
         hasContent ? (
           <Fab accessibilityLabel="New category" onPress={() => push('/categories/new')} />

@@ -29,7 +29,7 @@ export default function NewCategoryScreen() {
             eyebrow="NEW"
             title="Category"
             subtitle="Group your movements by type."
-            icon="category"
+            icon="grid"
             onClose={back}
           />
           <CategoryForm

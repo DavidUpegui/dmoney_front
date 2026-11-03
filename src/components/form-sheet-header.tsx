@@ -1,10 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 
+import { HeroHeader } from '@/components/hero-header';
 import { IconButton } from '@/components/icon-button';
-import { Icon, type IconName } from '@/components/icon';
-import { ThemedText } from '@/components/themed-text';
-import { useColors } from '@/lib/theme';
-import { layout, radius, spacing } from '@/theme';
+import type { IconName } from '@/components/icon';
+import { layout } from '@/theme';
 
 type FormSheetHeaderProps = {
   eyebrow: string;
@@ -25,52 +24,25 @@ export function FormSheetHeader({
   icon,
   onClose,
 }: FormSheetHeaderProps) {
-  const colors = useColors();
-
   return (
     <View style={styles.header}>
-      <View style={[styles.iconTile, { backgroundColor: colors.primarySurface }]}>
-        <Icon name={icon} size={24} tone="primary" />
-      </View>
-
-      <View style={styles.text}>
-        <ThemedText variant="label" tone="primary">
-          {eyebrow}
-        </ThemedText>
-        <ThemedText variant="largeTitle" numberOfLines={2}>
-          {title}
-        </ThemedText>
-        {subtitle != null ? (
-          <ThemedText variant="subhead" tone="secondary">
-            {subtitle}
-          </ThemedText>
-        ) : null}
-      </View>
-
-      {onClose != null ? (
-        <IconButton name="close" accessibilityLabel="Close" onPress={onClose} />
-      ) : null}
+      <HeroHeader
+        icon={icon}
+        eyebrow={eyebrow}
+        title={title}
+        subtitle={subtitle}
+        trailing={
+          onClose != null ? (
+            <IconButton name="close" accessibilityLabel="Close" onPress={onClose} />
+          ) : undefined
+        }
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   header: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: spacing.md,
     marginBottom: layout.sectionGap,
-  },
-  iconTile: {
-    width: 44,
-    height: 44,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radius.lg,
-    borderCurve: 'continuous',
-  },
-  text: {
-    flex: 1,
-    gap: 2,
   },
 });

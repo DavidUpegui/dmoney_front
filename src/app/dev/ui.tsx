@@ -149,6 +149,8 @@ function UiKitScreen() {
       header={
         <Header
           title="UI kit"
+          icon="grid"
+          eyebrow="DEV"
           action={
             <HeaderAction
               label="Close"
