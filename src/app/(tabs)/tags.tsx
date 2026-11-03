@@ -24,8 +24,9 @@ export default function TagsScreen() {
           title="Tags"
           action={
             <HeaderAction
-              label="Add"
+              label="New tag"
               accessibilityLabel="New tag"
+              icon="plus"
               onPress={() => push('/tags/new')}
             />
           }
@@ -42,7 +43,7 @@ export default function TagsScreen() {
         ) : (tags.data ?? []).length === 0 ? (
           <EmptyState
             message="No tags yet"
-            actionLabel="New tag"
+            actionLabel="Create tag"
             onAction={() => push('/tags/new')}
           />
         ) : (

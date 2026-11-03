@@ -97,7 +97,7 @@ describe('CategoriesScreen', () => {
 
     expect(view.getByText('No categories yet')).toBeTruthy();
 
-    await fireEvent.press(view.getByText('New category'));
+    await fireEvent.press(view.getByText('Create category'));
 
     expect(mockPush).toHaveBeenCalledWith('/categories/new');
   });

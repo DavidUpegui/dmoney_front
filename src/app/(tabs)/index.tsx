@@ -83,8 +83,9 @@ export default function MovementsScreen() {
           title="Movements"
           action={
             <HeaderAction
-              label="Add"
+              label="New movement"
               accessibilityLabel="New movement"
+              icon="plus"
               onPress={() => push('/movements/new')}
             />
           }

@@ -28,8 +28,9 @@ export default function CategoriesScreen() {
           title="Categories"
           action={
             <HeaderAction
-              label="Add"
+              label="New category"
               accessibilityLabel="New category"
+              icon="plus"
               onPress={() => push('/categories/new')}
             />
           }
@@ -49,7 +50,7 @@ export default function CategoriesScreen() {
         ) : (categories.data ?? []).length === 0 ? (
           <EmptyState
             message="No categories yet"
-            actionLabel="New category"
+            actionLabel="Create category"
             onAction={() => push('/categories/new')}
           />
         ) : (

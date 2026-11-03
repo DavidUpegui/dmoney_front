@@ -51,7 +51,7 @@ describe('TagsScreen', () => {
 
     expect(view.getByText('No tags yet')).toBeTruthy();
 
-    await fireEvent.press(view.getByText('New tag'));
+    await fireEvent.press(view.getByText('Create tag'));
 
     expect(mockPush).toHaveBeenCalledWith('/tags/new');
   });

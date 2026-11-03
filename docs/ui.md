@@ -221,7 +221,10 @@ not from more sizes. Never go below 12, except the platform tab bar.
 
 ### Header
 - Title `title` in Display. Optional eyebrow `label` in `inkSecondary`.
-- One action, pill 36 high with 44 hit area, `primary`.
+- One action: pill 36 high with 44 hit area, `primary`, a 16 px `plus` icon
+  and a specific verb label (`New movement`, `New category`, `New tag`).
+- The bar adds 12 px below the safe area so the title and the action sit lower
+  together; do not pin the action to the top.
 - Respect the top safe area. No avatar, no decorative gradient.
 
 ### Search
@@ -295,7 +298,8 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - Sentence case. “Save movement”, “Add movement”, “Money in”, “Money out”.
 - No jargon such as “Level 1 → 2”, “Cash Outflow”, “Personal Stash”.
 - Errors say what happened and how to fix it. No exclamation marks.
-- Labels: noun or short verb. Buttons: verb.
+- Labels: noun or short verb. Buttons: verb. Header create actions use
+  `New <entity>` (`New movement`, `New category`, `New tag`).
 
 ## Accessibility
 

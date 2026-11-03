@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useColors } from '@/lib/theme';
 import { control, layout, radius, spacing } from '@/theme';
+import { Icon, type IconName } from './icon';
 import { ThemedText } from './themed-text';
 
 type HeaderProps = {
@@ -21,7 +22,7 @@ export function Header({ title, action }: HeaderProps) {
         styles.bar,
         {
           backgroundColor: colors.canvas,
-          paddingTop: insets.top + spacing.xs,
+          paddingTop: insets.top + spacing.md,
           paddingLeft: insets.left + layout.screenPadding,
           paddingRight: insets.right + layout.screenPadding,
         },
@@ -39,9 +40,15 @@ type HeaderActionProps = {
   label: string;
   onPress?: () => void;
   accessibilityLabel?: string;
+  icon?: IconName;
 };
 
-export function HeaderAction({ label, onPress, accessibilityLabel }: HeaderActionProps) {
+export function HeaderAction({
+  label,
+  onPress,
+  accessibilityLabel,
+  icon,
+}: HeaderActionProps) {
   const colors = useColors();
 
   return (
@@ -56,6 +63,7 @@ export function HeaderAction({ label, onPress, accessibilityLabel }: HeaderActio
         pressed && styles.pressed,
       ]}
     >
+      {icon != null ? <Icon name={icon} size={16} tone="onPrimary" /> : null}
       <ThemedText variant="buttonSmall" tone="onPrimary">
         {label}
       </ThemedText>
@@ -75,9 +83,11 @@ const styles = StyleSheet.create({
   },
   action: {
     minHeight: control.sm,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 14,
+    gap: spacing.xs + 2,
+    paddingHorizontal: spacing.md,
     borderRadius: radius.full,
     borderCurve: 'continuous',
   },
