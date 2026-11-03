@@ -49,14 +49,14 @@
 - [x] **Validado** — `fmov11_*` (1 tests)
 
 ## FMOV12 — Date picker
-- [ ] `DateField` native picker and web date input (`components`)
-- [ ] Movement form uses it and submits `YYYY-MM-DD` (`app`)
-- [ ] **Validado** — `fmov12_*`
+- [x] `DateField` native picker and web date input (`components`)
+- [x] Movement form uses it and submits `YYYY-MM-DD` (`app`)
+- [x] **Validado** — `fmov12_*` (3 tests)
 
 ## FMOV13 — Category and subcategory dropdowns
-- [ ] `SelectField` sheet with icon, color and search (`components`)
-- [ ] Movement form uses both dropdowns with inheritance and reset (`app`)
-- [ ] **Validado** — `fmov13_*`
+- [x] `SelectField` sheet with icon, color and search (`components`)
+- [x] Movement form uses both dropdowns with inheritance and reset (`app`)
+- [x] **Validado** — `fmov13_*` (7 tests)
 
 ## FMOV14 — Category appearance on movement rows
 - [ ] Resolve the effective appearance from the loaded categories (`app`)
