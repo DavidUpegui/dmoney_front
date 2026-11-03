@@ -1,16 +1,16 @@
 import { useMemo, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { CategoryIcon } from '@/components/category-icon';
 import { Icon } from '@/components/icon';
 import { ListGroup } from '@/components/list-group';
 import { ListRow } from '@/components/list-row';
 import { SearchField } from '@/components/search-field';
+import { Sheet } from '@/components/sheet';
 import { ThemedText } from '@/components/themed-text';
 import { categoryColorTint } from '@/lib/category-colors';
 import { useColors, useTheme } from '@/lib/theme';
-import { layout, radius, spacing } from '@/theme';
+import { radius, spacing } from '@/theme';
 
 export type SelectOption = {
   value: string;
@@ -45,7 +45,6 @@ export function SelectField({
 }: SelectFieldProps) {
   const colors = useColors();
   const { scheme } = useTheme();
-  const insets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
 
@@ -122,75 +121,68 @@ export function SelectField({
         </ThemedText>
       ) : null}
 
-      <Modal visible={open} transparent animationType="slide" onRequestClose={close}>
-        <Pressable
-          style={[styles.backdrop, { backgroundColor: colors.scrim }]}
-          accessibilityLabel={`Dismiss ${label.toLowerCase()} list`}
-          onPress={close}
-        />
-        <View
-          style={[
-            styles.panel,
-            { backgroundColor: colors.canvas, paddingBottom: insets.bottom + spacing.md },
-          ]}
-        >
-          <View style={[styles.grabber, { backgroundColor: colors.hairline }]} />
-          <View style={styles.header}>
-            <ThemedText variant="title">{title ?? label}</ThemedText>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={`Close ${label.toLowerCase()} list`}
-              hitSlop={spacing.sm}
-              onPress={close}
-            >
-              <ThemedText variant="buttonSmall" tone="primary">
-                Close
-              </ThemedText>
-            </Pressable>
-          </View>
-
-          {showSearch ? (
-            <SearchField value={query} onChangeText={setQuery} placeholder={`Search ${label}`} />
-          ) : null}
-
-          <ScrollView
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
-            style={styles.scroll}
-            contentContainerStyle={styles.content}
+      <Sheet
+        visible={open}
+        onClose={close}
+        dismissLabel={`Dismiss ${label.toLowerCase()} list`}
+        maxHeight="82%"
+      >
+        <View style={[styles.grabber, { backgroundColor: colors.hairline }]} />
+        <View style={styles.header}>
+          <ThemedText variant="title">{title ?? label}</ThemedText>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Close ${label.toLowerCase()} list`}
+            hitSlop={spacing.sm}
+            onPress={close}
           >
-            {filtered.length === 0 ? (
-              <ThemedText variant="subhead" tone="secondary">
-                {query.trim().length > 0 ? 'No matches' : emptyLabel}
-              </ThemedText>
-            ) : (
-              <ListGroup>
-                {filtered.map((option, index) => (
-                  <ListRow
-                    key={option.value}
-                    title={option.label}
-                    subtitle={option.description !== '' ? option.description : undefined}
-                    icon={
-                      <CategoryIcon
-                        icon={option.icon}
-                        color={option.color}
-                        size={18}
-                        testID={`select-option-icon-${option.value}`}
-                      />
-                    }
-                    iconBackground={categoryColorTint(option.color, scheme)}
-                    divider={index > 0}
-                    trailing={
-                      option.value === value ? <Icon name="check" size={16} tone="primary" /> : null
-                    }
-                    onPress={() => choose(option.value)}
-                  />
-                ))}
-              </ListGroup>
-            )}
-          </ScrollView>
+            <ThemedText variant="buttonSmall" tone="primary">
+              Close
+            </ThemedText>
+          </Pressable>
         </View>
-      </Modal>
+
+        {showSearch ? (
+          <SearchField value={query} onChangeText={setQuery} placeholder={`Search ${label}`} />
+        ) : null}
+
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          style={styles.scroll}
+          contentContainerStyle={styles.content}
+        >
+          {filtered.length === 0 ? (
+            <ThemedText variant="subhead" tone="secondary">
+              {query.trim().length > 0 ? 'No matches' : emptyLabel}
+            </ThemedText>
+          ) : (
+            <ListGroup>
+              {filtered.map((option, index) => (
+                <ListRow
+                  key={option.value}
+                  title={option.label}
+                  subtitle={option.description !== '' ? option.description : undefined}
+                  icon={
+                    <CategoryIcon
+                      icon={option.icon}
+                      color={option.color}
+                      size={18}
+                      testID={`select-option-icon-${option.value}`}
+                    />
+                  }
+                  iconBackground={categoryColorTint(option.color, scheme)}
+                  divider={index > 0}
+                  trailing={
+                    option.value === value ? <Icon name="check" size={16} tone="primary" /> : null
+                  }
+                  onPress={() => choose(option.value)}
+                />
+              ))}
+            </ListGroup>
+          )}
+        </ScrollView>
+      </Sheet>
     </View>
   );
 }
@@ -222,23 +214,6 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.7,
-  },
-  backdrop: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-  },
-  panel: {
-    marginTop: 'auto',
-    maxHeight: '82%',
-    borderTopLeftRadius: radius.xl,
-    borderTopRightRadius: radius.xl,
-    borderCurve: 'continuous',
-    paddingHorizontal: layout.screenPadding,
-    paddingTop: spacing.sm,
-    gap: layout.fieldGap,
   },
   grabber: {
     alignSelf: 'center',

@@ -1,13 +1,13 @@
 import { DateTimePicker } from '@expo/ui/community/datetime-picker';
 import { useState } from 'react';
-import { Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Icon } from '@/components/icon';
+import { Sheet } from '@/components/sheet';
 import { ThemedText } from '@/components/themed-text';
 import { useColors, useTheme } from '@/lib/theme';
-import { layout, radius, spacing } from '@/theme';
+import { radius, spacing } from '@/theme';
 import { formatDisplayDate, fromIsoDate, toIsoDate } from '@/utils/date';
 
 type DateFieldProps = {
@@ -20,7 +20,6 @@ type DateFieldProps = {
 export function DateField({ value, onChange, label = 'Date', error }: DateFieldProps) {
   const colors = useColors();
   const { isDark } = useTheme();
-  const insets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState(() => fromIsoDate(value));
 
@@ -86,50 +85,38 @@ export function DateField({ value, onChange, label = 'Date', error }: DateFieldP
       ) : null}
 
       {Platform.OS === 'ios' ? (
-        <Modal
+        <Sheet
           visible={open}
-          transparent
-          animationType="slide"
-          onRequestClose={close}
+          onClose={close}
+          dismissLabel="Dismiss date picker"
+          maxHeight="90%"
         >
-          <Pressable
-            style={[styles.backdrop, { backgroundColor: colors.scrim }]}
-            accessibilityLabel="Dismiss date picker"
-            onPress={close}
-          />
-          <View
-            style={[
-              styles.panel,
-              { backgroundColor: colors.canvas, paddingBottom: insets.bottom + spacing.md },
-            ]}
-          >
-            <View style={[styles.grabber, { backgroundColor: colors.hairline }]} />
-            <View style={styles.header}>
-              <ThemedText variant="title">{label}</ThemedText>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Cancel date"
-                hitSlop={spacing.sm}
-                onPress={close}
-              >
-                <ThemedText variant="buttonSmall" tone="primary">
-                  Cancel
-                </ThemedText>
-              </Pressable>
-            </View>
-
-            <DateTimePicker
-              value={draft}
-              mode="date"
-              display="inline"
-              accentColor={colors.primary}
-              themeVariant={isDark ? 'dark' : 'light'}
-              onValueChange={(_event, date) => setDraft(date)}
-            />
-
-            <Button title="Done" onPress={commit} />
+          <View style={[styles.grabber, { backgroundColor: colors.hairline }]} />
+          <View style={styles.header}>
+            <ThemedText variant="title">{label}</ThemedText>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Cancel date"
+              hitSlop={spacing.sm}
+              onPress={close}
+            >
+              <ThemedText variant="buttonSmall" tone="primary">
+                Cancel
+              </ThemedText>
+            </Pressable>
           </View>
-        </Modal>
+
+          <DateTimePicker
+            value={draft}
+            mode="date"
+            display="inline"
+            accentColor={colors.primary}
+            themeVariant={isDark ? 'dark' : 'light'}
+            onValueChange={(_event, date) => setDraft(date)}
+          />
+
+          <Button title="Done" onPress={commit} />
+        </Sheet>
       ) : null}
     </View>
   );
@@ -154,22 +141,6 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.7,
-  },
-  backdrop: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-  },
-  panel: {
-    marginTop: 'auto',
-    borderTopLeftRadius: radius.xl,
-    borderTopRightRadius: radius.xl,
-    borderCurve: 'continuous',
-    paddingHorizontal: layout.screenPadding,
-    paddingTop: spacing.sm,
-    gap: spacing.md,
   },
   grabber: {
     alignSelf: 'center',
