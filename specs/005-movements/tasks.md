@@ -47,3 +47,18 @@
 ## FMOV11 — Amount formatting
 - [x] `AmountText` uses `formatAmount` and the type sign (`components`)
 - [x] **Validado** — `fmov11_*` (1 tests)
+
+## FMOV12 — Date picker
+- [ ] `DateField` native picker and web date input (`components`)
+- [ ] Movement form uses it and submits `YYYY-MM-DD` (`app`)
+- [ ] **Validado** — `fmov12_*`
+
+## FMOV13 — Category and subcategory dropdowns
+- [ ] `SelectField` sheet with icon, color and search (`components`)
+- [ ] Movement form uses both dropdowns with inheritance and reset (`app`)
+- [ ] **Validado** — `fmov13_*`
+
+## FMOV14 — Category appearance on movement rows
+- [ ] Resolve the effective appearance from the loaded categories (`app`)
+- [ ] `MovementRow` renders the tinted icon (`components`)
+- [ ] **Validado** — `fmov14_*`

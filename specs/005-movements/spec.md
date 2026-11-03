@@ -43,6 +43,12 @@ the form sheets create/edit/delete them.
 - **FMOV10** — The header opens the create sheet and a row opens the edit sheet.
 - **FMOV11** — Amounts are rendered with `formatAmount` (COP, tabular figures,
   signed by type).
+- **FMOV12** — The movement form picks its date with a date picker and submits
+  it as `YYYY-MM-DD`.
+- **FMOV13** — The movement form picks category and subcategory from dropdown
+  lists that show each option's icon and color.
+- **FMOV14** — Each movement row shows the effective category/subcategory icon
+  and color, falling back to the default appearance.
 
 `FSYS01`, `FSYS02` and `FSYS03` cover the four states, the 401 redirect and the
 server message; they are not repeated here.
@@ -110,6 +116,12 @@ type MovementFilters = {
 
 Amount must be > 0; date is `YYYY-MM-DD`; description max 500; category and
 subcategory are required and cascading.
+
+The amount input is formatted as COP while typing: `$`, dots for thousands and
+a comma for decimals (max two). The API receives a plain number. The date is
+chosen with the platform date picker and sent as `YYYY-MM-DD`. Category and
+subcategory are single-select dropdowns that show the option's icon and color;
+a subcategory with no appearance of its own previews the category's.
 
 ## Out of Scope
 

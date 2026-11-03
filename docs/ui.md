@@ -6,8 +6,8 @@ covered, stop and add it here; never invent a value or a component.
 - Behaviour lives in `specs/`. This file is visual only.
 - This file is the source of truth for values. `src/theme.ts` implements them;
   `src/app/dev/ui.tsx` is the living specimen. Update all three together.
-- Status: **tokens, fonts and primitives implemented** (2026-11-02). Screens
-  still migrate one by one. See “Decision log”.
+- Status: **tokens, fonts, primitives and form controls implemented**
+  (2026-11-02). Screens still migrate one by one. See “Decision log”.
 
 ## Principles
 
@@ -21,7 +21,11 @@ covered, stop and add it here; never invent a value or a component.
 - `src/theme.ts` — colors, families, type scale, spacing, radius, shadows,
   layout and controls. Tokens only; no screen values.
 - `src/app/_layout.tsx` — loads Manrope and Plus Jakarta with `expo-font`.
-- `src/components/icon.tsx` — the only icon entry point.
+- `src/components/icon.tsx` — chrome icons (navigation, actions, states).
+- `src/components/category-icon.tsx` — the curated Lucide catalog and the
+  renderer for icons chosen by the user on categories and subcategories.
+- `src/lib/category-colors.ts` — the 12-token category palette (light/dark) and
+  its resolution rules.
 - `src/app/dev/ui.tsx` — the gallery. Dev only; Settings → Development → UI kit.
 
 ## Color
@@ -54,8 +58,14 @@ Rules:
 - `primary` is for actions and selection, not for long body text.
 - `income` / `outcome` / `transfer` only mark money. Never use them for chrome.
 - `danger` mirrors `outcome` in this palette. Do not introduce a second red.
-- No color per category. Until the back supports `icon`/`color`, all category
-  and subcategory tiles use one generic glyph in `inkFaint`.
+- Category and subcategory appearance uses the category palette in
+  `src/lib/category-colors.ts` (12 tokens, light/dark). The user picks the
+  token; the UI never invents a hex. Tint the icon tile with the token at 16%
+  alpha and draw the glyph in the token color.
+- A category with no `color` renders the default teal. A subcategory with no
+  `color`/`icon` inherits the category's; it never stores the inherited value.
+- Category colors are for the category glyph only. Amounts and type badges keep
+  their semantic color.
 - Do not put cool slate grays on the warm canvas. Neutrals come from the table.
 
 ## Typography
@@ -90,6 +100,22 @@ Loaded in `src/app/_layout.tsx` with `expo-font`. Amounts use
 
 Rules: at most three sizes per screen; hierarchy comes from weight and color,
 not from more sizes. Never go below 12, except the platform tab bar.
+
+## Money
+
+- **Display** (`formatAmount`): COP via `Intl.NumberFormat('es-CO')`, `$` plus a
+  non-breaking space, `.` for thousands and `,` for decimals. Show 0–2 decimals:
+  cents appear only when the amount has them (`$ 12.500`, `$ 42,5`).
+- **Input** (`CurrencyInput`): the `$` prefix is always visible and uses
+  `amountSymbol` (22/28, `inkSecondary`). The typed amount uses tabular figures
+  and stays `ink`; semantic colors belong to recorded money, not to the field.
+- **While typing**: group thousands with `.` as the digits grow; a comma opens
+  the decimals and caps them at two. A decimal dot from the keyboard is
+  normalized to a comma. Reject everything else.
+- **Parse**: remove the thousands dots and turn the comma into a decimal point.
+  Never pass the display string to `Number` directly.
+- **Validation**: `validateAmount` accepts the formatted display and requires a
+  value greater than zero.
 
 ## Space, shape and elevation
 
@@ -128,6 +154,29 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - Input 16/24, height 48, radius 12, background `sunken`, 1 px `hairline`.
 - Focus: border `primary`. Error: border `danger`, message 12/17 in `danger`.
 - Placeholder uses `placeholder`. Multiline text aligns top.
+- Optional `leading` slot inside the field (currency symbol, unit). The border
+  and background live on the field wrapper, not on the native input.
+- On focus inside a scrollable form, the field scrolls above the keyboard
+  (`FSYS04`). Modal fields opt out with `scrollOnFocus={false}`.
+
+### DateField
+- Label above, same spacing as `TextInput`.
+- Field height 48, radius 12, `sunken`, `hairline`; calendar glyph 18
+  `inkFaint` on the left, chevron 16 on the right.
+- Shows the date as `Oct 8, 2026`; the API still receives `YYYY-MM-DD`.
+- iOS: bottom sheet with an inline native picker and `Done`. Android: native
+  dialog. Web: the browser date input, styled with the same field tokens.
+
+### SelectField
+- Label above; field height 48, radius 12, `sunken`, `hairline`, chevron right.
+- Selected value shows its 28 px tinted icon tile plus the name.
+- Opens a bottom sheet with `ListGroup` + `ListRow`; each row shows the option's
+  icon, color, name and optional description. Search appears when there are
+  more than five options.
+- Empty and disabled states state the next action: “Pick a category first”,
+  “No subcategories”.
+- Subcategory options preview the effective appearance: the subcategory's own
+  icon/color, otherwise the category's.
 
 ### ListGroup
 - One container per group: `surface`, 1 px `hairline`, radius 16.
@@ -137,6 +186,9 @@ not from more sizes. Never go below 12, except the platform tab bar.
 ### ListRow
 - Min height 56; padding 10/12; gap 10.
 - Leading tile 36, radius 10, `sunken`, generic glyph 18 in `inkFaint`.
+  Category and subcategory rows replace it with the 16% category tint and the
+  category glyph; movement rows use the effective subcategory/category
+  appearance.
 - Title `rowTitle`; meta `caption` in `inkSecondary`, one line, ellipsis.
 - Row tags: 12/17 600, radius 6, `sunken`, `hairline`.
 - Trailing: amount (`amount`, tabular, semantic) or chevron 16 `inkFaint`.
@@ -198,13 +250,19 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - Primary action pinned above the bottom safe area, full width, 52.
 - Cancel 36 high with 44 hit area, in the header or as a secondary action.
 - Action bar `surface` with a 1 px top `hairline`. Keyboard-safe scroll.
+- `Screen` adds `automaticallyAdjustKeyboardInsets` and scrolls the focused
+  input above the keyboard with an extra 24 px; do not rely on the OS alone.
 - No custom blurred header inside the sheet.
 
 ### Icon
 - Lucide outline, 2 px stroke, sizes 16 / 18 / 20 / 24 / 40.
-- Import through `src/components/icon.tsx` only; never import a set in a screen.
-- Categories and subcategories use the `tag` glyph in `inkFaint` until the back
-  supports `icon` / `color`. No per-category color before that.
+- Chrome icons: import through `src/components/icon.tsx` only.
+- User-chosen category icons: import through `src/components/category-icon.tsx`;
+  never import a Lucide set directly in a screen.
+- The category catalog is curated (~150 slugs) with search. Unknown or null
+  slugs fall back to `tag`.
+- Category colors follow the palette rules above; chrome icons keep their
+  semantic tones.
 
 ## Composition
 
@@ -245,7 +303,8 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - Do inset groups with dividers; don't add shadows or borders to each row.
 - Do warm neutrals; don't mix cool slate grays into the canvas.
 - Do one primary action; don't duplicate the same value in two places.
-- Do generic icons; don't add per-category colors before the back supports them.
+- Do use the category palette for category glyphs; don't use category colors for
+  chrome, amounts or type badges.
 - Do native sheets and tab bars; don't rebuild them with fixed blur headers.
 - Do 12 px minimum labels; don't use 10 px uppercase micro-labels.
 - Do Manrope for text and Jakarta for display; don't use a third family.
@@ -273,10 +332,16 @@ not from more sizes. Never go below 12, except the platform tab bar.
   (`?theme=&palette=&font=&display=&surface=&density=&money=&dark=`).
 
 The images are the north star for layout and type. Ignore the invented content
-(avatar, “Personal Stash”, account, times, per-category colors) and the 10 px
-labels.
+(avatar, “Personal Stash”, account, times) and the 10 px labels.
 
 ## Decision log
+
+**2026-11-02 — form controls and money.** Added the category icon/color model,
+the COP money input, the date picker, the icon-and-color select fields and the
+keyboard-safe form sheet. Category colors are limited to the glyph and its 16%
+tile; amounts and types keep semantic color. Money displays 0–2 decimals and
+inputs group thousands with `.` while typing, with `,` as the decimal
+separator. The icon catalog grew from 67 to ~150 curated Lucide slugs.
 
 **2026-11-01 — probe v2.** Four palettes, five fonts, three surface models, two
 densities, two money treatments and three dark canvases, compared at 390 px in
@@ -298,5 +363,4 @@ Contrast corrections applied while turning the probe into tokens: light
 
 Discarded from the references: avatar, “Personal Stash”, “31 Days Period”,
 fake times, “Account / Bancolombia”, “Level 1 → 2”, duplicated chips, 10 px
-uppercase labels, 32 px tap targets, blurred fixed headers and footers,
-per-category icons and colors.
+uppercase labels, 32 px tap targets, blurred fixed headers and footers.

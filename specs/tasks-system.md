@@ -15,3 +15,15 @@ behaviour lives (screens, hooks, the auth context).
 ## FSYS03 — Server message on errors
 - [x] Error states on tags, categories and movements show the server `message`
 - [x] **Validado** — `fsys03_*` (3 tests)
+
+## FSYS04 — Keyboard-safe form sheets
+- [ ] `Screen` adds keyboard insets and scrolls the focused input into view (`components`, `lib`)
+- [ ] Wire `TextInput` focus and opt out inside modal sheets (`components`)
+- [ ] **Validado** — `fsys04_*`
+
+## FSYS05 — COP money input
+- [ ] `money` helpers: format while typing and parse back to a number (`utils`)
+- [ ] `CurrencyInput` with the `$` prefix and `TextInput` leading slot (`components`)
+- [ ] `validateAmount` and `formatAmount` understand dots, commas and cents (`utils`)
+- [ ] Document the format in `docs/ui.md` (`docs`)
+- [ ] **Validado** — `fsys05_*`
