@@ -17,7 +17,7 @@ behaviour lives (screens, hooks, the auth context).
 - [x] **Validado** — `fsys03_*` (3 tests)
 
 ## FSYS04 — Keyboard-safe form sheets
-- [x] `Screen` adds keyboard insets and scrolls the focused input into view (`components`, `lib`)
+- [x] `Screen` reserves the keyboard height and scrolls the focused input into view (`components`, `lib`)
 - [x] Wire `TextInput` focus and opt out inside modal sheets (`components`)
 - [x] **Validado** — `fsys04_*` (3 tests)
 

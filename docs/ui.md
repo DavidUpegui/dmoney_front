@@ -252,8 +252,9 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - Primary action pinned above the bottom safe area, full width, 52.
 - Cancel 36 high with 44 hit area, in the header or as a secondary action.
 - Action bar `surface` with a 1 px top `hairline`. Keyboard-safe scroll.
-- `Screen` adds `automaticallyAdjustKeyboardInsets` and scrolls the focused
-  input above the keyboard with an extra 24 px; do not rely on the OS alone.
+- `Screen` reserves the keyboard height as bottom padding and scrolls the
+  focused input above the keyboard using its measured position plus an extra
+  24 px; do not rely on the OS alone.
 - The backdrop fades in/out (ease-out on open, ease-in on close) while only the
   panel slides up. The backdrop itself never slides; no curtain effect.
 - No custom blurred header inside the sheet.

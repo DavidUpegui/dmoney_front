@@ -1,8 +1,10 @@
-import { type ReactNode, useCallback, useEffect, useRef } from 'react';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import {
   Keyboard,
   ScrollView,
   type HostInstance,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
   type ScrollViewInstance,
   StyleSheet,
   type StyleProp,
@@ -29,14 +31,39 @@ export function Screen({ children, style, scroll = false, header }: ScreenProps)
   const hasHeader = header != null;
   const scrollRef = useRef<ScrollViewInstance>(null);
   const lastInputRef = useRef<number | HostInstance | null>(null);
+  const scrollOffsetRef = useRef(0);
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
 
   const scrollToInput = useCallback<ScrollToInput>((target) => {
     lastInputRef.current = target;
-    scrollRef.current?.scrollResponderScrollNativeHandleToKeyboard(
-      target,
-      KEYBOARD_OFFSET,
-      true,
-    );
+
+    const keyboard = Keyboard.metrics();
+    const scroll = scrollRef.current;
+    if (keyboard == null || keyboard.screenY <= 0 || scroll == null) {
+      return;
+    }
+
+    if (typeof target === 'number') {
+      scroll.scrollResponderScrollNativeHandleToKeyboard(target, KEYBOARD_OFFSET, true);
+      return;
+    }
+
+    target.measureInWindow((_x, y, _width, height) => {
+      scroll.measureInWindow((_scrollX, scrollY) => {
+        const overlap = y + height + KEYBOARD_OFFSET - keyboard.screenY;
+        if (overlap <= 0) {
+          return;
+        }
+        scroll.scrollTo({
+          y: scrollOffsetRef.current + overlap,
+          animated: true,
+        });
+      });
+    });
+  }, []);
+
+  const onScroll = useCallback((event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    scrollOffsetRef.current = event.nativeEvent.contentOffset.y;
   }, []);
 
   useEffect(() => {
@@ -44,20 +71,32 @@ export function Screen({ children, style, scroll = false, header }: ScreenProps)
       return undefined;
     }
 
-    const subscription = Keyboard.addListener('keyboardDidShow', () => {
-      const target = lastInputRef.current;
-      if (target == null) {
-        return;
-      }
-      scrollRef.current?.scrollResponderScrollNativeHandleToKeyboard(
-        target,
-        KEYBOARD_OFFSET,
-        true,
-      );
+    const show = Keyboard.addListener('keyboardDidShow', (event) => {
+      setKeyboardHeight(event.endCoordinates.height);
+    });
+    const hide = Keyboard.addListener('keyboardDidHide', () => {
+      setKeyboardHeight(0);
     });
 
-    return () => subscription.remove();
+    return () => {
+      show.remove();
+      hide.remove();
+    };
   }, [scroll]);
+
+  useEffect(() => {
+    if (!scroll || keyboardHeight === 0) {
+      return undefined;
+    }
+
+    const target = lastInputRef.current;
+    if (target == null) {
+      return undefined;
+    }
+
+    const frame = requestAnimationFrame(() => scrollToInput(target));
+    return () => cancelAnimationFrame(frame);
+  }, [keyboardHeight, scroll, scrollToInput]);
 
   return (
     <View style={[styles.root, { backgroundColor: colors.canvas }]}>
@@ -71,10 +110,15 @@ export function Screen({ children, style, scroll = false, header }: ScreenProps)
           {scroll ? (
             <ScrollView
               ref={scrollRef}
-              contentContainerStyle={[styles.content, style]}
+              contentContainerStyle={[
+                styles.content,
+                style,
+                keyboardHeight > 0 && { paddingBottom: spacing.xxl + keyboardHeight },
+              ]}
               showsVerticalScrollIndicator={false}
               keyboardShouldPersistTaps="handled"
-              automaticallyAdjustKeyboardInsets
+              onScroll={onScroll}
+              scrollEventThrottle={16}
             >
               {children}
             </ScrollView>
