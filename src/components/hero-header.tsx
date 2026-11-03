@@ -15,7 +15,7 @@ type HeroHeaderProps = {
 };
 
 /**
- * Editorial header shared by normal screens and form sheets: icon tile,
+ * Editorial header shared by every screen: icon tile,
  * optional eyebrow, large display title and a trailing action.
  */
 export function HeroHeader({ title, icon, eyebrow, leading, trailing }: HeroHeaderProps) {

@@ -1,4 +1,4 @@
-import { fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render } from '@testing-library/react-native';
 import { Text } from 'react-native';
 
 import { Sheet } from './sheet';
@@ -22,6 +22,47 @@ describe('Sheet', () => {
     );
 
     expect(view.queryByText('Sheet body')).toBeNull();
+  });
+
+  it('closes when the grabber is dragged down', async () => {
+    const onClose = jest.fn();
+    const view = await render(
+      <Sheet visible onClose={onClose}>
+        <Text>Sheet body</Text>
+      </Sheet>,
+    );
+
+    const dragArea = view.getByTestId('sheet-drag-area');
+    const touchEvent = (pageY: number) => ({
+      nativeEvent: {},
+      touchHistory: {
+        numberActiveTouches: 1,
+        indexOfSingleActiveTouch: 0,
+        mostRecentTimeStamp: pageY,
+        touchBank: [
+          {
+            touchActive: true,
+            startPageX: 0,
+            startPageY: 0,
+            startTimeStamp: 0,
+            currentPageX: 0,
+            currentPageY: pageY,
+            currentTimeStamp: pageY,
+            previousPageX: 0,
+            previousPageY: 0,
+            previousTimeStamp: 0,
+          },
+        ],
+      },
+    });
+
+    await act(async () => {
+      dragArea.props.onResponderGrant(touchEvent(0));
+      dragArea.props.onResponderMove(touchEvent(120));
+      dragArea.props.onResponderRelease(touchEvent(120));
+    });
+
+    expect(onClose).toHaveBeenCalled();
   });
 
   it('closes from the backdrop', async () => {

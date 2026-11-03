@@ -54,8 +54,15 @@ export function Sheet({
   const panResponder = useMemo(
     () =>
       PanResponder.create({
+        onStartShouldSetPanResponder: () => true,
+        onStartShouldSetPanResponderCapture: () => true,
         onMoveShouldSetPanResponder: (_event, gesture) =>
           gesture.dy > 6 && Math.abs(gesture.dy) > Math.abs(gesture.dx),
+        onMoveShouldSetPanResponderCapture: (_event, gesture) =>
+          gesture.dy > 6 && Math.abs(gesture.dy) > Math.abs(gesture.dx),
+        onPanResponderGrant: () => {
+          dragY.stopAnimation();
+        },
         onPanResponderMove: (_event, gesture) => {
           dragY.setValue(Math.max(0, gesture.dy));
         },
@@ -178,7 +185,7 @@ export function Sheet({
             pointerEvents="none"
             style={[styles.topAccent, { backgroundColor: colors.primary }]}
           />
-          <View style={styles.dragArea} {...panResponder.panHandlers}>
+          <View testID="sheet-drag-area" style={styles.dragArea} {...panResponder.panHandlers}>
             <View style={[styles.grabber, { backgroundColor: colors.hairline }]} />
           </View>
           {children}
@@ -220,7 +227,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
   },
   dragArea: {
-    height: 24,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
   },

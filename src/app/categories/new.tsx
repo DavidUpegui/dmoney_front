@@ -1,9 +1,9 @@
 import { Stack, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
-import { FormSheetHeader } from '@/components/form-sheet-header';
-import { FormSheetTopRule } from '@/components/form-sheet-top-rule';
 import { CategoryForm } from '@/components/category-form';
+import { Header } from '@/components/header';
+import { IconButton } from '@/components/icon-button';
 import { Screen } from '@/components/screen';
 import { useCreateCategory } from '@/lib/categories';
 import { spacing } from '@/theme';
@@ -18,23 +18,21 @@ export default function NewCategoryScreen() {
       <Stack.Screen
         options={{
           title: 'New category',
-          presentation: 'formSheet',
           headerShown: false,
-          sheetAllowedDetents: [0.8],
-          sheetGrabberVisible: false,
-          sheetCornerRadius: 10,
-          sheetExpandsWhenScrolledToEdge: false,
-          gestureEnabled: false,
         }}
       />
-      <Screen scroll header={<FormSheetTopRule />}>
-        <View style={styles.container}>
-          <FormSheetHeader
-            eyebrow="NEW"
+      <Screen
+        scroll
+        header={
+          <Header
             title="Category"
             icon="grid"
-            onClose={back}
+            eyebrow="NEW"
+            leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
           />
+        }
+      >
+        <View style={styles.container}>
           <CategoryForm
             submitLabel="Create"
             submitting={createCategory.isPending}
@@ -57,7 +55,6 @@ export default function NewCategoryScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    paddingTop: 0,
-    paddingBottom: spacing.lg,
+    paddingVertical: spacing.lg,
   },
 });

@@ -1,9 +1,9 @@
 import { Stack, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
+import { Header } from '@/components/header';
+import { IconButton } from '@/components/icon-button';
 import { Screen } from '@/components/screen';
-import { FormSheetHeader } from '@/components/form-sheet-header';
-import { FormSheetTopRule } from '@/components/form-sheet-top-rule';
 import { TagForm } from '@/components/tag-form';
 import { useCreateTag } from '@/lib/tags';
 import { spacing } from '@/theme';
@@ -18,23 +18,21 @@ export default function NewTagScreen() {
       <Stack.Screen
         options={{
           title: 'New tag',
-          presentation: 'formSheet',
           headerShown: false,
-          sheetAllowedDetents: [0.7],
-          sheetGrabberVisible: false,
-          sheetCornerRadius: 10,
-          sheetExpandsWhenScrolledToEdge: false,
-          gestureEnabled: false,
         }}
       />
-      <Screen scroll header={<FormSheetTopRule />}>
-        <View style={styles.container}>
-          <FormSheetHeader
-            eyebrow="NEW"
+      <Screen
+        scroll
+        header={
+          <Header
             title="Tag"
             icon="tag"
-            onClose={back}
+            eyebrow="NEW"
+            leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
           />
+        }
+      >
+        <View style={styles.container}>
           <TagForm
             submitLabel="Create"
             submitting={createTag.isPending}
@@ -55,7 +53,6 @@ export default function NewTagScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    paddingTop: 0,
-    paddingBottom: spacing.lg,
+    paddingVertical: spacing.lg,
   },
 });

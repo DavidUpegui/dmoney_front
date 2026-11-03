@@ -25,10 +25,8 @@ covered, stop and add it here; never invent a value or a component.
 - `src/components/category-icon.tsx` — the curated Lucide catalog and the
   renderer for icons chosen by the user on categories and subcategories.
 - `src/components/fab.tsx` — the floating primary create action.
-- `src/components/hero-header.tsx` — the shared editorial hero used by normal
-  screens and form sheets.
-- `src/components/form-sheet-header.tsx` — the form-sheet wrapper with a close
-  action.
+- `src/components/hero-header.tsx` — the shared editorial hero used by every
+  screen.
 - `src/lib/category-colors.ts` — the 12-token category palette (light/dark) and
   its resolution rules.
 - `src/app/dev/ui.tsx` — the gallery. Dev only; Settings → Development → UI kit.
@@ -226,10 +224,11 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - A 6 px dot marks the selected type. Do not rely on color alone.
 
 ### Header
-- Editorial hero shared with form sheets: 44 px icon tile (`primarySurface` +
+- Editorial hero used by every screen: 44 px icon tile (`primarySurface` +
   `primary`), optional eyebrow `label` in `primary`, `largeTitle` title and
   optional leading/trailing actions.
-- Detail and edit screens use a leading back `IconButton` with the same hero.
+- All form screens (create and edit) and detail screens use a leading back
+  `IconButton` with the same hero. There are no full-form sheets.
 - The icon is vertically centered against the text block.
 - Icons: `movements` (`arrow-left-right`) for Movements, `grid` for Categories,
   `tag` for Tags, `settings` for Settings.
@@ -269,40 +268,18 @@ not from more sizes. Never go below 12, except the platform tab bar.
   beyond tint. Web tabs use 11/16 600.
 
 ### Sheet
-- Native form sheet. The grabber is hidden on forms because swipe-to-dismiss is
-  disabled; the fixed second border is the top chrome. The in-sheet hero carries
-  the title.
-- Custom sheets (pickers, filters, date) use a 1 px top/side border, a 1 px
-  `primary` accent line touching the border and a soft `shadows.raised` to lift
-  them from the backdrop. They render a built-in grabber that can be dragged
-  down to dismiss the sheet.
-- Primary action pinned above the bottom safe area, full width, 52.
-- Cancel 36 high with 44 hit area, in the header or as a secondary action.
-- Action bar `surface` with a 1 px top `hairline`. Keyboard-safe scroll.
+- Sheets are only for single-choice pickers (icon, category/subcategory, date)
+  and filters. Full forms are screens.
+- They use a 1 px top/side border, a 1 px `primary` accent line touching the
+  border and a soft `shadows.raised` to lift them from the backdrop.
+- The built-in grabber at the top is a real drag handle: the panel follows the
+  finger, springs back below the threshold and dismisses past ~80 px.
 - `Screen` reserves the keyboard height as bottom padding and scrolls the
   focused input above the keyboard using its measured position plus an extra
   24 px; do not rely on the OS alone.
 - The backdrop fades in/out (ease-out on open, ease-in on close) while only the
   panel slides up. The backdrop itself never slides; no curtain effect.
 - No custom blurred header inside the sheet.
-
-### Form sheet header
-- Create forms use this sheet header; edit forms are full screens with the normal
-  `Header` and a leading back button.
-- Same editorial hero as normal screens: icon tile, eyebrow `label` in `primary`
-  (`NEW`), `largeTitle` title and a 44 px close button as trailing.
-- The icon is vertically centered against the title block.
-- The real border is the native sheet edge, rounded 10 px. A fixed 1 px
-  `primary` line sits 5 px below it, with 10 px before the hero; it stays
-  visible while the hero and form scroll. The form container has no extra top
-  padding.
-- Native swipe-to-dismiss is disabled on form sheets and the sheet no longer
-  expands when scrolling to the edge, so scrolling never closes them. The 44 px
-  `x` in the hero is the close action.
-- The native navigation title and grabber are hidden. Keep the hero inside the
-  scroll content, with 12 px before the form.
-- Icons: `movements` for movements, `grid` for categories, `list` for
-  subcategories, `tag` for tags.
 
 ### Icon
 - Lucide outline, 2 px stroke, sizes 16 / 18 / 20 / 24 / 40.
@@ -326,9 +303,9 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - **List screen**: header → optional summary (screen-specific) → search/filter →
   list sections → FAB → tab bar. Day label `label`; day net in a pill
   (income/outcome tint); rows in a `ListGroup`.
-- **Form sheet**: editorial hero (icon, eyebrow, title, close) → type
-  selector → amount hero → classification → details → tags → pinned primary
-  action. No account, avatar or invented metadata.
+- **Form screen**: header hero with a leading back → type selector → amount
+  hero → classification → details → tags → pinned primary action. No account,
+  avatar or invented metadata.
 - **Detail**: header → summary section → actions → related list.
 - One accent per screen. The amount being typed stays `ink`; semantic color is
   for recorded money, not for the input.
@@ -397,7 +374,7 @@ The images are the north star for layout and type. Ignore the invented content
 
 **2026-11-02 — form controls and money.** Added the category icon/color model,
 the COP money input, the date picker, the icon-and-color select fields and the
-keyboard-safe form sheet. Category colors are limited to the glyph and its 16%
+keyboard-safe forms. Category colors are limited to the glyph and its 16%
 tile; amounts and types keep semantic color. Money displays 0–2 decimals and
 inputs group thousands with `.` while typing, with `,` as the decimal
 separator. The icon catalog grew from 67 to ~150 curated Lucide slugs. The
@@ -406,9 +383,9 @@ Sheets fade the backdrop and slide only the panel. The icon grid uses five
 flexible columns across the width, and the default/inherit row previews the
 target appearance. “No color” is a real state: neutral glyph, neutral tile, no
 teal fallback. Primary creation moved from the header to a floating `+` above
-the tab bar on the three list screens. Form sheets now carry an editorial hero
-(icon, eyebrow, large title and close) instead of the native title. Normal
-screen headers share the same hero, with matching icons.
+the tab bar on the three list screens. All create and edit forms are now full
+screens with the editorial hero and a leading back button; only single-choice
+pickers and filters remain as sheets. Custom sheets have a draggable grabber.
 
 **2026-11-01 — probe v2.** Four palettes, five fonts, three surface models, two
 densities, two money treatments and three dark canvases, compared at 390 px in
