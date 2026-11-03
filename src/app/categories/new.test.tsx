@@ -60,7 +60,7 @@ describe('NewCategoryScreen', () => {
     const view = await render(<NewCategoryScreen />);
 
     await fireEvent.changeText(view.getByLabelText('Name'), 'Food');
-    await fireEvent.press(view.getByLabelText('Icon'));
+    await fireEvent.press(view.getByLabelText('Change icon'));
     await fireEvent.press(view.getByLabelText('House icon'));
     await fireEvent.press(view.getByLabelText('Color Amber'));
     await fireEvent.press(view.getByRole('button', { name: 'Create' }));

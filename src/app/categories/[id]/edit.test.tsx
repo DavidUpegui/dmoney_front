@@ -96,7 +96,7 @@ describe('EditCategoryScreen', () => {
 
     const view = await render(<EditCategoryScreen />);
 
-    await fireEvent.press(view.getByLabelText('Icon'));
+    await fireEvent.press(view.getByLabelText('Change icon'));
     await fireEvent.press(view.getByLabelText('Default icon'));
     await fireEvent.press(view.getByLabelText('Default color'));
     await fireEvent.press(view.getByRole('button', { name: 'Save' }));

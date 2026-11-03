@@ -1,16 +1,18 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { CategoryIconTile, categoryIconLabel } from '@/components/category-icon';
 import { ColorPicker } from '@/components/color-picker';
 import { FormBanner } from '@/components/form-banner';
 import { FormSection } from '@/components/form-section';
+import { Icon } from '@/components/icon';
 import { IconPicker } from '@/components/icon-picker';
 import { TextInput } from '@/components/text-input';
 import { ThemedText } from '@/components/themed-text';
 import { categoryColorLabel } from '@/lib/category-colors';
-import { layout, spacing } from '@/theme';
+import { useColors } from '@/lib/theme';
+import { layout, radius, spacing } from '@/theme';
 import { validateDescription, validateName } from '@/utils/field-validation';
 
 export type SubcategoryFormValues = {
@@ -43,6 +45,7 @@ export function SubcategoryForm({
   deleting = false,
   onSubmit,
 }: SubcategoryFormProps) {
+  const colors = useColors();
   const [name, setName] = useState(defaultValues?.name ?? '');
   const [description, setDescription] = useState(defaultValues?.description ?? '');
   const [icon, setIcon] = useState<string | null>(defaultValues?.icon ?? null);
@@ -91,7 +94,32 @@ export function SubcategoryForm({
 
       <FormSection title="Appearance" footer="Unset values inherit from the category.">
         <View style={styles.preview}>
-          <CategoryIconTile icon={effectiveIcon} color={effectiveColor} size={24} />
+          <IconPicker
+            value={icon}
+            color={color}
+            inheritedIcon={inheritedIcon}
+            inheritedColor={inheritedColor}
+            onChange={setIcon}
+            noneLabel="Inherit icon from category"
+            trigger={(open) => (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Change icon"
+                onPress={open}
+                style={({ pressed }) => [styles.iconTrigger, pressed && styles.pressed]}
+              >
+                <CategoryIconTile icon={effectiveIcon} color={effectiveColor} size={24} />
+                <View
+                  style={[
+                    styles.editBadge,
+                    { backgroundColor: colors.surface, borderColor: colors.hairline },
+                  ]}
+                >
+                  <Icon name="pencil" size={14} tone="secondary" />
+                </View>
+              </Pressable>
+            )}
+          />
           <View style={styles.previewText}>
             <ThemedText variant="rowTitle">
               {icon != null ? categoryIconLabel(icon) : 'Inherit icon'}
@@ -101,14 +129,6 @@ export function SubcategoryForm({
             </ThemedText>
           </View>
         </View>
-        <IconPicker
-          value={icon}
-          color={color}
-          inheritedIcon={inheritedIcon}
-          inheritedColor={inheritedColor}
-          onChange={setIcon}
-          noneLabel="Inherit icon from category"
-        />
         <ColorPicker
           value={color}
           onChange={setColor}
@@ -139,6 +159,24 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
+  },
+  iconTrigger: {
+    alignSelf: 'flex-start',
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+  editBadge: {
+    position: 'absolute',
+    right: -4,
+    bottom: -4,
+    width: 20,
+    height: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radius.full,
+    borderCurve: 'continuous',
+    borderWidth: 1,
   },
   previewText: {
     flex: 1,

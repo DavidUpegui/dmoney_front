@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -24,6 +24,8 @@ type IconPickerProps = {
   inheritedColor?: string | null;
   noneLabel?: string;
   label?: string;
+  /** Custom trigger; receives the function that opens the sheet. */
+  trigger?: (open: () => void) => ReactNode;
 };
 
 function matches(option: CategoryIconOption, term: string): boolean {
@@ -45,6 +47,7 @@ export function IconPicker({
   inheritedColor = null,
   noneLabel = 'Default icon',
   label = 'Icon',
+  trigger,
 }: IconPickerProps) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
@@ -75,24 +78,35 @@ export function IconPicker({
 
   return (
     <View style={styles.container}>
-      <ThemedText variant="subhead">{label}</ThemedText>
+      {trigger != null ? (
+        trigger(() => setOpen(true))
+      ) : (
+        <>
+          <ThemedText variant="subhead">{label}</ThemedText>
 
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={label}
-        onPress={() => setOpen(true)}
-        style={({ pressed }) => [
-          styles.field,
-          { backgroundColor: colors.sunken, borderColor: colors.hairline },
-          pressed && styles.pressed,
-        ]}
-      >
-        <CategoryIcon icon={effectiveIcon} color={effectiveColor} size={18} />
-        <ThemedText variant="subhead" tone="secondary" style={styles.fieldText} numberOfLines={1}>
-          {current}
-        </ThemedText>
-        <Icon name="chevron" size={16} tone="faint" />
-      </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={label}
+            onPress={() => setOpen(true)}
+            style={({ pressed }) => [
+              styles.field,
+              { backgroundColor: colors.sunken, borderColor: colors.hairline },
+              pressed && styles.pressed,
+            ]}
+          >
+            <CategoryIcon icon={effectiveIcon} color={effectiveColor} size={18} />
+            <ThemedText
+              variant="subhead"
+              tone="secondary"
+              style={styles.fieldText}
+              numberOfLines={1}
+            >
+              {current}
+            </ThemedText>
+            <Icon name="chevron" size={16} tone="faint" />
+          </Pressable>
+        </>
+      )}
 
       <Modal visible={open} transparent animationType="slide" onRequestClose={close}>
         <Pressable

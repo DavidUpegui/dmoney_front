@@ -1,4 +1,5 @@
 import { fireEvent, render } from '@testing-library/react-native';
+import { Pressable, Text } from 'react-native';
 
 import { IconPicker } from './icon-picker';
 
@@ -34,6 +35,29 @@ describe('IconPicker', () => {
     await fireEvent.press(view.getByLabelText('Default icon'));
 
     expect(onChange).toHaveBeenCalledWith(null);
+  });
+
+  it('opens from a custom trigger', async () => {
+    const onChange = jest.fn();
+    const view = await render(
+      <IconPicker
+        value={null}
+        color={null}
+        onChange={onChange}
+        trigger={(open) => (
+          <Pressable accessibilityLabel="Change icon" onPress={open}>
+            <Text>Tile</Text>
+          </Pressable>
+        )}
+      />,
+    );
+
+    await fireEvent.press(view.getByLabelText('Change icon'));
+    expect(view.getByText('Choose icon')).toBeTruthy();
+
+    await fireEvent.press(view.getByLabelText('House icon'));
+
+    expect(onChange).toHaveBeenCalledWith('house');
   });
 
   it('shows the configured none label', async () => {

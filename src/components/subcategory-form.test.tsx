@@ -30,7 +30,7 @@ describe('SubcategoryForm appearance', () => {
     const view = await render(<SubcategoryForm submitLabel="Create" onSubmit={onSubmit} />);
 
     await fireEvent.changeText(view.getByLabelText('Name'), 'Vegetables');
-    await fireEvent.press(view.getByLabelText('Icon'));
+    await fireEvent.press(view.getByLabelText('Change icon'));
     await fireEvent.press(view.getByLabelText('Carrot icon'));
     await fireEvent.press(view.getByLabelText('Color Green'));
     await fireEvent.press(view.getByRole('button', { name: 'Create' }));
@@ -54,7 +54,7 @@ describe('SubcategoryForm appearance', () => {
       />,
     );
 
-    await fireEvent.press(view.getByLabelText('Icon'));
+    await fireEvent.press(view.getByLabelText('Change icon'));
     await fireEvent.press(view.getByLabelText('Inherit icon from category'));
     await fireEvent.press(view.getByLabelText('Inherit color from category'));
     await fireEvent.press(view.getByRole('button', { name: 'Save' }));

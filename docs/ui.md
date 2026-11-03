@@ -263,6 +263,9 @@ not from more sizes. Never go below 12, except the platform tab bar.
   slugs fall back to `tag`.
 - Category colors follow the palette rules above; chrome icons keep their
   semantic tones.
+- In category and subcategory forms the 44 px appearance tile is the icon
+  trigger (pencil badge); the color picker stays inline below. There is no
+  separate icon dropdown.
 
 ## Composition
 
@@ -341,7 +344,8 @@ the COP money input, the date picker, the icon-and-color select fields and the
 keyboard-safe form sheet. Category colors are limited to the glyph and its 16%
 tile; amounts and types keep semantic color. Money displays 0–2 decimals and
 inputs group thousands with `.` while typing, with `,` as the decimal
-separator. The icon catalog grew from 67 to ~150 curated Lucide slugs.
+separator. The icon catalog grew from 67 to ~150 curated Lucide slugs. The
+appearance preview tile is the icon trigger; the color picker stays inline.
 
 **2026-11-01 — probe v2.** Four palettes, five fonts, three surface models, two
 densities, two money treatments and three dark canvases, compared at 390 px in

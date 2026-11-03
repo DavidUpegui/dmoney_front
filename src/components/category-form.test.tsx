@@ -24,7 +24,7 @@ describe('CategoryForm appearance', () => {
     const view = await render(<CategoryForm submitLabel="Create" onSubmit={onSubmit} />);
 
     await fireEvent.changeText(view.getByLabelText('Name'), 'Food');
-    await fireEvent.press(view.getByLabelText('Icon'));
+    await fireEvent.press(view.getByLabelText('Change icon'));
     await fireEvent.press(view.getByLabelText('Carrot icon'));
     await fireEvent.press(view.getByLabelText('Color Green'));
     await fireEvent.press(view.getByRole('button', { name: 'Create' }));
@@ -46,7 +46,7 @@ describe('CategoryForm appearance', () => {
       />,
     );
 
-    await fireEvent.press(view.getByLabelText('Icon'));
+    await fireEvent.press(view.getByLabelText('Change icon'));
     await fireEvent.press(view.getByLabelText('Default icon'));
     await fireEvent.press(view.getByLabelText('Default color'));
     await fireEvent.press(view.getByRole('button', { name: 'Save' }));
