@@ -47,7 +47,7 @@ export default function CategoryDetailScreen() {
         <Header
           title={categoryData?.name ?? 'Category'}
           eyebrowIcon="grid"
-          eyebrow="CATEGORY"
+          eyebrow="DETAILS"
           leading={
             <IconButton name="back" accessibilityLabel="Back" onPress={back} />
           }

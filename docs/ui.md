@@ -233,6 +233,8 @@ not from more sizes. Never go below 12, except the platform tab bar.
   edit and detail) use a leading back `IconButton` and a 14 px inline module
   icon next to the eyebrow, so two large tiles never compete.
 - The icon is vertically centered against the text block.
+- Eyebrow copy names the context: `TRACKER` on list tabs, `NEW` and `EDIT` on
+  forms, `DETAILS` on read-only detail screens.
 - Eyebrow and title sit 4–5 px apart: no gap plus a -4 px top margin on the
   `largeTitle` to offset its line-height leading.
 - Icons: `movements` (`arrow-left-right`) for Movements, `grid` for Categories,

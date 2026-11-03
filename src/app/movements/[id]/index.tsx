@@ -63,7 +63,7 @@ export default function MovementDetailScreen() {
         <Header
           title="Movement"
           eyebrowIcon="movements"
-          eyebrow="MOVEMENT"
+          eyebrow="DETAILS"
           leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
           action={
             <IconButton
