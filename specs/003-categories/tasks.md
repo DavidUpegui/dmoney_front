@@ -47,3 +47,23 @@
 ## FCAT10 — Query invalidation
 - [x] Create/edit/delete invalidate list, detail and subcategories (`lib`)
 - [x] **Validado** — `fcat10_*` (1 tests)
+
+## FCAT11 — Pick a category icon and color
+- [x] Icon catalog, color palette and pickers (`components`, `lib`)
+- [x] `CategoryForm` appearance section, default reset and preview (`components`)
+- [x] Create/edit screens submit and clear icon/color (`app`)
+- [x] **Validado** — `fcat11_*` (6 tests)
+
+## FCAT12 — Render the category appearance
+- [x] Tinted icon in the category list and detail (`app`)
+- [x] Default icon and color when unset or unknown (`components`)
+- [x] **Validado** — `fcat12_*` (3 tests)
+
+## FCAT13 — Pick or inherit a subcategory appearance
+- [x] `SubcategoryForm` icon/color with explicit inherit options (`components`)
+- [x] Create/edit screens submit and clear icon/color (`app`)
+- [x] **Validado** — `fcat13_*` (7 tests)
+
+## FCAT14 — Render the effective subcategory appearance
+- [x] Subcategory rows inherit the category's icon and color (`app`)
+- [x] **Validado** — `fcat14_*` (3 tests)

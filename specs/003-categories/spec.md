@@ -42,6 +42,16 @@ subcategories. Everything is scoped to the authenticated user.
   still has movements is shown inline and the subcategory remains.
 - **FCAT10** — Every mutation invalidates the queries it affects: the category
   list, the category detail and the subcategory list.
+- **FCAT11** — The category form lets the user pick a Lucide icon and a palette
+  color, both optional and resettable to the default, and submits them with the
+  category.
+- **FCAT12** — The category list and detail render the category's icon tinted
+  with its color, falling back to the default appearance when either is unset or
+  unknown.
+- **FCAT13** — The subcategory form lets the user pick its own Lucide icon and
+  palette color, or explicitly inherit the category's, both optional.
+- **FCAT14** — Subcategory rows render their effective icon and color,
+  inheriting the category's value for whichever field is unset.
 
 `FSYS01` covers the four states and `FSYS03` the server message; they are not
 duplicated here.
@@ -89,17 +99,32 @@ duplicated here.
 
 ```ts
 type CategoryType = 'INCOME' | 'OUTCOME';
-type Category = { id: string; name: string; description: string; type: CategoryType };
+type Category = {
+  id: string;
+  name: string;
+  description: string;
+  type: CategoryType;
+  icon: string | null;
+  color: string | null;
+};
 type Subcategory = {
   categoryId: string;
   subcategoryId: string;
   subcategoryName: string;
   subcategoryDescription: string;
+  icon: string | null;
+  color: string | null;
 };
 ```
 
 Name and description are trimmed; name is required and max 100 client-side,
 description max 255.
+
+`icon` is a kebab-case Lucide slug chosen from the app's curated catalog;
+`color` is a token from the app's 12-token palette. Both are opaque strings on
+the wire. A category `null` renders the default tag icon and teal tint. A
+subcategory `null` inherits the category's value; the UI resolves it and never
+writes the inherited value back.
 
 ## Out of Scope
 
