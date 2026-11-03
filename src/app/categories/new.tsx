@@ -28,7 +28,6 @@ export default function NewCategoryScreen() {
           <FormSheetHeader
             eyebrow="NEW"
             title="Category"
-            subtitle="Group your movements by type."
             icon="grid"
             onClose={back}
           />

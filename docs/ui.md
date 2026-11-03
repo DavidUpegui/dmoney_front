@@ -226,12 +226,12 @@ not from more sizes. Never go below 12, except the platform tab bar.
 
 ### Header
 - Editorial hero shared with form sheets: 44 px icon tile (`primarySurface` +
-  `primary`), optional eyebrow `label` in `primary`, `largeTitle` title,
-  optional `subhead` subtitle and optional trailing action.
+  `primary`), optional eyebrow `label` in `primary`, `largeTitle` title and
+  optional trailing action.
 - The icon is vertically centered against the text block.
 - Icons: `list` for Movements, `grid` for Categories, `tag` for Tags,
   `settings` for Settings.
-- The bar adds 12 px below the safe area; no avatar or decorative gradient.
+- The bar adds 16 px below the safe area; no avatar or decorative gradient.
 - Primary creation is a FAB, not a header action.
 
 ### Fab
@@ -280,12 +280,11 @@ not from more sizes. Never go below 12, except the platform tab bar.
 
 ### Form sheet header
 - Same editorial hero as normal screens: icon tile, eyebrow `label` in `primary`
-  (`NEW`/`EDIT`), `largeTitle` title, `subhead` subtitle and a 44 px close
-  button as trailing.
-- The icon is vertically centered and the subtitle keeps a transparent
-  background plus a 4 px gap so descenders are not clipped.
+  (`NEW`/`EDIT`), `largeTitle` title and a 44 px close button as trailing.
+- The icon is vertically centered against the title block.
 - The native navigation title is hidden; keep the sheet grabber and swipe to
-  dismiss. Keep the hero inside the scroll content, with 12 px before the form.
+  dismiss. Keep the hero inside the scroll content, with 4 px extra above the
+  form container padding and 12 px before the form.
 - Icons: `wallet` for movements, `grid` for categories, `list` for
   subcategories, `tag` for tags.
 
@@ -311,7 +310,7 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - **List screen**: header → optional summary (screen-specific) → search/filter →
   list sections → FAB → tab bar. Day label `label`; day net in a pill
   (income/outcome tint); rows in a `ListGroup`.
-- **Form sheet**: editorial hero (icon, eyebrow, title, subtitle, close) → type
+- **Form sheet**: editorial hero (icon, eyebrow, title, close) → type
   selector → amount hero → classification → details → tags → pinned primary
   action. No account, avatar or invented metadata.
 - **Detail**: header → summary section → actions → related list.
@@ -392,8 +391,8 @@ flexible columns across the width, and the default/inherit row previews the
 target appearance. “No color” is a real state: neutral glyph, neutral tile, no
 teal fallback. Primary creation moved from the header to a floating `+` above
 the tab bar on the three list screens. Form sheets now carry an editorial hero
-(icon, eyebrow, large title, subtitle and close) instead of the native title.
-Normal screen headers share the same hero, with matching icons and subtitles.
+(icon, eyebrow, large title and close) instead of the native title. Normal
+screen headers share the same hero, with matching icons.
 
 **2026-11-01 — probe v2.** Four palettes, five fonts, three surface models, two
 densities, two money treatments and three dark canvases, compared at 390 px in

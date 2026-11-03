@@ -10,16 +10,14 @@ type HeroHeaderProps = {
   title: string;
   icon?: IconName;
   eyebrow?: string;
-  subtitle?: string;
   trailing?: ReactNode;
 };
 
 /**
  * Editorial header shared by normal screens and form sheets: icon tile,
- * optional eyebrow, large display title, optional subtitle and a trailing
- * action.
+ * optional eyebrow, large display title and a trailing action.
  */
-export function HeroHeader({ title, icon, eyebrow, subtitle, trailing }: HeroHeaderProps) {
+export function HeroHeader({ title, icon, eyebrow, trailing }: HeroHeaderProps) {
   const colors = useColors();
 
   return (
@@ -39,11 +37,6 @@ export function HeroHeader({ title, icon, eyebrow, subtitle, trailing }: HeroHea
         <ThemedText variant="largeTitle" numberOfLines={2}>
           {title}
         </ThemedText>
-        {subtitle != null ? (
-          <ThemedText variant="subhead" tone="secondary" style={styles.subtitle}>
-            {subtitle}
-          </ThemedText>
-        ) : null}
       </View>
 
       {trailing}
@@ -68,8 +61,5 @@ const styles = StyleSheet.create({
   text: {
     flex: 1,
     gap: spacing.xs,
-  },
-  subtitle: {
-    backgroundColor: 'transparent',
   },
 });

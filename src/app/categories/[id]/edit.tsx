@@ -32,7 +32,6 @@ export default function EditCategoryScreen() {
           <FormSheetHeader
             eyebrow="EDIT"
             title="Category"
-            subtitle="Update the name, type or appearance."
             icon="grid"
             onClose={back}
           />

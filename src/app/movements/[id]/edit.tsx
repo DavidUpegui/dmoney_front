@@ -42,7 +42,6 @@ export default function EditMovementScreen() {
           <FormSheetHeader
             eyebrow="EDIT"
             title="Movement"
-            subtitle="Update the details or remove it."
             icon="wallet"
             onClose={back}
           />

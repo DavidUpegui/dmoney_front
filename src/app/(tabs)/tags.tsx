@@ -23,12 +23,7 @@ export default function TagsScreen() {
     <Screen
       scroll
       header={
-        <Header
-          title="Tags"
-          icon="tag"
-          eyebrow="TRACKER"
-          subtitle="Label movements for easier filtering."
-        />
+        <Header title="Tags" icon="tag" eyebrow="TRACKER" />
       }
       fab={
         hasContent ? (

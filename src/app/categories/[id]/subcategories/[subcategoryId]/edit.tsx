@@ -56,7 +56,6 @@ export default function EditSubcategoryScreen() {
           <FormSheetHeader
             eyebrow="EDIT"
             title="Subcategory"
-            subtitle="Update its details or appearance."
             icon="list"
             onClose={back}
           />

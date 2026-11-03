@@ -28,7 +28,6 @@ export default function NewTagScreen() {
           <FormSheetHeader
             eyebrow="NEW"
             title="Tag"
-            subtitle="Label movements for easier filtering."
             icon="tag"
             onClose={back}
           />

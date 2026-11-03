@@ -9,14 +9,12 @@ describe('Header', () => {
         title="Movements"
         icon="list"
         eyebrow="TRACKER"
-        subtitle="Your latest activity"
         action={<HeaderAction label="Close" onPress={jest.fn()} />}
       />,
     );
 
     expect(view.getByText('TRACKER')).toBeTruthy();
     expect(view.getByText('Movements')).toBeTruthy();
-    expect(view.getByText('Your latest activity')).toBeTruthy();
     expect(view.getByText('Close')).toBeTruthy();
   });
 });

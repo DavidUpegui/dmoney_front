@@ -13,10 +13,9 @@ type HeaderProps = {
   action?: ReactNode;
   icon?: IconName;
   eyebrow?: string;
-  subtitle?: string;
 };
 
-export function Header({ title, action, icon, eyebrow, subtitle }: HeaderProps) {
+export function Header({ title, action, icon, eyebrow }: HeaderProps) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
 
@@ -26,7 +25,7 @@ export function Header({ title, action, icon, eyebrow, subtitle }: HeaderProps) 
         styles.bar,
         {
           backgroundColor: colors.canvas,
-          paddingTop: insets.top + spacing.md,
+          paddingTop: insets.top + spacing.lg,
           paddingLeft: insets.left + layout.screenPadding,
           paddingRight: insets.right + layout.screenPadding,
         },
@@ -36,7 +35,6 @@ export function Header({ title, action, icon, eyebrow, subtitle }: HeaderProps) 
         title={title}
         icon={icon}
         eyebrow={eyebrow}
-        subtitle={subtitle}
         trailing={action}
       />
     </View>

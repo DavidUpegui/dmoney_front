@@ -28,12 +28,7 @@ export default function CategoriesScreen() {
     <Screen
       scroll
       header={
-        <Header
-          title="Categories"
-          icon="grid"
-          eyebrow="TRACKER"
-          subtitle="Group your movements by type."
-        />
+        <Header title="Categories" icon="grid" eyebrow="TRACKER" />
       }
       fab={
         hasContent ? (

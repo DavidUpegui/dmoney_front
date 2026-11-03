@@ -30,11 +30,6 @@ export default function NewSubcategoryScreen() {
           <FormSheetHeader
             eyebrow="NEW"
             title="Subcategory"
-            subtitle={
-              category.data?.name != null
-                ? `Inside ${category.data.name}.`
-                : 'Add it inside this category.'
-            }
             icon="list"
             onClose={back}
           />

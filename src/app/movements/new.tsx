@@ -28,7 +28,6 @@ export default function NewMovementScreen() {
           <FormSheetHeader
             eyebrow="NEW"
             title="Movement"
-            subtitle="Add the amount, category and date."
             icon="wallet"
             onClose={back}
           />

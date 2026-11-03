@@ -42,7 +42,6 @@ export default function EditTagScreen() {
           <FormSheetHeader
             eyebrow="EDIT"
             title="Tag"
-            subtitle="Update the name or description."
             icon="tag"
             onClose={back}
           />

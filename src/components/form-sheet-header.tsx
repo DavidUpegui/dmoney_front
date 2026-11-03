@@ -3,24 +3,22 @@ import { StyleSheet, View } from 'react-native';
 import { HeroHeader } from '@/components/hero-header';
 import { IconButton } from '@/components/icon-button';
 import type { IconName } from '@/components/icon';
-import { layout } from '@/theme';
+import { layout, spacing } from '@/theme';
 
 type FormSheetHeaderProps = {
   eyebrow: string;
   title: string;
-  subtitle?: string;
   icon: IconName;
   onClose?: () => void;
 };
 
 /**
  * Editorial hero for form sheets. The native header is hidden so this carries
- * the title, an eyebrow, a subtitle and the close action.
+ * the title, an eyebrow and the close action.
  */
 export function FormSheetHeader({
   eyebrow,
   title,
-  subtitle,
   icon,
   onClose,
 }: FormSheetHeaderProps) {
@@ -30,7 +28,6 @@ export function FormSheetHeader({
         icon={icon}
         eyebrow={eyebrow}
         title={title}
-        subtitle={subtitle}
         trailing={
           onClose != null ? (
             <IconButton name="close" accessibilityLabel="Close" onPress={onClose} />
@@ -43,6 +40,7 @@ export function FormSheetHeader({
 
 const styles = StyleSheet.create({
   header: {
+    marginTop: spacing.xs,
     marginBottom: layout.sectionGap,
   },
 });
