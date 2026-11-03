@@ -100,19 +100,19 @@ export function CategoryForm({
       </FormSection>
 
       <FormSection title="Appearance">
-        <View style={styles.preview}>
-          <IconPicker
-            value={icon}
-            color={color}
-            onChange={setIcon}
-            noneLabel="Default icon"
-            trigger={(open) => (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Change icon"
-                onPress={open}
-                style={({ pressed }) => [styles.iconTrigger, pressed && styles.pressed]}
-              >
+        <IconPicker
+          value={icon}
+          color={color}
+          onChange={setIcon}
+          noneLabel="Default icon"
+          trigger={(open) => (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Change icon"
+              onPress={open}
+              style={({ pressed }) => [styles.preview, pressed && styles.pressed]}
+            >
+              <View style={styles.iconTrigger}>
                 <CategoryIconTile icon={icon} color={color} size={24} />
                 <View
                   style={[
@@ -122,23 +122,19 @@ export function CategoryForm({
                 >
                   <Icon name="pencil" size={14} tone="secondary" />
                 </View>
-              </Pressable>
-            )}
-          />
-          <View style={styles.previewText}>
-            <ThemedText variant="rowTitle">
-              {categoryIconLabel(icon) ?? 'Default icon'}
-            </ThemedText>
-            <ThemedText variant="caption" tone="secondary">
-              {categoryColorLabel(color) ?? 'Default color'}
-            </ThemedText>
-          </View>
-        </View>
-        <ColorPicker
-          value={color}
-          onChange={setColor}
-          noneLabel="Default color"
+              </View>
+              <View style={styles.previewText}>
+                <ThemedText variant="rowTitle">
+                  {categoryIconLabel(icon) ?? 'Default icon'}
+                </ThemedText>
+                <ThemedText variant="caption" tone="secondary">
+                  {categoryColorLabel(color) ?? 'No color'}
+                </ThemedText>
+              </View>
+            </Pressable>
+          )}
         />
+        <ColorPicker value={color} onChange={setColor} noneLabel="No color" />
       </FormSection>
 
       <Button title={submitLabel} size="lg" loading={submitting} onPress={submit} />
@@ -159,7 +155,8 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   iconTrigger: {
-    alignSelf: 'flex-start',
+    width: 44,
+    height: 44,
   },
   pressed: {
     opacity: 0.7,

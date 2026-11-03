@@ -349,12 +349,11 @@ type CategoryIconProps = {
 };
 
 export function CategoryIcon({ icon, color, size = 18, testID }: CategoryIconProps) {
-  const { scheme } = useTheme();
+  const { colors, scheme } = useTheme();
   const { Icon } = categoryIconOption(icon);
+  const glyphColor = categoryColorHex(color, scheme) ?? colors.inkSecondary;
 
-  return (
-    <Icon testID={testID} size={size} color={categoryColorHex(color, scheme)} strokeWidth={2} />
-  );
+  return <Icon testID={testID} size={size} color={glyphColor} strokeWidth={2} />;
 }
 
 type CategoryIconTileProps = {
@@ -365,10 +364,11 @@ type CategoryIconTileProps = {
 
 /** Square tinted tile used in the forms and as a preview of the appearance. */
 export function CategoryIconTile({ icon, color, size = 22 }: CategoryIconTileProps) {
-  const { scheme } = useTheme();
+  const { colors, scheme } = useTheme();
+  const tint = categoryColorTint(color, scheme);
 
   return (
-    <View style={[styles.tile, { backgroundColor: categoryColorTint(color, scheme) }]}>
+    <View style={[styles.tile, { backgroundColor: tint ?? colors.sunken }]}>
       <CategoryIcon icon={icon} color={color} size={size} />
     </View>
   );

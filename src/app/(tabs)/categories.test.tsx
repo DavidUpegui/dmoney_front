@@ -77,7 +77,7 @@ describe('CategoriesScreen', () => {
 
     const view = await render(<CategoriesScreen />);
 
-    expect(tileBackground(view, 'category-icon-3')).toBe('#0F766E29');
+    expect(tileBackground(view, 'category-icon-3')).toBe('#F2EDE6');
   });
 
   it('fcat01_renders_categories', async () => {

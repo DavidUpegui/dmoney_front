@@ -14,13 +14,13 @@ type ColorPickerProps = {
 };
 
 /**
- * Inline palette selector. `null` renders the "none" swatch: the default color
- * on a category, or "inherit" on a subcategory.
+ * Inline palette selector. `null` renders the "none" swatch: no color on a
+ * category, or "inherit" on a subcategory.
  */
 export function ColorPicker({
   value,
   onChange,
-  noneLabel = 'Default color',
+  noneLabel = 'No color',
   label = 'Color',
 }: ColorPickerProps) {
   const colors = useColors();

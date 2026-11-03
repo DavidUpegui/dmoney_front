@@ -93,21 +93,21 @@ export function SubcategoryForm({
       </FormSection>
 
       <FormSection title="Appearance" footer="Unset values inherit from the category.">
-        <View style={styles.preview}>
-          <IconPicker
-            value={icon}
-            color={color}
-            inheritedIcon={inheritedIcon}
-            inheritedColor={inheritedColor}
-            onChange={setIcon}
-            noneLabel="Inherit icon from category"
-            trigger={(open) => (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Change icon"
-                onPress={open}
-                style={({ pressed }) => [styles.iconTrigger, pressed && styles.pressed]}
-              >
+        <IconPicker
+          value={icon}
+          color={color}
+          inheritedIcon={inheritedIcon}
+          inheritedColor={inheritedColor}
+          onChange={setIcon}
+          noneLabel="Inherit icon from category"
+          trigger={(open) => (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Change icon"
+              onPress={open}
+              style={({ pressed }) => [styles.preview, pressed && styles.pressed]}
+            >
+              <View style={styles.iconTrigger}>
                 <CategoryIconTile icon={effectiveIcon} color={effectiveColor} size={24} />
                 <View
                   style={[
@@ -117,18 +117,18 @@ export function SubcategoryForm({
                 >
                   <Icon name="pencil" size={14} tone="secondary" />
                 </View>
-              </Pressable>
-            )}
-          />
-          <View style={styles.previewText}>
-            <ThemedText variant="rowTitle">
-              {icon != null ? categoryIconLabel(icon) : 'Inherit icon'}
-            </ThemedText>
-            <ThemedText variant="caption" tone="secondary">
-              {color != null ? categoryColorLabel(color) : 'Inherit color'}
-            </ThemedText>
-          </View>
-        </View>
+              </View>
+              <View style={styles.previewText}>
+                <ThemedText variant="rowTitle">
+                  {icon != null ? categoryIconLabel(icon) : 'Inherit icon'}
+                </ThemedText>
+                <ThemedText variant="caption" tone="secondary">
+                  {color != null ? categoryColorLabel(color) : 'Inherit color'}
+                </ThemedText>
+              </View>
+            </Pressable>
+          )}
+        />
         <ColorPicker
           value={color}
           onChange={setColor}
@@ -161,7 +161,8 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   iconTrigger: {
-    alignSelf: 'flex-start',
+    width: 44,
+    height: 44,
   },
   pressed: {
     opacity: 0.7,

@@ -48,7 +48,7 @@ describe('CategoryForm appearance', () => {
 
     await fireEvent.press(view.getByLabelText('Change icon'));
     await fireEvent.press(view.getByLabelText('Default icon'));
-    await fireEvent.press(view.getByLabelText('Default color'));
+    await fireEvent.press(view.getByLabelText('No color'));
     await fireEvent.press(view.getByRole('button', { name: 'Save' }));
 
     expect(onSubmit).toHaveBeenCalledWith({

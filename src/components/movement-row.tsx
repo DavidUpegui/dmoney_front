@@ -32,6 +32,7 @@ export function MovementRow({
 }: MovementRowProps) {
   const colors = useColors();
   const { scheme } = useTheme();
+  const iconTint = categoryColorTint(categoryColor, scheme);
 
   const title = subcategoryName ?? categoryName;
   const meta = [
@@ -51,9 +52,7 @@ export function MovementRow({
         pressed && styles.pressed,
       ]}
     >
-      <View
-        style={[styles.iconTile, { backgroundColor: categoryColorTint(categoryColor, scheme) }]}
-      >
+      <View style={[styles.iconTile, { backgroundColor: iconTint ?? colors.sunken }]}>
         <CategoryIcon
           icon={categoryIcon}
           color={categoryColor}

@@ -122,9 +122,9 @@ description max 255.
 
 `icon` is a kebab-case Lucide slug chosen from the app's curated catalog;
 `color` is a token from the app's 12-token palette. Both are opaque strings on
-the wire. A category `null` renders the default tag icon and teal tint. A
-subcategory `null` inherits the category's value; the UI resolves it and never
-writes the inherited value back.
+the wire. A category `null` renders the default tag icon over a neutral tile;
+there is no default palette color. A subcategory `null` inherits the category's
+value; the UI resolves it and never writes the inherited value back.
 
 ## Out of Scope
 

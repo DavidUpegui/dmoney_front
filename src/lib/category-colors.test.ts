@@ -3,7 +3,6 @@ import {
   categoryColorHex,
   categoryColorLabel,
   categoryColorTint,
-  DEFAULT_CATEGORY_COLOR,
   resolveCategoryColor,
 } from './category-colors';
 
@@ -12,19 +11,22 @@ describe('category colors', () => {
     expect(resolveCategoryColor('amber')).toMatchObject({ token: 'amber', label: 'Amber' });
   });
 
-  it('falls back to the default for null and unknown tokens', () => {
-    expect(resolveCategoryColor(null).token).toBe(DEFAULT_CATEGORY_COLOR);
-    expect(resolveCategoryColor('not-a-color').token).toBe(DEFAULT_CATEGORY_COLOR);
+  it('treats null and unknown tokens as no color', () => {
+    expect(resolveCategoryColor(null)).toBeNull();
+    expect(resolveCategoryColor('not-a-color')).toBeNull();
+    expect(categoryColorLabel(null)).toBeNull();
     expect(categoryColorLabel('not-a-color')).toBeNull();
   });
 
   it('returns the light and dark hex for a token', () => {
     expect(categoryColorHex('amber', 'light')).toBe('#B45309');
     expect(categoryColorHex('amber', 'dark')).toBe('#FBBF24');
+    expect(categoryColorHex(null, 'light')).toBeNull();
   });
 
-  it('derives a tinted background from the resolved color', () => {
+  it('derives a tinted background from a token and none from no color', () => {
     expect(categoryColorTint('amber', 'light')).toBe('#B4530929');
+    expect(categoryColorTint(null, 'light')).toBeUndefined();
   });
 
   it('exposes twelve unique tokens', () => {

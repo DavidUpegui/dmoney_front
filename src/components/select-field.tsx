@@ -98,7 +98,7 @@ export function SelectField({
           <View
             style={[
               styles.iconTile,
-              { backgroundColor: categoryColorTint(selected.color, scheme) },
+              { backgroundColor: categoryColorTint(selected.color, scheme) ?? colors.sunken },
             ]}
           >
             <CategoryIcon icon={selected.icon} color={selected.color} size={16} />

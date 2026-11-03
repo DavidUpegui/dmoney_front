@@ -16,7 +16,7 @@ describe('ColorPicker', () => {
     const onChange = jest.fn();
     const view = await render(<ColorPicker value="amber" onChange={onChange} />);
 
-    await fireEvent.press(view.getByLabelText('Default color'));
+    await fireEvent.press(view.getByLabelText('No color'));
 
     expect(onChange).toHaveBeenCalledWith(null);
   });

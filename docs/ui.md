@@ -62,8 +62,10 @@ Rules:
   `src/lib/category-colors.ts` (12 tokens, light/dark). The user picks the
   token; the UI never invents a hex. Tint the icon tile with the token at 16%
   alpha and draw the glyph in the token color.
-- A category with no `color` renders the default teal. A subcategory with no
-  `color`/`icon` inherits the category's; it never stores the inherited value.
+- A category with no `color` renders the glyph in `inkSecondary` over a
+  `sunken` tile. There is no default palette color: teal is a selectable token,
+  not a fallback. A subcategory with no `color`/`icon` inherits the category's;
+  it never stores the inherited value.
 - Category colors are for the category glyph only. Amounts and type badges keep
   their semantic color.
 - Do not put cool slate grays on the warm canvas. Neutrals come from the table.
@@ -265,9 +267,9 @@ not from more sizes. Never go below 12, except the platform tab bar.
   slugs fall back to `tag`.
 - Category colors follow the palette rules above; chrome icons keep their
   semantic tones.
-- In category and subcategory forms the 44 px appearance tile is the icon
-  trigger (pencil badge); the color picker stays inline below. There is no
-  separate icon dropdown.
+- In category and subcategory forms the appearance row (tile plus labels) is
+  the icon trigger; the tile carries the pencil badge. The color picker stays
+  inline below. There is no separate icon dropdown.
 - The icon sheet uses five flexible columns that span the panel width, with
   equal gaps and no narrow centered grid. The default/inherit row previews the
   target appearance (the default tag or the inherited category icon), never the
@@ -351,10 +353,11 @@ keyboard-safe form sheet. Category colors are limited to the glyph and its 16%
 tile; amounts and types keep semantic color. Money displays 0–2 decimals and
 inputs group thousands with `.` while typing, with `,` as the decimal
 separator. The icon catalog grew from 67 to ~150 curated Lucide slugs. The
-appearance preview tile is the icon trigger; the color picker stays inline.
+appearance row is the icon trigger; the color picker stays inline.
 Sheets fade the backdrop and slide only the panel. The icon grid uses five
 flexible columns across the width, and the default/inherit row previews the
-target appearance.
+target appearance. “No color” is a real state: neutral glyph, neutral tile, no
+teal fallback.
 
 **2026-11-01 — probe v2.** Four palettes, five fonts, three surface models, two
 densities, two money treatments and three dark canvases, compared at 390 px in

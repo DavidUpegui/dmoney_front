@@ -41,30 +41,42 @@ export const CATEGORY_COLORS: readonly CategoryColorOption[] = [
   { token: 'stone', label: 'Stone', light: '#57534E', dark: '#A8A29E' },
 ];
 
-export const DEFAULT_CATEGORY_COLOR: CategoryColorToken = 'teal';
-
 const BY_TOKEN = new Map<string, CategoryColorOption>(
   CATEGORY_COLORS.map((option) => [option.token, option]),
 );
 
-function optionFor(token: string | null | undefined): CategoryColorOption {
-  const match = token != null ? BY_TOKEN.get(token) : undefined;
-  return match ?? BY_TOKEN.get(DEFAULT_CATEGORY_COLOR)!;
+function optionFor(token: string | null | undefined): CategoryColorOption | null {
+  if (token == null) {
+    return null;
+  }
+  return BY_TOKEN.get(token) ?? null;
 }
 
-/** Resolves a palette token, falling back to the default for null/unknown values. */
-export function resolveCategoryColor(token: string | null | undefined): CategoryColorOption {
+/** Resolves a palette token. `null`/unknown means no color, not a default. */
+export function resolveCategoryColor(
+  token: string | null | undefined,
+): CategoryColorOption | null {
   return optionFor(token);
 }
 
-export function categoryColorHex(token: string | null | undefined, scheme: ColorScheme): string {
+export function categoryColorHex(
+  token: string | null | undefined,
+  scheme: ColorScheme,
+): string | null {
   const option = optionFor(token);
+  if (option == null) {
+    return null;
+  }
   return scheme === 'dark' ? option.dark : option.light;
 }
 
-/** Tinted background for an icon tile, derived from the resolved color. */
-export function categoryColorTint(token: string | null | undefined, scheme: ColorScheme): string {
-  return withAlpha(categoryColorHex(token, scheme), 0.16);
+/** Tinted background for an icon tile. `undefined` means the neutral tile. */
+export function categoryColorTint(
+  token: string | null | undefined,
+  scheme: ColorScheme,
+): string | undefined {
+  const hex = categoryColorHex(token, scheme);
+  return hex == null ? undefined : withAlpha(hex, 0.16);
 }
 
 export function categoryColorLabel(token: string | null | undefined): string | null {
