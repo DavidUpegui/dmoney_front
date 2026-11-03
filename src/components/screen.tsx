@@ -1,6 +1,8 @@
-import { type ReactNode, useCallback, useRef } from 'react';
+import { type ReactNode, useCallback, useEffect, useRef } from 'react';
 import {
+  Keyboard,
   ScrollView,
+  type HostInstance,
   type ScrollViewInstance,
   StyleSheet,
   type StyleProp,
@@ -26,14 +28,36 @@ export function Screen({ children, style, scroll = false, header }: ScreenProps)
   const colors = useColors();
   const hasHeader = header != null;
   const scrollRef = useRef<ScrollViewInstance>(null);
+  const lastInputRef = useRef<number | HostInstance | null>(null);
 
-  const scrollToInput = useCallback<ScrollToInput>((nodeHandle) => {
+  const scrollToInput = useCallback<ScrollToInput>((target) => {
+    lastInputRef.current = target;
     scrollRef.current?.scrollResponderScrollNativeHandleToKeyboard(
-      nodeHandle,
+      target,
       KEYBOARD_OFFSET,
       true,
     );
   }, []);
+
+  useEffect(() => {
+    if (!scroll) {
+      return undefined;
+    }
+
+    const subscription = Keyboard.addListener('keyboardDidShow', () => {
+      const target = lastInputRef.current;
+      if (target == null) {
+        return;
+      }
+      scrollRef.current?.scrollResponderScrollNativeHandleToKeyboard(
+        target,
+        KEYBOARD_OFFSET,
+        true,
+      );
+    });
+
+    return () => subscription.remove();
+  }, [scroll]);
 
   return (
     <View style={[styles.root, { backgroundColor: colors.canvas }]}>

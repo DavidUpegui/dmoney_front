@@ -58,7 +58,7 @@ export function TextInput({
           placeholderTextColor={colors.placeholder}
           onFocus={(event) => {
             setFocused(true);
-            if (scrollOnFocus && typeof event.target === 'number') {
+            if (scrollOnFocus && event.target != null) {
               scrollToInput(event.target);
             }
             onFocus?.(event);

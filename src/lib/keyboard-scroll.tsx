@@ -1,7 +1,7 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import { Platform } from 'react-native';
+import { Platform, type HostInstance } from 'react-native';
 
-export type ScrollToInput = (nodeHandle: number) => void;
+export type ScrollToInput = (target: number | HostInstance) => void;
 
 const KeyboardScrollContext = createContext<ScrollToInput | null>(null);
 

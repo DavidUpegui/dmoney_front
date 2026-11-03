@@ -19,7 +19,7 @@ behaviour lives (screens, hooks, the auth context).
 ## FSYS04 — Keyboard-safe form sheets
 - [x] `Screen` adds keyboard insets and scrolls the focused input into view (`components`, `lib`)
 - [x] Wire `TextInput` focus and opt out inside modal sheets (`components`)
-- [x] **Validado** — `fsys04_*` (2 tests)
+- [x] **Validado** — `fsys04_*` (3 tests)
 
 ## FSYS05 — COP money input
 - [x] `money` helpers: format while typing and parse back to a number (`utils`)
