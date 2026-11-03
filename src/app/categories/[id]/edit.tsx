@@ -30,7 +30,7 @@ export default function EditCategoryScreen() {
         header={
           <Header
             title="Category"
-            icon="grid"
+            eyebrowIcon="grid"
             eyebrow="EDIT"
             leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
           />

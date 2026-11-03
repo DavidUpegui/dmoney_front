@@ -227,8 +227,9 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - Editorial hero used by every screen: 44 px icon tile (`primarySurface` +
   `primary`), optional eyebrow `label` in `primary`, `largeTitle` title and
   optional leading/trailing actions.
-- All form screens (create and edit) and detail screens use a leading back
-  `IconButton` with the same hero. There are no full-form sheets.
+- Root tab screens use the 44 px module icon tile. Nested screens (form create/
+  edit and detail) use a leading back `IconButton` and a 14 px inline module
+  icon next to the eyebrow, so two large tiles never compete.
 - The icon is vertically centered against the text block.
 - Eyebrow and title sit 4–5 px apart: no gap plus a -4 px top margin on the
   `largeTitle` to offset its line-height leading.

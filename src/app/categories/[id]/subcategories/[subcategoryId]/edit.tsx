@@ -54,7 +54,7 @@ export default function EditSubcategoryScreen() {
         header={
           <Header
             title="Subcategory"
-            icon="list"
+            eyebrowIcon="list"
             eyebrow="EDIT"
             leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
           />

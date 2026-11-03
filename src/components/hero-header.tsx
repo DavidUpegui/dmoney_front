@@ -10,6 +10,7 @@ type HeroHeaderProps = {
   title: string;
   icon?: IconName;
   eyebrow?: string;
+  eyebrowIcon?: IconName;
   leading?: ReactNode;
   trailing?: ReactNode;
 };
@@ -18,7 +19,14 @@ type HeroHeaderProps = {
  * Editorial header shared by every screen: icon tile,
  * optional eyebrow, large display title and a trailing action.
  */
-export function HeroHeader({ title, icon, eyebrow, leading, trailing }: HeroHeaderProps) {
+export function HeroHeader({
+  title,
+  icon,
+  eyebrow,
+  eyebrowIcon,
+  leading,
+  trailing,
+}: HeroHeaderProps) {
   const colors = useColors();
 
   return (
@@ -32,9 +40,12 @@ export function HeroHeader({ title, icon, eyebrow, leading, trailing }: HeroHead
 
       <View style={styles.text}>
         {eyebrow != null ? (
-          <ThemedText variant="label" tone="primary">
-            {eyebrow}
-          </ThemedText>
+          <View style={styles.eyebrowRow}>
+            {eyebrowIcon != null ? <Icon name={eyebrowIcon} size={14} tone="primary" /> : null}
+            <ThemedText variant="label" tone="primary">
+              {eyebrow}
+            </ThemedText>
+          </View>
         ) : null}
         <ThemedText variant="largeTitle" numberOfLines={2} style={styles.title}>
           {title}
@@ -62,6 +73,11 @@ const styles = StyleSheet.create({
   },
   text: {
     flex: 1,
+  },
+  eyebrowRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
   },
   title: {
     marginTop: -4,

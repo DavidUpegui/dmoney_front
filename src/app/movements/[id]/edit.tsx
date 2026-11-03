@@ -40,7 +40,7 @@ export default function EditMovementScreen() {
         header={
           <Header
             title="Movement"
-            icon="movements"
+            eyebrowIcon="movements"
             eyebrow="EDIT"
             leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
           />

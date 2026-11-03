@@ -26,7 +26,7 @@ export default function NewTagScreen() {
         header={
           <Header
             title="Tag"
-            icon="tag"
+            eyebrowIcon="tag"
             eyebrow="NEW"
             leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
           />

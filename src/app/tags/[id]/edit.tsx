@@ -40,7 +40,7 @@ export default function EditTagScreen() {
         header={
           <Header
             title="Tag"
-            icon="tag"
+            eyebrowIcon="tag"
             eyebrow="EDIT"
             leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
           />

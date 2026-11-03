@@ -28,7 +28,7 @@ export default function NewSubcategoryScreen() {
         header={
           <Header
             title="Subcategory"
-            icon="list"
+            eyebrowIcon="list"
             eyebrow="NEW"
             leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
           />

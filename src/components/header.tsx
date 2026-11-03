@@ -13,10 +13,11 @@ type HeaderProps = {
   action?: ReactNode;
   icon?: IconName;
   eyebrow?: string;
+  eyebrowIcon?: IconName;
   leading?: ReactNode;
 };
 
-export function Header({ title, action, icon, eyebrow, leading }: HeaderProps) {
+export function Header({ title, action, icon, eyebrow, eyebrowIcon, leading }: HeaderProps) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
 
@@ -36,6 +37,7 @@ export function Header({ title, action, icon, eyebrow, leading }: HeaderProps) {
         title={title}
         icon={icon}
         eyebrow={eyebrow}
+        eyebrowIcon={eyebrowIcon}
         leading={leading}
         trailing={action}
       />

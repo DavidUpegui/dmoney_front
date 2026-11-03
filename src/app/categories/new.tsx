@@ -26,7 +26,7 @@ export default function NewCategoryScreen() {
         header={
           <Header
             title="Category"
-            icon="grid"
+            eyebrowIcon="grid"
             eyebrow="NEW"
             leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
           />

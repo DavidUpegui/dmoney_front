@@ -26,7 +26,7 @@ export default function NewMovementScreen() {
         header={
           <Header
             title="Movement"
-            icon="movements"
+            eyebrowIcon="movements"
             eyebrow="NEW"
             leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
           />
