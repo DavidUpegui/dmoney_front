@@ -15,6 +15,7 @@ import Search from 'lucide-react-native/icons/search';
 import Settings from 'lucide-react-native/icons/settings';
 import SlidersHorizontal from 'lucide-react-native/icons/sliders-horizontal';
 import Tag from 'lucide-react-native/icons/tag';
+import Trash from 'lucide-react-native/icons/trash';
 import Wallet from 'lucide-react-native/icons/wallet';
 import X from 'lucide-react-native/icons/x';
 
@@ -39,6 +40,7 @@ const ICONS = {
   list: List,
   grid: LayoutGrid,
   settings: Settings,
+  trash: Trash,
   income: ArrowDown,
   outcome: ArrowUp,
   transfer: Circle,

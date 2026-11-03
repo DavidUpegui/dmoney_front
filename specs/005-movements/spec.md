@@ -40,8 +40,8 @@ the form sheets create/edit/delete them.
   refreshes the list.
 - **FMOV08** — Mutations invalidate the list and the movement detail.
 - **FMOV09** — API errors are shown inline with the server message.
-- **FMOV10** — The floating create action opens the create sheet and a row
-  opens the edit sheet.
+- **FMOV10** — The floating create action opens the create screen and a row
+  opens the movement detail.
 - **FMOV11** — Amounts are rendered with `formatAmount` (COP, tabular figures,
   signed by type).
 - **FMOV12** — The movement form picks its date with a date picker and submits
@@ -50,6 +50,8 @@ the form sheets create/edit/delete them.
   lists that show each option's icon and color.
 - **FMOV14** — Each movement row shows the effective category/subcategory icon
   and color, falling back to the default appearance.
+- **FMOV15** — The movement detail shows amount, type, category/subcategory,
+  date, description and tags in read-only form.
 
 `FSYS01`, `FSYS02` and `FSYS03` cover the four states, the 401 redirect and the
 server message; they are not repeated here.
@@ -59,13 +61,14 @@ server message; they are not repeated here.
 | Screen | Route | States |
 |--------|-------|--------|
 | `MovementList` | `/` | loading, error, empty, content |
+| `MovementDetail` | `/movements/[id]` | loading, error, content |
 | `MovementForm` (create) | `/movements/new` | form, pending, server error |
 | `MovementForm` (edit) | `/movements/[id]/edit` | loading, error, form, pending, server error |
 
 - The home tab groups movements by date, newest first, with a day balance.
 - The list resolves category/subcategory/tag names client-side from the
   corresponding queries.
-- Create/edit are form sheets; delete lives on the edit sheet behind a
+- Create/edit are full screens. Delete lives on the movement detail behind a
   confirmation.
 
 ## API Consumption
@@ -73,7 +76,7 @@ server message; they are not repeated here.
 | Method | Path | Req | Hook | Cache key |
 |--------|------|-----|------|-----------|
 | `GET` | `/api/movements` | FMOV01, FMOV03 | `useMovements` | `['movements', filters]` |
-| `GET` | `/api/movements/{id}` | FMOV06 | `useMovement` | `['movements', id]` |
+| `GET` | `/api/movements/{id}` | FMOV06, FMOV15 | `useMovement` | `['movements', id]` |
 | `POST` | `/api/movements` | FMOV05 | `useCreateMovement` | invalidates `['movements']` |
 | `PATCH` | `/api/movements/{id}` | FMOV06 | `useEditMovement` | invalidates `['movements']`, `['movements', id]` |
 | `DELETE` | `/api/movements/{id}` | FMOV07 | `useDeleteMovement` | removes detail, invalidates list |

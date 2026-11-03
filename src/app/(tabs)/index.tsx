@@ -137,7 +137,7 @@ export default function MovementsScreen() {
                         .map((tagId) => tagNameById.get(tagId))
                         .filter((name): name is string => name != null)}
                       divider={index > 0}
-                      onPress={() => push(`/movements/${movement.movementId}/edit`)}
+                      onPress={() => push(`/movements/${movement.movementId}`)}
                     />
                   );
                 })}

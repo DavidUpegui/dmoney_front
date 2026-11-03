@@ -153,6 +153,8 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - Variants: `primary`, `secondary`, `ghost`, `destructive`.
 - Sizes 36 / 44 / 52. Form primary is full width and 52.
 - Radius `lg` (12). Label 15/20 700 Manrope. Loading disables the button.
+- Optional leading icon at 18 px, same tone as the label. Loading replaces the
+  icon and label with the spinner.
 - One primary action per screen. Sentence case.
 
 ### TextInput
@@ -311,6 +313,9 @@ not from more sizes. Never go below 12, except the platform tab bar.
   hero → classification → details → tags → pinned primary action. No account,
   avatar or invented metadata.
 - **Detail**: header → summary section → actions → related list.
+- **Movement detail**: header with back and trailing pencil → amount hero and
+  type badge → details (category, subcategory, date, description) → tags →
+  destructive delete button with a trash icon.
 - One accent per screen. The amount being typed stays `ink`; semantic color is
   for recorded money, not for the input.
 - The month summary (Net cash flow / Money in / Money out) is a screen-level
@@ -390,6 +395,8 @@ teal fallback. Primary creation moved from the header to a floating `+` above
 the tab bar on the three list screens. All create and edit forms are now full
 screens with the editorial hero and a leading back button; only single-choice
 pickers and filters remain as sheets. Custom sheets have a draggable grabber.
+Movements open a read-only detail first: edit is a pencil in the header and
+delete is a destructive icon button at the bottom.
 
 **2026-11-01 — probe v2.** Four palettes, five fonts, three surface models, two
 densities, two money treatments and three dark canvases, compared at 390 px in

@@ -37,12 +37,12 @@
 - [x] **Validado** — `fmov08_*` (1 tests)
 
 ## FMOV09 — Server errors inline
-- [x] Create and edit show the server message (`app`)
-- [x] **Validado** — `fmov09_*` (2 tests)
+- [x] Create, edit and detail show the server message (`app`)
+- [x] **Validado** — `fmov09_*` (3 tests)
 
 ## FMOV10 — Navigation
-- [x] FAB opens create; row opens edit (`app`)
-- [x] **Validado** — `fmov10_*` (3 tests)
+- [x] FAB opens create; row opens detail; pencil opens edit (`app`)
+- [x] **Validado** — `fmov10_*` (4 tests)
 
 ## FMOV11 — Amount formatting
 - [x] `AmountText` uses `formatAmount` and the type sign (`components`)
@@ -62,3 +62,7 @@
 - [x] Resolve the effective appearance from the loaded categories (`app`)
 - [x] `MovementRow` renders the tinted icon (`components`)
 - [x] **Validado** — `fmov14_*` (2 tests)
+
+## FMOV15 — Movement detail
+- [x] Read-only amount, type, category/subcategory, date, description and tags (`app`)
+- [x] **Validado** — `fmov15_*` (1 tests)

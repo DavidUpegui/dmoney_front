@@ -2,21 +2,23 @@ import { StyleSheet, View } from 'react-native';
 
 import { useColors } from '@/lib/theme';
 import { radius, spacing } from '@/theme';
-import type { CategoryType } from '@/types';
+import type { CategoryType, MovementType } from '@/types';
 import { ThemedText } from './themed-text';
 
 type TypeBadgeProps = {
-  type: CategoryType;
+  type: CategoryType | MovementType;
 };
 
-const LABELS: Record<CategoryType, string> = {
+const LABELS: Record<MovementType, string> = {
   INCOME: 'Income',
   OUTCOME: 'Outcome',
+  TRANSFER: 'Transfer',
 };
 
 export function TypeBadge({ type }: TypeBadgeProps) {
   const colors = useColors();
-  const tone = type === 'INCOME' ? colors.income : colors.outcome;
+  const tone =
+    type === 'INCOME' ? colors.income : type === 'OUTCOME' ? colors.outcome : colors.transfer;
 
   return (
     <View style={[styles.badge, { borderColor: tone }]}>

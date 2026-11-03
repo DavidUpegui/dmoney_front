@@ -179,12 +179,12 @@ describe('MovementsScreen', () => {
     expect(mockPush).toHaveBeenCalledWith('/movements/new');
   });
 
-  it('fmov10_opens_the_edit_sheet', async () => {
+  it('fmov10_opens_the_detail', async () => {
     const view = await render(<MovementsScreen />);
 
     await fireEvent.press(view.getByLabelText('Groceries Lunch'));
 
-    expect(mockPush).toHaveBeenCalledWith('/movements/m1/edit');
+    expect(mockPush).toHaveBeenCalledWith('/movements/m1');
   });
 
   it('fsys01_shows_loading_state', async () => {

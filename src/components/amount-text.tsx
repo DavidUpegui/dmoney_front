@@ -5,7 +5,7 @@ import { ThemedText, type ThemedTextTone, type ThemedTextVariant } from './theme
 type AmountTextProps = {
   amount: number;
   type: MovementType;
-  variant?: Extract<ThemedTextVariant, 'numeric' | 'numericLarge'>;
+  variant?: Extract<ThemedTextVariant, 'numeric' | 'numericLarge' | 'numericHero'>;
 };
 
 const TONE: Record<MovementType, ThemedTextTone> = {

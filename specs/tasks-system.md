@@ -6,7 +6,7 @@ behaviour lives (screens, hooks, the auth context).
 ## FSYS01 — Four states on every data screen
 - [x] Loading state covered on tags, categories and movements; empty/content
       covered by their capability tests
-- [x] **Validado** — `fsys01_*` (3 tests)
+- [x] **Validado** — `fsys01_*` (5 tests)
 
 ## FSYS02 — 401 clears the session and redirects
 - [x] Added the client handler test and the auth-provider session-clearing test
