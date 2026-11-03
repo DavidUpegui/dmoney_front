@@ -60,6 +60,41 @@ describe('IconPicker', () => {
     expect(onChange).toHaveBeenCalledWith('house');
   });
 
+  it('fcat11_icon_picker_none_row_shows_the_default_icon', async () => {
+    const view = await render(<IconPicker value="house" color="amber" onChange={jest.fn()} />);
+
+    await fireEvent.press(view.getByLabelText('Icon'));
+
+    expect(
+      view.getByTestId('icon-picker-none-tag', { includeHiddenElements: true }),
+    ).toBeTruthy();
+    expect(
+      view.queryByTestId('icon-picker-none-house', { includeHiddenElements: true }),
+    ).toBeNull();
+  });
+
+  it('fcat13_icon_picker_none_row_shows_the_inherited_icon', async () => {
+    const view = await render(
+      <IconPicker
+        value="house"
+        color="amber"
+        inheritedIcon="carrot"
+        inheritedColor="green"
+        noneLabel="Inherit icon from category"
+        onChange={jest.fn()}
+      />,
+    );
+
+    await fireEvent.press(view.getByLabelText('Icon'));
+
+    expect(
+      view.getByTestId('icon-picker-none-carrot', { includeHiddenElements: true }),
+    ).toBeTruthy();
+    expect(
+      view.queryByTestId('icon-picker-none-house', { includeHiddenElements: true }),
+    ).toBeNull();
+  });
+
   it('shows the configured none label', async () => {
     const onChange = jest.fn();
     const view = await render(

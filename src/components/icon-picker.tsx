@@ -1,18 +1,19 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 
 import {
   CATEGORY_ICON_OPTIONS,
   CategoryIcon,
   categoryIconLabel,
+  categoryIconOption,
   type CategoryIconOption,
 } from '@/components/category-icon';
 import { Icon } from '@/components/icon';
 import { SearchField } from '@/components/search-field';
+import { Sheet } from '@/components/sheet';
 import { ThemedText } from '@/components/themed-text';
 import { useColors } from '@/lib/theme';
-import { layout, radius, spacing } from '@/theme';
+import { radius, spacing } from '@/theme';
 
 type IconPickerProps = {
   value: string | null;
@@ -28,11 +29,21 @@ type IconPickerProps = {
   trigger?: (open: () => void) => ReactNode;
 };
 
+const COLUMNS = 5;
+
 function matches(option: CategoryIconOption, term: string): boolean {
   const haystack = [option.label, option.slug, option.slug.replace(/-/g, ' '), option.keywords]
     .join(' ')
     .toLowerCase();
   return haystack.includes(term);
+}
+
+function chunkOptions(options: readonly CategoryIconOption[]): CategoryIconOption[][] {
+  const rows: CategoryIconOption[][] = [];
+  for (let index = 0; index < options.length; index += COLUMNS) {
+    rows.push(options.slice(index, index + COLUMNS));
+  }
+  return rows;
 }
 
 /**
@@ -50,7 +61,6 @@ export function IconPicker({
   trigger,
 }: IconPickerProps) {
   const colors = useColors();
-  const insets = useSafeAreaInsets();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
 
@@ -61,9 +71,12 @@ export function IconPicker({
       : CATEGORY_ICON_OPTIONS.filter((option) => matches(option, term));
   }, [query]);
 
+  const rows = useMemo(() => chunkOptions(options), [options]);
+
   const effectiveIcon = value ?? inheritedIcon;
   const effectiveColor = color ?? inheritedColor;
   const current = categoryIconLabel(value) ?? noneLabel;
+  const noneIcon = categoryIconOption(inheritedIcon);
 
   const choose = (slug: string | null) => {
     onChange(slug);
@@ -108,68 +121,65 @@ export function IconPicker({
         </>
       )}
 
-      <Modal visible={open} transparent animationType="slide" onRequestClose={close}>
+      <Sheet
+        visible={open}
+        onClose={close}
+        dismissLabel="Dismiss icon picker"
+        maxHeight="88%"
+      >
+        <View style={[styles.grabber, { backgroundColor: colors.hairline }]} />
+        <View style={styles.header}>
+          <ThemedText variant="title">Choose icon</ThemedText>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Close icon picker"
+            hitSlop={spacing.sm}
+            onPress={close}
+          >
+            <ThemedText variant="buttonSmall" tone="primary">
+              Close
+            </ThemedText>
+          </Pressable>
+        </View>
+
+        <SearchField value={query} onChangeText={setQuery} placeholder="Search icons" />
+
         <Pressable
-          style={[styles.backdrop, { backgroundColor: colors.scrim }]}
-          accessibilityLabel="Dismiss icon picker"
-          onPress={close}
-        />
-        <View
+          accessibilityRole="button"
+          accessibilityLabel={noneLabel}
+          accessibilityState={{ selected: value == null }}
+          onPress={() => choose(null)}
           style={[
-            styles.panel,
-            { backgroundColor: colors.canvas, paddingBottom: insets.bottom + spacing.md },
+            styles.noneRow,
+            {
+              backgroundColor: value == null ? colors.primarySurface : colors.surface,
+              borderColor: value == null ? colors.primary : colors.hairline,
+            },
           ]}
         >
-          <View style={[styles.grabber, { backgroundColor: colors.hairline }]} />
-          <View style={styles.header}>
-            <ThemedText variant="title">Choose icon</ThemedText>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Close icon picker"
-              hitSlop={spacing.sm}
-              onPress={close}
-            >
-              <ThemedText variant="buttonSmall" tone="primary">
-                Close
-              </ThemedText>
-            </Pressable>
-          </View>
+          <CategoryIcon
+            icon={noneIcon.slug}
+            color={inheritedColor}
+            size={18}
+            testID={`icon-picker-none-${noneIcon.slug}`}
+          />
+          <ThemedText variant="subhead" style={styles.fieldText}>
+            {noneLabel}
+          </ThemedText>
+          {value == null ? <Icon name="check" size={16} tone="primary" /> : null}
+        </Pressable>
 
-          <SearchField value={query} onChangeText={setQuery} placeholder="Search icons" />
-
-          <ScrollView
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
-            style={styles.scroll}
-            contentContainerStyle={styles.content}
-          >
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={noneLabel}
-              accessibilityState={{ selected: value == null }}
-              onPress={() => choose(null)}
-              style={[
-                styles.noneRow,
-                {
-                  backgroundColor: value == null ? colors.primarySurface : colors.surface,
-                  borderColor: value == null ? colors.primary : colors.hairline,
-                },
-              ]}
-            >
-              <CategoryIcon icon={effectiveIcon} color={effectiveColor} size={18} />
-              <ThemedText variant="subhead" style={styles.fieldText}>
-                {noneLabel}
-              </ThemedText>
-              {value == null ? <Icon name="check" size={16} tone="primary" /> : null}
-            </Pressable>
-
-            {options.length === 0 ? (
-              <ThemedText variant="subhead" tone="secondary">
-                No icons match “{query.trim()}”
-              </ThemedText>
-            ) : (
-              <View style={styles.grid}>
-                {options.map((option) => {
+        {rows.length === 0 ? (
+          <ThemedText variant="subhead" tone="secondary">
+            No icons match “{query.trim()}”
+          </ThemedText>
+        ) : (
+          <FlatList
+            data={rows}
+            keyExtractor={(row) => row[0]?.slug ?? 'empty'}
+            renderItem={({ item: row }) => (
+              <View style={styles.gridRow}>
+                {row.map((option) => {
                   const selected = value === option.slug;
 
                   return (
@@ -191,11 +201,23 @@ export function IconPicker({
                     </Pressable>
                   );
                 })}
+                {Array.from({ length: COLUMNS - row.length }).map((_, index) => (
+                  <View key={`spacer-${index}`} style={styles.cellSpacer} />
+                ))}
               </View>
             )}
-          </ScrollView>
-        </View>
-      </Modal>
+            style={styles.scroll}
+            contentContainerStyle={styles.content}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            initialNumToRender={4}
+            maxToRenderPerBatch={4}
+            windowSize={5}
+            removeClippedSubviews
+            extraData={`${value ?? ''}-${effectiveColor}`}
+          />
+        )}
+      </Sheet>
     </View>
   );
 }
@@ -220,23 +242,6 @@ const styles = StyleSheet.create({
   pressed: {
     opacity: 0.7,
   },
-  backdrop: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-  },
-  panel: {
-    marginTop: 'auto',
-    maxHeight: '88%',
-    borderTopLeftRadius: radius.xl,
-    borderTopRightRadius: radius.xl,
-    borderCurve: 'continuous',
-    paddingHorizontal: layout.screenPadding,
-    paddingTop: spacing.sm,
-    gap: layout.fieldGap,
-  },
   grabber: {
     alignSelf: 'center',
     width: 40,
@@ -249,12 +254,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  content: {
-    gap: layout.fieldGap,
-    paddingBottom: spacing.sm,
-  },
   scroll: {
     flexShrink: 1,
+  },
+  content: {
+    gap: spacing.sm,
+    paddingBottom: spacing.sm,
   },
   noneRow: {
     minHeight: 44,
@@ -266,18 +271,21 @@ const styles = StyleSheet.create({
     borderCurve: 'continuous',
     borderWidth: 1,
   },
-  grid: {
+  gridRow: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     gap: spacing.sm,
   },
   cell: {
-    width: 48,
-    height: 48,
+    flex: 1,
+    height: 52,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.md,
     borderCurve: 'continuous',
     borderWidth: 1,
+  },
+  cellSpacer: {
+    flex: 1,
+    height: 52,
   },
 });

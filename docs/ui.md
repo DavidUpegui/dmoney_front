@@ -252,6 +252,8 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - Action bar `surface` with a 1 px top `hairline`. Keyboard-safe scroll.
 - `Screen` adds `automaticallyAdjustKeyboardInsets` and scrolls the focused
   input above the keyboard with an extra 24 px; do not rely on the OS alone.
+- The backdrop fades in/out (ease-out on open, ease-in on close) while only the
+  panel slides up. The backdrop itself never slides; no curtain effect.
 - No custom blurred header inside the sheet.
 
 ### Icon
@@ -266,6 +268,10 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - In category and subcategory forms the 44 px appearance tile is the icon
   trigger (pencil badge); the color picker stays inline below. There is no
   separate icon dropdown.
+- The icon sheet uses five flexible columns that span the panel width, with
+  equal gaps and no narrow centered grid. The default/inherit row previews the
+  target appearance (the default tag or the inherited category icon), never the
+  icon currently selected.
 
 ## Composition
 
@@ -346,6 +352,9 @@ tile; amounts and types keep semantic color. Money displays 0–2 decimals and
 inputs group thousands with `.` while typing, with `,` as the decimal
 separator. The icon catalog grew from 67 to ~150 curated Lucide slugs. The
 appearance preview tile is the icon trigger; the color picker stays inline.
+Sheets fade the backdrop and slide only the panel. The icon grid uses five
+flexible columns across the width, and the default/inherit row previews the
+target appearance.
 
 **2026-11-01 — probe v2.** Four palettes, five fonts, three surface models, two
 densities, two money treatments and three dark canvases, compared at 390 px in

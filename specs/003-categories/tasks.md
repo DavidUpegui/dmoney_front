@@ -52,7 +52,7 @@
 - [x] Icon catalog, color palette and pickers (`components`, `lib`)
 - [x] `CategoryForm` appearance section, default reset and preview (`components`)
 - [x] Create/edit screens submit and clear icon/color (`app`)
-- [x] **Validado** — `fcat11_*` (6 tests)
+- [x] **Validado** — `fcat11_*` (7 tests)
 
 ## FCAT12 — Render the category appearance
 - [x] Tinted icon in the category list and detail (`app`)
@@ -62,7 +62,7 @@
 ## FCAT13 — Pick or inherit a subcategory appearance
 - [x] `SubcategoryForm` icon/color with explicit inherit options (`components`)
 - [x] Create/edit screens submit and clear icon/color (`app`)
-- [x] **Validado** — `fcat13_*` (7 tests)
+- [x] **Validado** — `fcat13_*` (8 tests)
 
 ## FCAT14 — Render the effective subcategory appearance
 - [x] Subcategory rows inherit the category's icon and color (`app`)
