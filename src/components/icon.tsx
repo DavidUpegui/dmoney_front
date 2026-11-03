@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react-native';
 import ArrowDown from 'lucide-react-native/icons/arrow-down';
+import ArrowLeftRight from 'lucide-react-native/icons/arrow-left-right';
 import ArrowUp from 'lucide-react-native/icons/arrow-up';
 import Calendar from 'lucide-react-native/icons/calendar';
 import Check from 'lucide-react-native/icons/check';
@@ -23,6 +24,7 @@ const ICONS = {
   tag: Tag,
   category: Tag,
   wallet: Wallet,
+  movements: ArrowLeftRight,
   calendar: Calendar,
   pencil: Pencil,
   plus: Plus,

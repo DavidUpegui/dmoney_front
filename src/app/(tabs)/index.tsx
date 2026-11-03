@@ -80,7 +80,7 @@ export default function MovementsScreen() {
   return (
     <Screen
       scroll
-      header={<Header title="Movements" icon="list" eyebrow="TRACKER" />}
+      header={<Header title="Movements" icon="movements" eyebrow="TRACKER" />}
       fab={
         hasContent ? (
           <Fab accessibilityLabel="New movement" onPress={() => push('/movements/new')} />

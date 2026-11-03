@@ -18,7 +18,7 @@ export default function AppTabs() {
     >
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Movements</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="list.bullet" md="list" />
+        <NativeTabs.Trigger.Icon sf="arrow.left.arrow.right" md="swap_horiz" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="categories">
         <NativeTabs.Trigger.Label>Categories</NativeTabs.Trigger.Label>

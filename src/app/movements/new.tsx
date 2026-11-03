@@ -28,7 +28,7 @@ export default function NewMovementScreen() {
           <FormSheetHeader
             eyebrow="NEW"
             title="Movement"
-            icon="wallet"
+            icon="movements"
             onClose={back}
           />
           <MovementForm

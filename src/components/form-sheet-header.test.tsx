@@ -5,7 +5,7 @@ import { FormSheetHeader } from './form-sheet-header';
 describe('FormSheetHeader', () => {
   it('renders the eyebrow and title', async () => {
     const view = await render(
-      <FormSheetHeader eyebrow="NEW" title="Movement" icon="wallet" />,
+      <FormSheetHeader eyebrow="NEW" title="Movement" icon="movements" />,
     );
 
     expect(view.getByText('NEW')).toBeTruthy();

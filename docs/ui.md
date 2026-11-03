@@ -229,7 +229,7 @@ not from more sizes. Never go below 12, except the platform tab bar.
   `primary`), optional eyebrow `label` in `primary`, `largeTitle` title and
   optional trailing action.
 - The icon is vertically centered against the text block.
-- Icons: `list` for Movements, `grid` for Categories, `tag` for Tags,
+- Icons: `movements` (`arrow-left-right`) for Movements, `grid` for Categories, `tag` for Tags,
   `settings` for Settings.
 - The bar adds 16 px below the safe area; no avatar or decorative gradient.
 - Primary creation is a FAB, not a header action.
@@ -285,7 +285,7 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - The native navigation title is hidden; keep the sheet grabber and swipe to
   dismiss. Keep the hero inside the scroll content, with 4 px extra above the
   form container padding and 12 px before the form.
-- Icons: `wallet` for movements, `grid` for categories, `list` for
+- Icons: `movements` for movements, `grid` for categories, `list` for
   subcategories, `tag` for tags.
 
 ### Icon

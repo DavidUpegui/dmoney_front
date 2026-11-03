@@ -42,7 +42,7 @@ export default function EditMovementScreen() {
           <FormSheetHeader
             eyebrow="EDIT"
             title="Movement"
-            icon="wallet"
+            icon="movements"
             onClose={back}
           />
           {movement.isLoading ? (

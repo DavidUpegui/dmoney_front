@@ -7,7 +7,7 @@ describe('Header', () => {
     const view = await render(
       <Header
         title="Movements"
-        icon="list"
+        icon="movements"
         eyebrow="TRACKER"
         action={<HeaderAction label="Close" onPress={jest.fn()} />}
       />,
