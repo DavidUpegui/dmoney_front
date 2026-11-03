@@ -36,6 +36,8 @@ export default function EditTagScreen() {
           headerShown: false,
           sheetAllowedDetents: [0.7],
           sheetGrabberVisible: false,
+          sheetCornerRadius: 10,
+          sheetExpandsWhenScrolledToEdge: false,
           gestureEnabled: false,
         }}
       />

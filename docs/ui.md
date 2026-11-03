@@ -270,7 +270,7 @@ not from more sizes. Never go below 12, except the platform tab bar.
 
 ### Sheet
 - Native form sheet. The grabber is hidden on forms because swipe-to-dismiss is
-  disabled; the fixed double rule is the top chrome. The in-sheet hero carries
+  disabled; the fixed second border is the top chrome. The in-sheet hero carries
   the title.
 - Custom sheets (pickers, filters, date) use a 1 px top/side border, a 1 px
   `primary` accent line touching the border and a soft `shadows.raised` to lift
@@ -289,13 +289,15 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - Same editorial hero as normal screens: icon tile, eyebrow `label` in `primary`
   (`NEW`/`EDIT`), `largeTitle` title and a 44 px close button as trailing.
 - The icon is vertically centered against the title block.
-- A fixed double top rule (1 px `primary` + 1 px neutral, 1 px apart) sits
-  above the scroll, so it stays visible while the hero and form scroll. The form
-  container has no extra top padding; the hero starts right below the rule.
-- Native swipe-to-dismiss is disabled on form sheets so scrolling never closes
-  them. The 44 px `x` in the hero is the close action.
-- The native navigation title and grabber are hidden; swipe-to-dismiss is
-  disabled. Keep the hero inside the scroll content, with 12 px before the form.
+- The real border is the native sheet edge, rounded 10 px. A fixed 1 px
+  `primary` line sits 5 px below it, with 10 px before the hero; it stays
+  visible while the hero and form scroll. The form container has no extra top
+  padding.
+- Native swipe-to-dismiss is disabled on form sheets and the sheet no longer
+  expands when scrolling to the edge, so scrolling never closes them. The 44 px
+  `x` in the hero is the close action.
+- The native navigation title and grabber are hidden. Keep the hero inside the
+  scroll content, with 12 px before the form.
 - Icons: `movements` for movements, `grid` for categories, `list` for
   subcategories, `tag` for tags.
 

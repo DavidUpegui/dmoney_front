@@ -22,6 +22,8 @@ export default function NewMovementScreen() {
           headerShown: false,
           sheetAllowedDetents: [0.9],
           sheetGrabberVisible: false,
+          sheetCornerRadius: 10,
+          sheetExpandsWhenScrolledToEdge: false,
           gestureEnabled: false,
         }}
       />

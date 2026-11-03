@@ -4,29 +4,27 @@ import { useColors } from '@/lib/theme';
 import { layout } from '@/theme';
 
 /**
- * Fixed double rule at the top of a form sheet. It stays visible while the
- * form content scrolls underneath.
+ * Fixed second border at the top of a form sheet. The real border is the native
+ * sheet edge (10 px radius); this line sits 5 px below it and stays fixed while
+ * the form scrolls underneath.
  */
 export function FormSheetTopRule() {
   const colors = useColors();
 
   return (
     <View style={styles.container}>
-      <View style={[styles.primary, { backgroundColor: colors.primary }]} />
-      <View style={[styles.hairline, { backgroundColor: colors.hairline }]} />
+      <View style={[styles.line, { backgroundColor: colors.primary }]} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    gap: 1,
+    paddingTop: 5,
+    paddingBottom: 10,
     paddingHorizontal: layout.screenPadding,
   },
-  primary: {
-    height: 1,
-  },
-  hairline: {
+  line: {
     height: 1,
   },
 });

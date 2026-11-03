@@ -22,6 +22,8 @@ export default function NewCategoryScreen() {
           headerShown: false,
           sheetAllowedDetents: [0.8],
           sheetGrabberVisible: false,
+          sheetCornerRadius: 10,
+          sheetExpandsWhenScrolledToEdge: false,
           gestureEnabled: false,
         }}
       />
