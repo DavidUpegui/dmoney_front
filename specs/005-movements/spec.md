@@ -40,7 +40,8 @@ the form sheets create/edit/delete them.
   refreshes the list.
 - **FMOV08** — Mutations invalidate the list and the movement detail.
 - **FMOV09** — API errors are shown inline with the server message.
-- **FMOV10** — The header opens the create sheet and a row opens the edit sheet.
+- **FMOV10** — The floating create action opens the create sheet and a row
+  opens the edit sheet.
 - **FMOV11** — Amounts are rendered with `formatAmount` (COP, tabular figures,
   signed by type).
 - **FMOV12** — The movement form picks its date with a date picker and submits

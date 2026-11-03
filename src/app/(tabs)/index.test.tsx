@@ -163,7 +163,15 @@ describe('MovementsScreen', () => {
     expect(mockedUseMovements).toHaveBeenLastCalledWith({ search: 'taxi' });
   });
 
-  it('fmov10_opens_the_create_sheet', async () => {
+  it('fmov10_hides_the_create_action_when_empty', async () => {
+    mockedUseMovements.mockReturnValue(movements({ data: [] }));
+
+    const view = await render(<MovementsScreen />);
+
+    expect(view.queryByLabelText('New movement')).toBeNull();
+  });
+
+  it('fmov10_opens_the_create_sheet_from_the_fab', async () => {
     const view = await render(<MovementsScreen />);
 
     await fireEvent.press(view.getByLabelText('New movement'));

@@ -3,7 +3,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { EmptyState } from '@/components/empty-state';
 import { ErrorState } from '@/components/error-state';
-import { Header, HeaderAction } from '@/components/header';
+import { Fab } from '@/components/fab';
+import { Header } from '@/components/header';
 import { Icon } from '@/components/icon';
 import { ListGroup } from '@/components/list-group';
 import { ListRow } from '@/components/list-row';
@@ -16,21 +17,16 @@ import { errorMessage } from '@/utils/error-message';
 export default function TagsScreen() {
   const { push } = useRouter();
   const tags = useTags();
+  const hasContent = !tags.isLoading && !tags.isError && (tags.data ?? []).length > 0;
 
   return (
     <Screen
-      header={
-        <Header
-          title="Tags"
-          action={
-            <HeaderAction
-              label="New tag"
-              accessibilityLabel="New tag"
-              icon="plus"
-              onPress={() => push('/tags/new')}
-            />
-          }
-        />
+      scroll
+      header={<Header title="Tags" />}
+      fab={
+        hasContent ? (
+          <Fab accessibilityLabel="New tag" onPress={() => push('/tags/new')} />
+        ) : undefined
       }
     >
       <View style={styles.container}>

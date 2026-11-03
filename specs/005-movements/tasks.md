@@ -41,8 +41,8 @@
 - [x] **Validado** — `fmov09_*` (2 tests)
 
 ## FMOV10 — Navigation
-- [x] Header opens create; row opens edit (`app`)
-- [x] **Validado** — `fmov10_*` (2 tests)
+- [x] FAB opens create; row opens edit (`app`)
+- [x] **Validado** — `fmov10_*` (3 tests)
 
 ## FMOV11 — Amount formatting
 - [x] `AmountText` uses `formatAmount` and the type sign (`components`)

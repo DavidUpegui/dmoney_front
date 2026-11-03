@@ -22,11 +22,14 @@ type ScreenProps = {
   style?: StyleProp<ViewStyle>;
   scroll?: boolean;
   header?: ReactNode;
+  /** Floating action rendered above the content, usually a create FAB. */
+  fab?: ReactNode;
 };
 
 const KEYBOARD_OFFSET = 24;
+const FAB_CLEARANCE = 72;
 
-export function Screen({ children, style, scroll = false, header }: ScreenProps) {
+export function Screen({ children, style, scroll = false, header, fab }: ScreenProps) {
   const colors = useColors();
   const hasHeader = header != null;
   const scrollRef = useRef<ScrollViewInstance>(null);
@@ -98,6 +101,9 @@ export function Screen({ children, style, scroll = false, header }: ScreenProps)
     return () => cancelAnimationFrame(frame);
   }, [keyboardHeight, scroll, scrollToInput]);
 
+  const bottomPadding =
+    spacing.xxl + Math.max(keyboardHeight, fab != null ? FAB_CLEARANCE : 0);
+
   return (
     <View style={[styles.root, { backgroundColor: colors.canvas }]}>
       {header}
@@ -112,8 +118,9 @@ export function Screen({ children, style, scroll = false, header }: ScreenProps)
               ref={scrollRef}
               contentContainerStyle={[
                 styles.content,
+                styles.scrollContent,
                 style,
-                keyboardHeight > 0 && { paddingBottom: spacing.xxl + keyboardHeight },
+                { paddingBottom: bottomPadding },
               ]}
               showsVerticalScrollIndicator={false}
               keyboardShouldPersistTaps="handled"
@@ -123,10 +130,21 @@ export function Screen({ children, style, scroll = false, header }: ScreenProps)
               {children}
             </ScrollView>
           ) : (
-            <View style={[styles.content, styles.flex, style]}>{children}</View>
+            <View
+              style={[
+                styles.content,
+                styles.flex,
+                style,
+                fab != null && { paddingBottom: spacing.xxl + FAB_CLEARANCE },
+              ]}
+            >
+              {children}
+            </View>
           )}
         </SafeAreaView>
       </KeyboardScrollProvider>
+
+      {fab != null ? <View style={styles.fab}>{fab}</View> : null}
     </View>
   );
 }
@@ -139,7 +157,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: layout.screenPadding,
     paddingBottom: spacing.xxl,
   },
+  scrollContent: {
+    flexGrow: 1,
+  },
   flex: {
     flex: 1,
+  },
+  fab: {
+    position: 'absolute',
+    right: layout.screenPadding,
+    bottom: spacing.lg,
+    zIndex: 2,
   },
 });

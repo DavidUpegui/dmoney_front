@@ -102,7 +102,15 @@ describe('CategoriesScreen', () => {
     expect(mockPush).toHaveBeenCalledWith('/categories/new');
   });
 
-  it('fcat03_opens_create_from_the_header', async () => {
+  it('fcat02_hides_the_fab_when_empty', async () => {
+    mockedUseCategories.mockReturnValue(list({ data: [] }));
+
+    const view = await render(<CategoriesScreen />);
+
+    expect(view.queryByLabelText('New category')).toBeNull();
+  });
+
+  it('fcat03_opens_create_from_the_fab', async () => {
     mockedUseCategories.mockReturnValue(list());
 
     const view = await render(<CategoriesScreen />);

@@ -6,8 +6,8 @@
 - [x] **Validado** — `fcat01_*` (3 tests)
 
 ## FCAT02 — Empty state with create action
-- [x] Empty state and header action (`app`)
-- [x] **Validado** — `fcat02_*` (1 tests)
+- [x] Empty state CTA; the FAB stays hidden while empty (`app`)
+- [x] **Validado** — `fcat02_*` (2 tests)
 
 ## FCAT03 — Create a category
 - [x] `useCreateCategory` + create form (`lib`, `app`)

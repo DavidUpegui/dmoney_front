@@ -3,7 +3,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { EmptyState } from '@/components/empty-state';
 import { ErrorState } from '@/components/error-state';
-import { Header, HeaderAction } from '@/components/header';
+import { Fab } from '@/components/fab';
+import { Header } from '@/components/header';
 import { CategoryIcon } from '@/components/category-icon';
 import { ListGroup } from '@/components/list-group';
 import { ListRow } from '@/components/list-row';
@@ -20,21 +21,17 @@ import { errorMessage } from '@/utils/error-message';
 export default function CategoriesScreen() {
   const { push } = useRouter();
   const categories = useCategories();
+  const hasContent =
+    !categories.isLoading && !categories.isError && (categories.data ?? []).length > 0;
 
   return (
     <Screen
-      header={
-        <Header
-          title="Categories"
-          action={
-            <HeaderAction
-              label="New category"
-              accessibilityLabel="New category"
-              icon="plus"
-              onPress={() => push('/categories/new')}
-            />
-          }
-        />
+      scroll
+      header={<Header title="Categories" />}
+      fab={
+        hasContent ? (
+          <Fab accessibilityLabel="New category" onPress={() => push('/categories/new')} />
+        ) : undefined
       }
     >
       <View style={styles.container}>

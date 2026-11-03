@@ -8,10 +8,10 @@
 
 ## FTAG02 — Empty state with create action
 - [x] `EmptyState` with “No tags yet” and the create action (`app`)
-- [x] **Validado** — `ftag02_*` (1 tests)
+- [x] **Validado** — `ftag02_*` (2 tests)
 
-## FTAG03 — Add opens the create sheet
-- [x] `HeaderAction` pushes `/tags/new` (`app`)
+## FTAG03 — FAB opens the create sheet
+- [x] `Fab` pushes `/tags/new` (`app`)
 - [x] **Validado** — `ftag03_*` (1 tests)
 
 ## FTAG04 — Form validation and pending state

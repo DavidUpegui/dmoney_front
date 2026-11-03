@@ -24,6 +24,7 @@ covered, stop and add it here; never invent a value or a component.
 - `src/components/icon.tsx` — chrome icons (navigation, actions, states).
 - `src/components/category-icon.tsx` — the curated Lucide catalog and the
   renderer for icons chosen by the user on categories and subcategories.
+- `src/components/fab.tsx` — the floating primary create action.
 - `src/lib/category-colors.ts` — the 12-token category palette (light/dark) and
   its resolution rules.
 - `src/app/dev/ui.tsx` — the gallery. Dev only; Settings → Development → UI kit.
@@ -221,11 +222,19 @@ not from more sizes. Never go below 12, except the platform tab bar.
 
 ### Header
 - Title `title` in Display. Optional eyebrow `label` in `inkSecondary`.
-- One action: pill 36 high with 44 hit area, `primary`, a 16 px `plus` icon
-  and a specific verb label (`New movement`, `New category`, `New tag`).
-- The bar adds 12 px below the safe area so the title and the action sit lower
-  together; do not pin the action to the top.
+- Optional secondary action: pill 36 high with 44 hit area, `primary`, a 16 px
+  icon and a short label. Primary creation is a FAB, not a header action.
+- The bar adds 12 px below the safe area so the title sits lower.
 - Respect the top safe area. No avatar, no decorative gradient.
+
+### Fab
+- 56 px circle, `primary`, 24 px `plus` in `onPrimary`.
+- 1 px `onPrimary` border at 18% and the allowed primary glow
+  (`0 4px 14px` primary at 28%).
+- Bottom-right, 20 px from the horizontal edge and 16 px above the tab bar.
+- Only on list screens with content. Empty states keep their own create CTA;
+  loading and error states do not show the FAB.
+- Accessibility label: `New movement`, `New category`, `New tag`.
 
 ### Search
 - Height 44, radius 12, `sunken`, 1 px `hairline`.
@@ -282,7 +291,7 @@ not from more sizes. Never go below 12, except the platform tab bar.
 ## Composition
 
 - **List screen**: header → optional summary (screen-specific) → search/filter →
-  day or group sections → tab bar. Day label `label`; day net in a pill
+  list sections → FAB → tab bar. Day label `label`; day net in a pill
   (income/outcome tint); rows in a `ListGroup`.
 - **Form sheet**: title → type selector → amount hero → classification →
   details → tags → pinned primary action. No account, avatar or invented
@@ -298,8 +307,9 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - Sentence case. “Save movement”, “Add movement”, “Money in”, “Money out”.
 - No jargon such as “Level 1 → 2”, “Cash Outflow”, “Personal Stash”.
 - Errors say what happened and how to fix it. No exclamation marks.
-- Labels: noun or short verb. Buttons: verb. Header create actions use
-  `New <entity>` (`New movement`, `New category`, `New tag`).
+- Labels: noun or short verb. Buttons: verb. The FAB accessibility labels use
+  `New <entity>` (`New movement`, `New category`, `New tag`); empty-state CTAs
+  stay verbs.
 
 ## Accessibility
 
@@ -362,7 +372,8 @@ appearance row is the icon trigger; the color picker stays inline.
 Sheets fade the backdrop and slide only the panel. The icon grid uses five
 flexible columns across the width, and the default/inherit row previews the
 target appearance. “No color” is a real state: neutral glyph, neutral tile, no
-teal fallback.
+teal fallback. Primary creation moved from the header to a floating `+` above
+the tab bar on the three list screens.
 
 **2026-11-01 — probe v2.** Four palettes, five fonts, three surface models, two
 densities, two money treatments and three dark canvases, compared at 390 px in

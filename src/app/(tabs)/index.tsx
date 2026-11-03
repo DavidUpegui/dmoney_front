@@ -7,7 +7,8 @@ import { EmptyState } from '@/components/empty-state';
 import { ErrorState } from '@/components/error-state';
 import { FilterButton } from '@/components/filter-button';
 import { FilterSheet } from '@/components/filter-sheet';
-import { Header, HeaderAction } from '@/components/header';
+import { Fab } from '@/components/fab';
+import { Header } from '@/components/header';
 import { ListGroup } from '@/components/list-group';
 import { MovementRow } from '@/components/movement-row';
 import { Screen } from '@/components/screen';
@@ -54,6 +55,7 @@ export default function MovementsScreen() {
   const tags = useTags();
 
   const data = movements.data ?? [];
+  const hasContent = data.length > 0;
   const allSubcategories = useAllSubcategories(
     (categories.data ?? []).map((category) => category.id),
   );
@@ -78,18 +80,11 @@ export default function MovementsScreen() {
   return (
     <Screen
       scroll
-      header={
-        <Header
-          title="Movements"
-          action={
-            <HeaderAction
-              label="New movement"
-              accessibilityLabel="New movement"
-              icon="plus"
-              onPress={() => push('/movements/new')}
-            />
-          }
-        />
+      header={<Header title="Movements" />}
+      fab={
+        hasContent ? (
+          <Fab accessibilityLabel="New movement" onPress={() => push('/movements/new')} />
+        ) : undefined
       }
     >
       <View style={styles.container}>
