@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import {
   StyleSheet,
   TextInput as RNTextInput,
@@ -8,26 +8,34 @@ import {
   View,
 } from 'react-native';
 
+import { useKeyboardScroll } from '@/lib/keyboard-scroll';
 import { useColors } from '@/lib/theme';
-import { radius, type } from '@/theme';
+import { radius, spacing, type } from '@/theme';
 import { ThemedText } from './themed-text';
 
 type TextInputFieldProps = TextInputProps & {
   label: string;
   error?: string;
   containerStyle?: StyleProp<ViewStyle>;
+  /** Rendered inside the field, before the text. Used for the currency symbol. */
+  leading?: ReactNode;
+  /** Scrolls the field above the keyboard on focus. Defaults to true. */
+  scrollOnFocus?: boolean;
 };
 
 export function TextInput({
   label,
   error,
   containerStyle,
+  leading,
+  scrollOnFocus = true,
   style,
   onFocus,
   onBlur,
   ...props
 }: TextInputFieldProps) {
   const colors = useColors();
+  const scrollToInput = useKeyboardScroll();
   const [focused, setFocused] = useState(false);
 
   const borderColor = error != null ? colors.danger : focused ? colors.primary : colors.hairline;
@@ -37,29 +45,32 @@ export function TextInput({
       <ThemedText variant="label" tone="secondary">
         {label}
       </ThemedText>
-      <RNTextInput
-        accessibilityLabel={label}
-        placeholderTextColor={colors.placeholder}
-        onFocus={(event) => {
-          setFocused(true);
-          onFocus?.(event);
-        }}
-        onBlur={(event) => {
-          setFocused(false);
-          onBlur?.(event);
-        }}
+      <View
         style={[
-          styles.input,
-          {
-            backgroundColor: colors.sunken,
-            borderColor,
-            color: colors.ink,
-          },
-          props.multiline && styles.multiline,
-          style,
+          styles.inputWrap,
+          { backgroundColor: colors.sunken, borderColor },
+          props.multiline && styles.multilineWrap,
         ]}
-        {...props}
-      />
+      >
+        {leading}
+        <RNTextInput
+          accessibilityLabel={label}
+          placeholderTextColor={colors.placeholder}
+          onFocus={(event) => {
+            setFocused(true);
+            if (scrollOnFocus && typeof event.target === 'number') {
+              scrollToInput(event.target);
+            }
+            onFocus?.(event);
+          }}
+          onBlur={(event) => {
+            setFocused(false);
+            onBlur?.(event);
+          }}
+          style={[styles.input, { color: colors.ink }, props.multiline && styles.multiline, style]}
+          {...props}
+        />
+      </View>
       {error != null ? (
         <ThemedText variant="caption" tone="danger">
           {error}
@@ -73,17 +84,28 @@ const styles = StyleSheet.create({
   container: {
     gap: 6,
   },
-  input: {
-    ...type.body,
+  inputWrap: {
     minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
     borderRadius: radius.lg,
     borderCurve: 'continuous',
     borderWidth: 1,
     paddingHorizontal: 12,
     paddingVertical: 10,
   },
-  multiline: {
+  multilineWrap: {
     minHeight: 96,
+    alignItems: 'flex-start',
+  },
+  input: {
+    ...type.body,
+    flex: 1,
+    padding: 0,
+  },
+  multiline: {
+    minHeight: 72,
     textAlignVertical: 'top',
   },
 });

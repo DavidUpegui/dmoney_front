@@ -22,6 +22,9 @@ describe('movement validation', () => {
     expect(validateAmount('-5')).toBe('Amount must be greater than 0');
     expect(validateAmount('42.5')).toBeUndefined();
     expect(validateAmount('42,5')).toBeUndefined();
+    expect(validateAmount('12.500')).toBeUndefined();
+    expect(validateAmount('12.500,50')).toBeUndefined();
+    expect(validateAmount('1.250.050,25')).toBeUndefined();
   });
 
   it('requires a yyyy-MM-dd date', () => {

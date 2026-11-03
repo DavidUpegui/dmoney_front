@@ -154,6 +154,7 @@ export function FilterSheet({
                 onChangeText={(text) => onChange({ ...filters, dateFrom: text })}
                 placeholder="YYYY-MM-DD"
                 autoCapitalize="none"
+                scrollOnFocus={false}
               />
             </View>
             <View style={styles.dateField}>
@@ -163,6 +164,7 @@ export function FilterSheet({
                 onChangeText={(text) => onChange({ ...filters, dateTo: text })}
                 placeholder="YYYY-MM-DD"
                 autoCapitalize="none"
+                scrollOnFocus={false}
               />
             </View>
           </View>

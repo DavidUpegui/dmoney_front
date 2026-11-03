@@ -17,13 +17,13 @@ behaviour lives (screens, hooks, the auth context).
 - [x] **Validado** — `fsys03_*` (3 tests)
 
 ## FSYS04 — Keyboard-safe form sheets
-- [ ] `Screen` adds keyboard insets and scrolls the focused input into view (`components`, `lib`)
-- [ ] Wire `TextInput` focus and opt out inside modal sheets (`components`)
-- [ ] **Validado** — `fsys04_*`
+- [x] `Screen` adds keyboard insets and scrolls the focused input into view (`components`, `lib`)
+- [x] Wire `TextInput` focus and opt out inside modal sheets (`components`)
+- [x] **Validado** — `fsys04_*` (2 tests)
 
 ## FSYS05 — COP money input
-- [ ] `money` helpers: format while typing and parse back to a number (`utils`)
-- [ ] `CurrencyInput` with the `$` prefix and `TextInput` leading slot (`components`)
-- [ ] `validateAmount` and `formatAmount` understand dots, commas and cents (`utils`)
-- [ ] Document the format in `docs/ui.md` (`docs`)
-- [ ] **Validado** — `fsys05_*`
+- [x] `money` helpers: format while typing and parse back to a number (`utils`)
+- [x] `CurrencyInput` with the `$` prefix and `TextInput` leading slot (`components`)
+- [x] `validateAmount` and `formatAmount` understand dots, commas and cents (`utils`)
+- [x] Document the format in `docs/ui.md` (`docs`)
+- [x] **Validado** — `fsys05_*` (4 tests)
