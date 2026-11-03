@@ -6,6 +6,7 @@ import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
 import { SubcategoryForm } from '@/components/subcategory-form';
 import {
+  useCategory,
   useDeleteSubcategory,
   useEditSubcategory,
   useSubcategories,
@@ -17,6 +18,7 @@ import { errorMessage } from '@/utils/error-message';
 export default function EditSubcategoryScreen() {
   const { id, subcategoryId } = useLocalSearchParams<{ id: string; subcategoryId: string }>();
   const { back } = useRouter();
+  const category = useCategory(id);
   const subcategories = useSubcategories(id);
   const editSubcategory = useEditSubcategory();
   const deleteSubcategory = useDeleteSubcategory();
@@ -65,7 +67,11 @@ export default function EditSubcategoryScreen() {
               defaultValues={{
                 name: subcategory.subcategoryName,
                 description: subcategory.subcategoryDescription,
+                icon: subcategory.icon,
+                color: subcategory.color,
               }}
+              inheritedIcon={category.data?.icon ?? null}
+              inheritedColor={category.data?.color ?? null}
               submitLabel="Save"
               submitting={editSubcategory.isPending}
               error={
@@ -81,7 +87,15 @@ export default function EditSubcategoryScreen() {
               deleting={deleteSubcategory.isPending}
               onSubmit={(values) =>
                 editSubcategory.mutate(
-                  { categoryId: id, subcategoryId, body: values },
+                  {
+                    categoryId: id,
+                    subcategoryId,
+                    body: {
+                      ...values,
+                      icon: values.icon ?? '',
+                      color: values.color ?? '',
+                    },
+                  },
                   { onSuccess: () => back() },
                 )
               }

@@ -40,6 +40,8 @@ export default function EditCategoryScreen() {
                 name: category.data.name,
                 description: category.data.description,
                 type: category.data.type,
+                icon: category.data.icon,
+                color: category.data.color,
               }}
               submitLabel="Save"
               submitting={editCategory.isPending}
@@ -51,7 +53,17 @@ export default function EditCategoryScreen() {
                   : undefined
               }
               onSubmit={(values) =>
-                editCategory.mutate({ id, body: values }, { onSuccess: () => back() })
+                editCategory.mutate(
+                  {
+                    id,
+                    body: {
+                      ...values,
+                      icon: values.icon ?? '',
+                      color: values.color ?? '',
+                    },
+                  },
+                  { onSuccess: () => back() },
+                )
               }
             />
           )}

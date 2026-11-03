@@ -2,19 +2,28 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { CategoryIconTile, categoryIconLabel } from '@/components/category-icon';
+import { ColorPicker } from '@/components/color-picker';
 import { FormBanner } from '@/components/form-banner';
 import { FormSection } from '@/components/form-section';
+import { IconPicker } from '@/components/icon-picker';
 import { TextInput } from '@/components/text-input';
+import { ThemedText } from '@/components/themed-text';
+import { categoryColorLabel } from '@/lib/category-colors';
 import { layout, spacing } from '@/theme';
 import { validateDescription, validateName } from '@/utils/field-validation';
 
 export type SubcategoryFormValues = {
   name: string;
   description: string;
+  icon: string | null;
+  color: string | null;
 };
 
 type SubcategoryFormProps = {
   defaultValues?: SubcategoryFormValues;
+  inheritedIcon?: string | null;
+  inheritedColor?: string | null;
   submitLabel: string;
   submitting?: boolean;
   error?: string;
@@ -25,6 +34,8 @@ type SubcategoryFormProps = {
 
 export function SubcategoryForm({
   defaultValues,
+  inheritedIcon = null,
+  inheritedColor = null,
   submitLabel,
   submitting = false,
   error,
@@ -34,7 +45,12 @@ export function SubcategoryForm({
 }: SubcategoryFormProps) {
   const [name, setName] = useState(defaultValues?.name ?? '');
   const [description, setDescription] = useState(defaultValues?.description ?? '');
+  const [icon, setIcon] = useState<string | null>(defaultValues?.icon ?? null);
+  const [color, setColor] = useState<string | null>(defaultValues?.color ?? null);
   const [errors, setErrors] = useState<{ name?: string; description?: string }>({});
+
+  const effectiveIcon = icon ?? inheritedIcon;
+  const effectiveColor = color ?? inheritedColor;
 
   const submit = () => {
     const nextErrors = {
@@ -45,7 +61,7 @@ export function SubcategoryForm({
     if (nextErrors.name != null || nextErrors.description != null) {
       return;
     }
-    onSubmit({ name: name.trim(), description: description.trim() });
+    onSubmit({ name: name.trim(), description: description.trim(), icon, color });
   };
 
   return (
@@ -73,6 +89,33 @@ export function SubcategoryForm({
         />
       </FormSection>
 
+      <FormSection title="Appearance" footer="Unset values inherit from the category.">
+        <View style={styles.preview}>
+          <CategoryIconTile icon={effectiveIcon} color={effectiveColor} size={24} />
+          <View style={styles.previewText}>
+            <ThemedText variant="rowTitle">
+              {icon != null ? categoryIconLabel(icon) : 'Inherit icon'}
+            </ThemedText>
+            <ThemedText variant="caption" tone="secondary">
+              {color != null ? categoryColorLabel(color) : 'Inherit color'}
+            </ThemedText>
+          </View>
+        </View>
+        <IconPicker
+          value={icon}
+          color={color}
+          inheritedIcon={inheritedIcon}
+          inheritedColor={inheritedColor}
+          onChange={setIcon}
+          noneLabel="Inherit icon from category"
+        />
+        <ColorPicker
+          value={color}
+          onChange={setColor}
+          noneLabel="Inherit color from category"
+        />
+      </FormSection>
+
       <View style={styles.actions}>
         <Button title={submitLabel} size="lg" loading={submitting} onPress={submit} />
         {onDelete != null ? (
@@ -91,6 +134,15 @@ export function SubcategoryForm({
 const styles = StyleSheet.create({
   container: {
     gap: layout.sectionGap,
+  },
+  preview: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  previewText: {
+    flex: 1,
+    gap: 1,
   },
   actions: {
     gap: spacing.sm,

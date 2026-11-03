@@ -17,8 +17,22 @@ jest.mock('@/lib/categories', () => ({
 
 const mockedUseCategories = useCategories as jest.Mock;
 
-const income = { id: '1', name: 'Salary', description: 'Monthly', type: 'INCOME' };
-const outcome = { id: '2', name: 'Food', description: 'Meals', type: 'OUTCOME' };
+const income = {
+  id: '1',
+  name: 'Salary',
+  description: 'Monthly',
+  type: 'INCOME',
+  icon: 'briefcase',
+  color: 'green',
+};
+const outcome = {
+  id: '2',
+  name: 'Food',
+  description: 'Meals',
+  type: 'OUTCOME',
+  icon: 'utensils',
+  color: 'amber',
+};
 
 function list(overrides: Record<string, unknown> = {}) {
   return {
@@ -35,7 +49,37 @@ beforeEach(() => {
   jest.clearAllMocks();
 });
 
+function tileBackground(
+  view: Awaited<ReturnType<typeof render>>,
+  testID: string,
+): string | undefined {
+  const tile = view.getByTestId(testID, { includeHiddenElements: true }).parent;
+  const style = Array.isArray(tile?.props.style) ? tile.props.style : [tile?.props.style];
+
+  return style.find((entry: { backgroundColor?: string } | undefined) => entry?.backgroundColor)
+    ?.backgroundColor;
+}
+
 describe('CategoriesScreen', () => {
+  it('fcat12_renders_each_category_icon_with_its_color', async () => {
+    mockedUseCategories.mockReturnValue(list());
+
+    const view = await render(<CategoriesScreen />);
+
+    expect(tileBackground(view, 'category-icon-1')).toBe('#15803D29');
+    expect(tileBackground(view, 'category-icon-2')).toBe('#B4530929');
+  });
+
+  it('fcat12_falls_back_to_the_default_appearance', async () => {
+    mockedUseCategories.mockReturnValue(
+      list({ data: [{ id: '3', name: 'Other', description: '', type: 'OUTCOME' }] }),
+    );
+
+    const view = await render(<CategoriesScreen />);
+
+    expect(tileBackground(view, 'category-icon-3')).toBe('#0F766E29');
+  });
+
   it('fcat01_renders_categories', async () => {
     mockedUseCategories.mockReturnValue(list());
 

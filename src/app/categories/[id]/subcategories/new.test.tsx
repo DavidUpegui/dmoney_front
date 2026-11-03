@@ -1,7 +1,7 @@
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { ApiError } from '@/types';
-import { useCreateSubcategory } from '@/lib/categories';
+import { useCategory, useCreateSubcategory } from '@/lib/categories';
 
 import NewSubcategoryScreen from './new';
 
@@ -14,10 +14,21 @@ jest.mock('expo-router', () => ({
 }));
 
 jest.mock('@/lib/categories', () => ({
+  useCategory: jest.fn(),
   useCreateSubcategory: jest.fn(),
 }));
 
+const mockedUseCategory = useCategory as jest.Mock;
 const mockedUseCreateSubcategory = useCreateSubcategory as jest.Mock;
+
+const category = {
+  id: '1',
+  name: 'Food',
+  description: 'Meals',
+  type: 'OUTCOME',
+  icon: 'utensils',
+  color: 'amber',
+};
 
 function create(overrides: Record<string, unknown> = {}) {
   return {
@@ -30,6 +41,13 @@ function create(overrides: Record<string, unknown> = {}) {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockedUseCategory.mockReturnValue({
+    data: category,
+    isLoading: false,
+    isError: false,
+    error: null,
+    refetch: jest.fn(),
+  });
   mockedUseCreateSubcategory.mockReturnValue(create());
 });
 
@@ -46,10 +64,41 @@ describe('NewSubcategoryScreen', () => {
     await fireEvent.press(view.getByRole('button', { name: 'Create' }));
 
     expect(mutate).toHaveBeenCalledWith(
-      { categoryId: '1', body: { name: 'Vegetables', description: '' } },
+      {
+        categoryId: '1',
+        body: { name: 'Vegetables', description: '', icon: null, color: null },
+      },
       expect.anything(),
     );
     expect(mockBack).toHaveBeenCalled();
+  });
+
+  it('fcat13_submits_the_picked_icon_and_color', async () => {
+    const mutate = jest.fn(
+      (_variables: unknown, options?: { onSuccess?: () => void }) => options?.onSuccess?.(),
+    );
+    mockedUseCreateSubcategory.mockReturnValue(create({ mutate }));
+
+    const view = await render(<NewSubcategoryScreen />);
+
+    await fireEvent.changeText(view.getByLabelText('Name'), 'Vegetables');
+    await fireEvent.press(view.getByLabelText('Icon'));
+    await fireEvent.press(view.getByLabelText('Carrot icon'));
+    await fireEvent.press(view.getByLabelText('Color Green'));
+    await fireEvent.press(view.getByRole('button', { name: 'Create' }));
+
+    expect(mutate).toHaveBeenCalledWith(
+      {
+        categoryId: '1',
+        body: {
+          name: 'Vegetables',
+          description: '',
+          icon: 'carrot',
+          color: 'green',
+        },
+      },
+      expect.anything(),
+    );
   });
 
   it('fcat07_shows_409_inline', async () => {

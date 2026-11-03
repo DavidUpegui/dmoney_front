@@ -81,6 +81,25 @@ describe('categories api', () => {
     expect(JSON.parse(init.body)).toEqual({ name: 'Food', type: 'OUTCOME' });
   });
 
+  it('fcat11_posts_the_category_icon_and_color', async () => {
+    fetchMock.mockResolvedValue(jsonResponse(201, category));
+
+    await createCategory({
+      name: 'Food',
+      type: 'OUTCOME',
+      icon: 'utensils',
+      color: 'amber',
+    });
+
+    const [, init] = fetchMock.mock.calls[0];
+    expect(JSON.parse(init.body)).toEqual({
+      name: 'Food',
+      type: 'OUTCOME',
+      icon: 'utensils',
+      color: 'amber',
+    });
+  });
+
   it('fcat04_patches_a_category', async () => {
     fetchMock.mockResolvedValue(jsonResponse(200, category));
 
@@ -131,6 +150,15 @@ describe('categories api', () => {
     expect(url).toBe('http://localhost:8080/api/categories/1/subcategories/s1');
     expect(init.method).toBe('PATCH');
     expect(JSON.parse(init.body)).toEqual({ name: 'Vegetables' });
+  });
+
+  it('fcat13_clears_the_subcategory_appearance_with_empty_strings', async () => {
+    fetchMock.mockResolvedValue(jsonResponse(200, subcategory));
+
+    await editSubcategory('1', 's1', { icon: '', color: '' });
+
+    const [, init] = fetchMock.mock.calls[0];
+    expect(JSON.parse(init.body)).toEqual({ icon: '', color: '' });
   });
 
   it('fcat09_deletes_a_subcategory', async () => {

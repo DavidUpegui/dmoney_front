@@ -45,10 +45,36 @@ describe('NewCategoryScreen', () => {
     await fireEvent.press(view.getByRole('button', { name: 'Create' }));
 
     expect(mutate).toHaveBeenCalledWith(
-      { name: 'Food', description: '', type: 'OUTCOME' },
+      { name: 'Food', description: '', type: 'OUTCOME', icon: null, color: null },
       expect.anything(),
     );
     expect(mockBack).toHaveBeenCalled();
+  });
+
+  it('fcat11_submits_the_picked_icon_and_color', async () => {
+    const mutate = jest.fn(
+      (_values: unknown, options?: { onSuccess?: () => void }) => options?.onSuccess?.(),
+    );
+    mockedUseCreateCategory.mockReturnValue(create({ mutate }));
+
+    const view = await render(<NewCategoryScreen />);
+
+    await fireEvent.changeText(view.getByLabelText('Name'), 'Food');
+    await fireEvent.press(view.getByLabelText('Icon'));
+    await fireEvent.press(view.getByLabelText('House icon'));
+    await fireEvent.press(view.getByLabelText('Color Amber'));
+    await fireEvent.press(view.getByRole('button', { name: 'Create' }));
+
+    expect(mutate).toHaveBeenCalledWith(
+      {
+        name: 'Food',
+        description: '',
+        type: 'OUTCOME',
+        icon: 'house',
+        color: 'amber',
+      },
+      expect.anything(),
+    );
   });
 
   it('fcat03_shows_409_inline', async () => {

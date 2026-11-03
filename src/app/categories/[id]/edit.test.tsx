@@ -21,7 +21,14 @@ jest.mock('@/lib/categories', () => ({
 const mockedUseCategory = useCategory as jest.Mock;
 const mockedUseEditCategory = useEditCategory as jest.Mock;
 
-const category = { id: '1', name: 'Food', description: 'Meals', type: 'OUTCOME' };
+const category = {
+  id: '1',
+  name: 'Food',
+  description: 'Meals',
+  type: 'OUTCOME',
+  icon: 'utensils',
+  color: 'amber',
+};
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -64,11 +71,49 @@ describe('EditCategoryScreen', () => {
     expect(mutate).toHaveBeenCalledWith(
       {
         id: '1',
-        body: { name: 'Food', description: 'Meals', type: 'OUTCOME' },
+        body: {
+          name: 'Food',
+          description: 'Meals',
+          type: 'OUTCOME',
+          icon: 'utensils',
+          color: 'amber',
+        },
       },
       expect.anything(),
     );
     expect(mockBack).toHaveBeenCalled();
+  });
+
+  it('fcat11_clears_the_icon_and_color_to_defaults', async () => {
+    const mutate = jest.fn(
+      (_variables: unknown, options?: { onSuccess?: () => void }) => options?.onSuccess?.(),
+    );
+    mockedUseEditCategory.mockReturnValue({
+      mutate,
+      isPending: false,
+      error: null,
+    });
+
+    const view = await render(<EditCategoryScreen />);
+
+    await fireEvent.press(view.getByLabelText('Icon'));
+    await fireEvent.press(view.getByLabelText('Default icon'));
+    await fireEvent.press(view.getByLabelText('Default color'));
+    await fireEvent.press(view.getByRole('button', { name: 'Save' }));
+
+    expect(mutate).toHaveBeenCalledWith(
+      {
+        id: '1',
+        body: {
+          name: 'Food',
+          description: 'Meals',
+          type: 'OUTCOME',
+          icon: '',
+          color: '',
+        },
+      },
+      expect.anything(),
+    );
   });
 
   it('fcat04_shows_409_inline', async () => {

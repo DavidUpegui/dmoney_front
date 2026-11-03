@@ -3,13 +3,14 @@ import { StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
 import { SubcategoryForm } from '@/components/subcategory-form';
-import { useCreateSubcategory } from '@/lib/categories';
+import { useCategory, useCreateSubcategory } from '@/lib/categories';
 import { spacing } from '@/theme';
 import { errorMessage } from '@/utils/error-message';
 
 export default function NewSubcategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { back } = useRouter();
+  const category = useCategory(id);
   const createSubcategory = useCreateSubcategory();
 
   return (
@@ -25,6 +26,8 @@ export default function NewSubcategoryScreen() {
       <Screen scroll>
         <View style={styles.container}>
           <SubcategoryForm
+            inheritedIcon={category.data?.icon ?? null}
+            inheritedColor={category.data?.color ?? null}
             submitLabel="Create"
             submitting={createSubcategory.isPending}
             error={

@@ -45,6 +45,8 @@ export type Category = {
   name: string;
   description: string;
   type: CategoryType;
+  icon: string | null;
+  color: string | null;
 };
 
 export type Subcategory = {
@@ -52,28 +54,38 @@ export type Subcategory = {
   subcategoryId: string;
   subcategoryName: string;
   subcategoryDescription: string;
+  icon: string | null;
+  color: string | null;
 };
 
 export type CreateCategoryRequest = {
   name: string;
   description?: string;
   type: CategoryType;
+  icon?: string | null;
+  color?: string | null;
 };
 
 export type EditCategoryRequest = {
   name?: string;
   description?: string;
   type?: CategoryType;
+  icon?: string | null;
+  color?: string | null;
 };
 
 export type CreateSubcategoryRequest = {
   name: string;
   description?: string;
+  icon?: string | null;
+  color?: string | null;
 };
 
 export type EditSubcategoryRequest = {
   name?: string;
   description?: string;
+  icon?: string | null;
+  color?: string | null;
 };
 
 export type Tag = {

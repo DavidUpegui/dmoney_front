@@ -14,6 +14,8 @@ type ListRowProps = {
   chevron?: boolean;
   divider?: boolean;
   icon?: ReactNode;
+  /** Background for the icon tile; defaults to the sunken surface. */
+  iconBackground?: string;
   trailing?: ReactNode;
   onPress?: () => void;
 };
@@ -26,6 +28,7 @@ export function ListRow({
   chevron = false,
   divider = false,
   icon,
+  iconBackground,
   trailing,
   onPress,
 }: ListRowProps) {
@@ -34,7 +37,9 @@ export function ListRow({
   const content = (
     <View style={styles.content}>
       {icon != null ? (
-        <View style={[styles.iconTile, { backgroundColor: colors.sunken }]}>{icon}</View>
+        <View style={[styles.iconTile, { backgroundColor: iconBackground ?? colors.sunken }]}>
+          {icon}
+        </View>
       ) : null}
       <View style={styles.text}>
         <ThemedText variant="rowTitle" tone={destructive ? 'danger' : 'default'}>

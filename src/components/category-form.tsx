@@ -2,11 +2,15 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { CategoryIconTile, categoryIconLabel } from '@/components/category-icon';
+import { ColorPicker } from '@/components/color-picker';
 import { FormBanner } from '@/components/form-banner';
 import { FormSection } from '@/components/form-section';
+import { IconPicker } from '@/components/icon-picker';
 import { SegmentedControl } from '@/components/segmented-control';
 import { TextInput } from '@/components/text-input';
 import { ThemedText } from '@/components/themed-text';
+import { categoryColorLabel } from '@/lib/category-colors';
 import { layout, spacing } from '@/theme';
 import type { CategoryType } from '@/types';
 import { validateDescription, validateName } from '@/utils/field-validation';
@@ -15,6 +19,8 @@ export type CategoryFormValues = {
   name: string;
   description: string;
   type: CategoryType;
+  icon: string | null;
+  color: string | null;
 };
 
 type CategoryFormProps = {
@@ -40,6 +46,8 @@ export function CategoryForm({
   const [name, setName] = useState(defaultValues?.name ?? '');
   const [description, setDescription] = useState(defaultValues?.description ?? '');
   const [type, setType] = useState<CategoryType>(defaultValues?.type ?? 'OUTCOME');
+  const [icon, setIcon] = useState<string | null>(defaultValues?.icon ?? null);
+  const [color, setColor] = useState<string | null>(defaultValues?.color ?? null);
   const [errors, setErrors] = useState<{ name?: string; description?: string }>({});
 
   const submit = () => {
@@ -51,7 +59,7 @@ export function CategoryForm({
     if (nextErrors.name != null || nextErrors.description != null) {
       return;
     }
-    onSubmit({ name: name.trim(), description: description.trim(), type });
+    onSubmit({ name: name.trim(), description: description.trim(), type, icon, color });
   };
 
   return (
@@ -88,6 +96,31 @@ export function CategoryForm({
         />
       </FormSection>
 
+      <FormSection title="Appearance">
+        <View style={styles.preview}>
+          <CategoryIconTile icon={icon} color={color} size={24} />
+          <View style={styles.previewText}>
+            <ThemedText variant="rowTitle">
+              {categoryIconLabel(icon) ?? 'Default icon'}
+            </ThemedText>
+            <ThemedText variant="caption" tone="secondary">
+              {categoryColorLabel(color) ?? 'Default color'}
+            </ThemedText>
+          </View>
+        </View>
+        <IconPicker
+          value={icon}
+          color={color}
+          onChange={setIcon}
+          noneLabel="Default icon"
+        />
+        <ColorPicker
+          value={color}
+          onChange={setColor}
+          noneLabel="Default color"
+        />
+      </FormSection>
+
       <Button title={submitLabel} size="lg" loading={submitting} onPress={submit} />
     </View>
   );
@@ -99,6 +132,15 @@ const styles = StyleSheet.create({
   },
   field: {
     gap: spacing.xs,
+  },
+  preview: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  previewText: {
+    flex: 1,
+    gap: 1,
   },
   multiline: {
     minHeight: 88,

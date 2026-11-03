@@ -2,6 +2,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 
 import { ApiError } from '@/types';
 import {
+  useCategory,
   useDeleteSubcategory,
   useEditSubcategory,
   useSubcategories,
@@ -19,6 +20,7 @@ jest.mock('expo-router', () => ({
 }));
 
 jest.mock('@/lib/categories', () => ({
+  useCategory: jest.fn(),
   useSubcategories: jest.fn(),
   useEditSubcategory: jest.fn(),
   useDeleteSubcategory: jest.fn(),
@@ -28,20 +30,38 @@ jest.mock('@/lib/confirm', () => ({
   confirmDestructive: jest.fn(),
 }));
 
+const mockedUseCategory = useCategory as jest.Mock;
 const mockedUseSubcategories = useSubcategories as jest.Mock;
 const mockedUseEditSubcategory = useEditSubcategory as jest.Mock;
 const mockedUseDeleteSubcategory = useDeleteSubcategory as jest.Mock;
 const mockedConfirm = confirmDestructive as jest.Mock;
 
+const category = {
+  id: '1',
+  name: 'Food',
+  description: 'Meals',
+  type: 'OUTCOME',
+  icon: 'utensils',
+  color: 'amber',
+};
 const subcategory = {
   categoryId: '1',
   subcategoryId: 's1',
   subcategoryName: 'Vegetables',
   subcategoryDescription: 'Fresh produce',
+  icon: null,
+  color: null,
 };
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockedUseCategory.mockReturnValue({
+    data: category,
+    isLoading: false,
+    isError: false,
+    error: null,
+    refetch: jest.fn(),
+  });
   mockedUseSubcategories.mockReturnValue({
     data: [subcategory],
     isLoading: false,
@@ -88,11 +108,50 @@ describe('EditSubcategoryScreen', () => {
       {
         categoryId: '1',
         subcategoryId: 's1',
-        body: { name: 'Vegetables', description: 'Fresh produce' },
+        body: { name: 'Vegetables', description: 'Fresh produce', icon: '', color: '' },
       },
       expect.anything(),
     );
     expect(mockBack).toHaveBeenCalled();
+  });
+
+  it('fcat13_inherits_the_category_appearance_by_default', async () => {
+    const view = await render(<EditSubcategoryScreen />);
+
+    expect(view.getByText('Inherit icon')).toBeTruthy();
+    expect(view.getByText('Inherit color')).toBeTruthy();
+  });
+
+  it('fcat13_saves_its_own_icon_and_color', async () => {
+    const mutate = jest.fn(
+      (_variables: unknown, options?: { onSuccess?: () => void }) => options?.onSuccess?.(),
+    );
+    mockedUseEditSubcategory.mockReturnValue({
+      mutate,
+      isPending: false,
+      error: null,
+    });
+
+    const view = await render(<EditSubcategoryScreen />);
+
+    await fireEvent.press(view.getByLabelText('Icon'));
+    await fireEvent.press(view.getByLabelText('Carrot icon'));
+    await fireEvent.press(view.getByLabelText('Color Green'));
+    await fireEvent.press(view.getByRole('button', { name: 'Save' }));
+
+    expect(mutate).toHaveBeenCalledWith(
+      {
+        categoryId: '1',
+        subcategoryId: 's1',
+        body: {
+          name: 'Vegetables',
+          description: 'Fresh produce',
+          icon: 'carrot',
+          color: 'green',
+        },
+      },
+      expect.anything(),
+    );
   });
 
   it('fcat08_shows_409_inline', async () => {

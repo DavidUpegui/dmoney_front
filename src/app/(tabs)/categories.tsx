@@ -4,13 +4,15 @@ import { StyleSheet, View } from 'react-native';
 import { EmptyState } from '@/components/empty-state';
 import { ErrorState } from '@/components/error-state';
 import { Header, HeaderAction } from '@/components/header';
-import { Icon } from '@/components/icon';
+import { CategoryIcon } from '@/components/category-icon';
 import { ListGroup } from '@/components/list-group';
 import { ListRow } from '@/components/list-row';
 import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
 import { TypeBadge } from '@/components/type-badge';
 import { useCategories } from '@/lib/categories';
+import { categoryColorTint } from '@/lib/category-colors';
+import { useTheme } from '@/lib/theme';
 import { layout, spacing } from '@/theme';
 import type { Category } from '@/types';
 import { errorMessage } from '@/utils/error-message';
@@ -76,6 +78,8 @@ type CategoryGroupProps = {
 };
 
 function CategoryGroup({ title, categories, onSelect }: CategoryGroupProps) {
+  const { scheme } = useTheme();
+
   if (categories.length === 0) {
     return null;
   }
@@ -87,7 +91,15 @@ function CategoryGroup({ title, categories, onSelect }: CategoryGroupProps) {
           key={category.id}
           title={category.name}
           subtitle={category.description.length > 0 ? category.description : undefined}
-          icon={<Icon name="tag" size={18} tone="faint" />}
+          icon={
+            <CategoryIcon
+              icon={category.icon}
+              color={category.color}
+              size={18}
+              testID={`category-icon-${category.id}`}
+            />
+          }
+          iconBackground={categoryColorTint(category.color, scheme)}
           trailing={<TypeBadge type={category.type} />}
           divider={index > 0}
           chevron

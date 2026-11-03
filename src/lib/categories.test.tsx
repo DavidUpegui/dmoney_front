@@ -19,12 +19,21 @@ jest.mock('./api/categories');
 
 const mockedApi = categoriesApi as jest.Mocked<typeof categoriesApi>;
 
-const category = { id: '1', name: 'Food', description: 'Meals', type: 'OUTCOME' as const };
+const category = {
+  id: '1',
+  name: 'Food',
+  description: 'Meals',
+  type: 'OUTCOME' as const,
+  icon: 'utensils',
+  color: 'amber',
+};
 const subcategory = {
   categoryId: '1',
   subcategoryId: 's1',
   subcategoryName: 'Vegetables',
   subcategoryDescription: 'Fresh produce',
+  icon: null,
+  color: null,
 };
 
 let queryClient: QueryClient;
