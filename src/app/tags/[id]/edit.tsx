@@ -1,4 +1,5 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { ErrorState } from '@/components/error-state';
@@ -17,6 +18,7 @@ export default function EditTagScreen() {
   const tag = useTag(id);
   const editTag = useEditTag();
   const deleteTag = useDeleteTag();
+  const [atTop, setAtTop] = useState(true);
 
   const onDelete = () => {
     confirmDestructive({
@@ -35,9 +37,10 @@ export default function EditTagScreen() {
           headerShown: false,
           sheetAllowedDetents: [0.7],
           sheetGrabberVisible: true,
+          gestureEnabled: atTop,
         }}
       />
-      <Screen scroll>
+      <Screen scroll onScrollTopChange={setAtTop}>
         <View style={styles.container}>
           <FormSheetHeader
             eyebrow="EDIT"

@@ -270,8 +270,9 @@ not from more sizes. Never go below 12, except the platform tab bar.
 
 ### Sheet
 - Native form sheet; native grabber. The in-sheet hero carries the title.
-- Custom sheets (pickers, filters, date) use a hairline top/side border, a 1 px
-  primary accent line and a soft `shadows.raised` to lift them from the backdrop.
+- Custom sheets (pickers, filters, date) use a hairline top/side border, a
+  hairline `primary` accent line and a soft `shadows.raised` to lift them from
+  the backdrop.
 - Primary action pinned above the bottom safe area, full width, 52.
 - Cancel 36 high with 44 hit area, in the header or as a secondary action.
 - Action bar `surface` with a 1 px top `hairline`. Keyboard-safe scroll.
@@ -286,9 +287,12 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - Same editorial hero as normal screens: icon tile, eyebrow `label` in `primary`
   (`NEW`/`EDIT`), `largeTitle` title and a 44 px close button as trailing.
 - The icon is vertically centered against the title block.
-- A double top rule (1 px `primary` + 1 px `hairline`) frames the top of the
-  sheet. The form container has no extra top padding; the hero starts right
-  below the rule.
+- A double top rule (hairline `primary` + hairline neutral) frames the top
+  of the sheet. The form container has no extra top padding; the hero starts
+  right below the rule.
+- Swipe-to-dismiss is only enabled while the form is scrolled to the top. When
+  the user scrolls down, the native dismissal gesture is disabled, so scrolling
+  back up never closes the sheet. The `x` is always available.
 - The native navigation title is hidden; keep the sheet grabber and swipe to
   dismiss. Keep the hero inside the scroll content, with 12 px before the form.
 - Icons: `movements` for movements, `grid` for categories, `list` for

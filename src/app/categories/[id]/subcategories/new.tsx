@@ -1,4 +1,5 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
@@ -13,6 +14,7 @@ export default function NewSubcategoryScreen() {
   const { back } = useRouter();
   const category = useCategory(id);
   const createSubcategory = useCreateSubcategory();
+  const [atTop, setAtTop] = useState(true);
 
   return (
     <>
@@ -23,9 +25,10 @@ export default function NewSubcategoryScreen() {
           headerShown: false,
           sheetAllowedDetents: [0.7],
           sheetGrabberVisible: true,
+          gestureEnabled: atTop,
         }}
       />
-      <Screen scroll>
+      <Screen scroll onScrollTopChange={setAtTop}>
         <View style={styles.container}>
           <FormSheetHeader
             eyebrow="NEW"

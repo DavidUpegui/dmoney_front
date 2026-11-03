@@ -1,4 +1,5 @@
 import { Stack, useRouter } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { FormSheetHeader } from '@/components/form-sheet-header';
@@ -11,6 +12,7 @@ import { errorMessage } from '@/utils/error-message';
 export default function NewCategoryScreen() {
   const { back } = useRouter();
   const createCategory = useCreateCategory();
+  const [atTop, setAtTop] = useState(true);
 
   return (
     <>
@@ -21,9 +23,10 @@ export default function NewCategoryScreen() {
           headerShown: false,
           sheetAllowedDetents: [0.8],
           sheetGrabberVisible: true,
+          gestureEnabled: atTop,
         }}
       />
-      <Screen scroll>
+      <Screen scroll onScrollTopChange={setAtTop}>
         <View style={styles.container}>
           <FormSheetHeader
             eyebrow="NEW"

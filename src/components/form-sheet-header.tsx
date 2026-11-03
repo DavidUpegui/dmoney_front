@@ -50,14 +50,14 @@ const styles = StyleSheet.create({
     marginBottom: layout.sectionGap,
   },
   topRule: {
-    gap: 2,
+    gap: 1,
     marginBottom: spacing.sm,
   },
   rulePrimary: {
-    height: 1,
+    height: StyleSheet.hairlineWidth,
     borderRadius: radius.full,
   },
   ruleHairline: {
-    height: 1,
+    height: StyleSheet.hairlineWidth,
   },
 });

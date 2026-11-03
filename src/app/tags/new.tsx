@@ -1,4 +1,5 @@
 import { Stack, useRouter } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
@@ -11,6 +12,7 @@ import { errorMessage } from '@/utils/error-message';
 export default function NewTagScreen() {
   const { back } = useRouter();
   const createTag = useCreateTag();
+  const [atTop, setAtTop] = useState(true);
 
   return (
     <>
@@ -21,9 +23,10 @@ export default function NewTagScreen() {
           headerShown: false,
           sheetAllowedDetents: [0.7],
           sheetGrabberVisible: true,
+          gestureEnabled: atTop,
         }}
       />
-      <Screen scroll>
+      <Screen scroll onScrollTopChange={setAtTop}>
         <View style={styles.container}>
           <FormSheetHeader
             eyebrow="NEW"

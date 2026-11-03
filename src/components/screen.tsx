@@ -24,17 +24,27 @@ type ScreenProps = {
   header?: ReactNode;
   /** Floating action rendered above the content, usually a create FAB. */
   fab?: ReactNode;
+  /** Reports when the scroll crosses the top edge. */
+  onScrollTopChange?: (atTop: boolean) => void;
 };
 
 const KEYBOARD_OFFSET = 24;
 const FAB_CLEARANCE = 72;
 
-export function Screen({ children, style, scroll = false, header, fab }: ScreenProps) {
+export function Screen({
+  children,
+  style,
+  scroll = false,
+  header,
+  fab,
+  onScrollTopChange,
+}: ScreenProps) {
   const colors = useColors();
   const hasHeader = header != null;
   const scrollRef = useRef<ScrollViewInstance>(null);
   const lastInputRef = useRef<number | HostInstance | null>(null);
   const scrollOffsetRef = useRef(0);
+  const atTopRef = useRef(true);
   const [keyboardHeight, setKeyboardHeight] = useState(0);
 
   const scrollToInput = useCallback<ScrollToInput>((target) => {
@@ -65,9 +75,19 @@ export function Screen({ children, style, scroll = false, header, fab }: ScreenP
     });
   }, []);
 
-  const onScroll = useCallback((event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    scrollOffsetRef.current = event.nativeEvent.contentOffset.y;
-  }, []);
+  const onScroll = useCallback(
+    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+      const offset = event.nativeEvent.contentOffset.y;
+      scrollOffsetRef.current = offset;
+
+      const atTop = offset <= 0;
+      if (atTop !== atTopRef.current) {
+        atTopRef.current = atTop;
+        onScrollTopChange?.(atTop);
+      }
+    },
+    [onScrollTopChange],
+  );
 
   useEffect(() => {
     if (!scroll) {
@@ -116,6 +136,7 @@ export function Screen({ children, style, scroll = false, header, fab }: ScreenP
           {scroll ? (
             <ScrollView
               ref={scrollRef}
+              testID="screen-scroll"
               contentContainerStyle={[
                 styles.content,
                 styles.scrollContent,
