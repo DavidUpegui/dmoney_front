@@ -181,10 +181,6 @@ export function Sheet({
             contentStyle,
           ]}
         >
-          <View
-            pointerEvents="none"
-            style={[styles.topAccent, { backgroundColor: colors.primary }]}
-          />
           <View testID="sheet-drag-area" style={styles.dragArea} {...panResponder.panHandlers}>
             <View style={[styles.grabber, { backgroundColor: colors.hairline }]} />
           </View>
@@ -218,16 +214,8 @@ const styles = StyleSheet.create({
     paddingTop: spacing.sm,
     gap: layout.fieldGap,
   },
-  topAccent: {
-    position: 'absolute',
-    top: 1,
-    left: layout.screenPadding,
-    right: layout.screenPadding,
-    height: 1,
-    borderRadius: radius.full,
-  },
   dragArea: {
-    height: 44,
+    height: 24,
     alignItems: 'center',
     justifyContent: 'center',
   },

@@ -270,10 +270,11 @@ not from more sizes. Never go below 12, except the platform tab bar.
 ### Sheet
 - Sheets are only for single-choice pickers (icon, category/subcategory, date)
   and filters. Full forms are screens.
-- They use a 1 px top/side border, a 1 px `primary` accent line touching the
-  border and a soft `shadows.raised` to lift them from the backdrop.
-- The built-in grabber at the top is a real drag handle: the panel follows the
-  finger, springs back below the threshold and dismisses past ~80 px.
+- They use a 1 px top/side border and a soft `shadows.raised` to lift them
+  from the backdrop. No primary accent line.
+- The built-in grabber at the top is a real drag handle with a compact 24 px
+  touch strip: the panel follows the finger, springs back below the threshold
+  and dismisses past ~80 px.
 - `Screen` reserves the keyboard height as bottom padding and scrolls the
   focused input above the keyboard using its measured position plus an extra
   24 px; do not rely on the OS alone.
