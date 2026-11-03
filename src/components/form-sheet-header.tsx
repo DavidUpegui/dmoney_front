@@ -3,7 +3,8 @@ import { StyleSheet, View } from 'react-native';
 import { HeroHeader } from '@/components/hero-header';
 import { IconButton } from '@/components/icon-button';
 import type { IconName } from '@/components/icon';
-import { layout, spacing } from '@/theme';
+import { useColors } from '@/lib/theme';
+import { layout, radius, spacing } from '@/theme';
 
 type FormSheetHeaderProps = {
   eyebrow: string;
@@ -22,8 +23,14 @@ export function FormSheetHeader({
   icon,
   onClose,
 }: FormSheetHeaderProps) {
+  const colors = useColors();
+
   return (
     <View style={styles.header}>
+      <View style={styles.topRule}>
+        <View style={[styles.rulePrimary, { backgroundColor: colors.primary }]} />
+        <View style={[styles.ruleHairline, { backgroundColor: colors.hairline }]} />
+      </View>
       <HeroHeader
         icon={icon}
         eyebrow={eyebrow}
@@ -40,7 +47,17 @@ export function FormSheetHeader({
 
 const styles = StyleSheet.create({
   header: {
-    marginTop: spacing.xs,
     marginBottom: layout.sectionGap,
+  },
+  topRule: {
+    gap: 2,
+    marginBottom: spacing.sm,
+  },
+  rulePrimary: {
+    height: 1,
+    borderRadius: radius.full,
+  },
+  ruleHairline: {
+    height: 1,
   },
 });

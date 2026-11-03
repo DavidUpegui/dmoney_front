@@ -83,6 +83,7 @@ export default function EditCategoryScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    paddingVertical: spacing.lg,
+    paddingTop: 0,
+    paddingBottom: spacing.lg,
   },
 });

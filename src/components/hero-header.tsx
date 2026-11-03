@@ -10,6 +10,7 @@ type HeroHeaderProps = {
   title: string;
   icon?: IconName;
   eyebrow?: string;
+  leading?: ReactNode;
   trailing?: ReactNode;
 };
 
@@ -17,11 +18,12 @@ type HeroHeaderProps = {
  * Editorial header shared by normal screens and form sheets: icon tile,
  * optional eyebrow, large display title and a trailing action.
  */
-export function HeroHeader({ title, icon, eyebrow, trailing }: HeroHeaderProps) {
+export function HeroHeader({ title, icon, eyebrow, leading, trailing }: HeroHeaderProps) {
   const colors = useColors();
 
   return (
     <View style={styles.row}>
+      {leading}
       {icon != null ? (
         <View style={[styles.iconTile, { backgroundColor: colors.primarySurface }]}>
           <Icon name={icon} size={24} tone="primary" />

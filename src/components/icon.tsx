@@ -4,6 +4,7 @@ import ArrowLeftRight from 'lucide-react-native/icons/arrow-left-right';
 import ArrowUp from 'lucide-react-native/icons/arrow-up';
 import Calendar from 'lucide-react-native/icons/calendar';
 import Check from 'lucide-react-native/icons/check';
+import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import Circle from 'lucide-react-native/icons/circle';
 import LayoutGrid from 'lucide-react-native/icons/layout-grid';
@@ -32,6 +33,7 @@ const ICONS = {
   check: Check,
   chevron: ChevronRight,
   chevronRight: ChevronRight,
+  back: ChevronLeft,
   search: Search,
   filter: SlidersHorizontal,
   list: List,

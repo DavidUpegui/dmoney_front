@@ -15,7 +15,7 @@ import { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useColors } from '@/lib/theme';
-import { layout, radius, spacing } from '@/theme';
+import { layout, radius, shadows, spacing } from '@/theme';
 
 type SheetProps = {
   visible: boolean;
@@ -126,6 +126,8 @@ export function Sheet({
             styles.panel,
             {
               backgroundColor: colors.canvas,
+              borderColor: colors.hairline,
+              boxShadow: shadows.raised,
               maxHeight,
               paddingBottom: insets.bottom + spacing.md,
               transform: [{ translateY }],
@@ -133,6 +135,10 @@ export function Sheet({
             contentStyle,
           ]}
         >
+          <View
+            pointerEvents="none"
+            style={[styles.topAccent, { backgroundColor: colors.primary }]}
+          />
           {children}
         </Animated.View>
       </View>
@@ -156,8 +162,19 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: radius.xl,
     borderTopRightRadius: radius.xl,
     borderCurve: 'continuous',
+    borderTopWidth: 1,
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
     paddingHorizontal: layout.screenPadding,
     paddingTop: spacing.sm,
     gap: layout.fieldGap,
+  },
+  topAccent: {
+    position: 'absolute',
+    top: 1,
+    left: layout.screenPadding,
+    right: layout.screenPadding,
+    height: 1,
+    borderRadius: radius.full,
   },
 });

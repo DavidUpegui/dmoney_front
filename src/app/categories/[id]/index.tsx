@@ -6,6 +6,8 @@ import { CategoryIcon } from '@/components/category-icon';
 import { ErrorState } from '@/components/error-state';
 import { FormBanner } from '@/components/form-banner';
 import { FormSection } from '@/components/form-section';
+import { Header } from '@/components/header';
+import { IconButton } from '@/components/icon-button';
 import { ListRow } from '@/components/list-row';
 import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
@@ -39,8 +41,22 @@ export default function CategoryDetailScreen() {
   const ready = !category.isLoading && categoryData != null;
 
   return (
-    <Screen scroll={ready}>
-      <Stack.Screen options={{ title: categoryData?.name ?? 'Category' }} />
+    <Screen
+      scroll={ready}
+      header={
+        <Header
+          title={categoryData?.name ?? 'Category'}
+          icon="grid"
+          eyebrow="CATEGORY"
+          leading={
+            <IconButton name="back" accessibilityLabel="Back" onPress={back} />
+          }
+        />
+      }
+    >
+      <Stack.Screen
+        options={{ headerShown: false, title: categoryData?.name ?? 'Category' }}
+      />
 
       {category.isLoading ? (
         <View style={styles.center}>

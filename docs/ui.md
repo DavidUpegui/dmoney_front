@@ -228,10 +228,11 @@ not from more sizes. Never go below 12, except the platform tab bar.
 ### Header
 - Editorial hero shared with form sheets: 44 px icon tile (`primarySurface` +
   `primary`), optional eyebrow `label` in `primary`, `largeTitle` title and
-  optional trailing action.
+  optional leading/trailing actions.
+- Detail screens use a leading back `IconButton` with the same hero.
 - The icon is vertically centered against the text block.
-- Icons: `movements` (`arrow-left-right`) for Movements, `grid` for Categories, `tag` for Tags,
-  `settings` for Settings.
+- Icons: `movements` (`arrow-left-right`) for Movements, `grid` for Categories,
+  `tag` for Tags, `settings` for Settings.
 - The bar adds 16 px below the safe area; no avatar or decorative gradient.
 - Primary creation is a FAB, not a header action.
 
@@ -269,6 +270,8 @@ not from more sizes. Never go below 12, except the platform tab bar.
 
 ### Sheet
 - Native form sheet; native grabber. The in-sheet hero carries the title.
+- Custom sheets (pickers, filters, date) use a hairline top/side border, a 1 px
+  primary accent line and a soft `shadows.raised` to lift them from the backdrop.
 - Primary action pinned above the bottom safe area, full width, 52.
 - Cancel 36 high with 44 hit area, in the header or as a secondary action.
 - Action bar `surface` with a 1 px top `hairline`. Keyboard-safe scroll.
@@ -283,9 +286,11 @@ not from more sizes. Never go below 12, except the platform tab bar.
 - Same editorial hero as normal screens: icon tile, eyebrow `label` in `primary`
   (`NEW`/`EDIT`), `largeTitle` title and a 44 px close button as trailing.
 - The icon is vertically centered against the title block.
+- A double top rule (1 px `primary` + 1 px `hairline`) frames the top of the
+  sheet. The form container has no extra top padding; the hero starts right
+  below the rule.
 - The native navigation title is hidden; keep the sheet grabber and swipe to
-  dismiss. Keep the hero inside the scroll content, with 4 px extra above the
-  form container padding and 12 px before the form.
+  dismiss. Keep the hero inside the scroll content, with 12 px before the form.
 - Icons: `movements` for movements, `grid` for categories, `list` for
   subcategories, `tag` for tags.
 

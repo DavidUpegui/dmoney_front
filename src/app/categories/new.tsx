@@ -53,6 +53,7 @@ export default function NewCategoryScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    paddingVertical: spacing.lg,
+    paddingTop: 0,
+    paddingBottom: spacing.lg,
   },
 });
