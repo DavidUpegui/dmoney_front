@@ -17,7 +17,7 @@ import { useAllSubcategories, useCategories } from '@/lib/categories';
 import { useMovements } from '@/lib/movements';
 import { useTags } from '@/lib/tags';
 import { layout, spacing } from '@/theme';
-import type { Movement, MovementFilters } from '@/types';
+import type { Movement, MovementFilters, Subcategory } from '@/types';
 import { errorMessage } from '@/utils/error-message';
 import { countActiveFilters, dayNet } from '@/utils/movement-filters';
 
@@ -58,20 +58,18 @@ export default function MovementsScreen() {
     (categories.data ?? []).map((category) => category.id),
   );
 
-  const categoryNameById = new Map((categories.data ?? []).map((item) => [item.id, item.name]));
+  const categoryById = new Map((categories.data ?? []).map((item) => [item.id, item]));
   const tagNameById = new Map((tags.data ?? []).map((item) => [item.id, item.name]));
-  const subcategoryNameById = new Map<string, string>();
+  const subcategoryById = new Map<string, Subcategory>();
   for (const query of allSubcategories) {
     for (const subcategory of query.data ?? []) {
-      subcategoryNameById.set(subcategory.subcategoryId, subcategory.subcategoryName);
+      subcategoryById.set(subcategory.subcategoryId, subcategory);
     }
   }
-  const subcategoryOptions = allSubcategories.flatMap((query) =>
-    (query.data ?? []).map((subcategory) => ({
-      value: subcategory.subcategoryId,
-      label: subcategory.subcategoryName,
-    })),
-  );
+  const subcategoryOptions = Array.from(subcategoryById.values()).map((subcategory) => ({
+    value: subcategory.subcategoryId,
+    label: subcategory.subcategoryName,
+  }));
 
   const sections = groupByDate(data);
   const activeCount = countActiveFilters(filters);
@@ -127,19 +125,26 @@ export default function MovementsScreen() {
                 title={formatDate(section.date)}
                 headerTrailing={<BalanceSummary amount={dayNet(section.items)} />}
               >
-                {section.items.map((movement, index) => (
-                  <MovementRow
-                    key={movement.movementId}
-                    movement={movement}
-                    categoryName={categoryNameById.get(movement.categoryId) ?? 'Category'}
-                    subcategoryName={subcategoryNameById.get(movement.subcategoryId)}
-                    tagNames={movement.tagIds
-                      .map((tagId) => tagNameById.get(tagId))
-                      .filter((name): name is string => name != null)}
-                    divider={index > 0}
-                    onPress={() => push(`/movements/${movement.movementId}/edit`)}
-                  />
-                ))}
+                {section.items.map((movement, index) => {
+                  const category = categoryById.get(movement.categoryId);
+                  const subcategory = subcategoryById.get(movement.subcategoryId);
+
+                  return (
+                    <MovementRow
+                      key={movement.movementId}
+                      movement={movement}
+                      categoryName={category?.name ?? 'Category'}
+                      subcategoryName={subcategory?.subcategoryName}
+                      categoryIcon={subcategory?.icon ?? category?.icon}
+                      categoryColor={subcategory?.color ?? category?.color}
+                      tagNames={movement.tagIds
+                        .map((tagId) => tagNameById.get(tagId))
+                        .filter((name): name is string => name != null)}
+                      divider={index > 0}
+                      onPress={() => push(`/movements/${movement.movementId}/edit`)}
+                    />
+                  );
+                })}
               </ListGroup>
             ))}
           </View>

@@ -78,7 +78,16 @@ beforeEach(() => {
     error: null,
   });
   mockedUseCategories.mockReturnValue({
-    data: [{ id: 'c1', name: 'Food', description: '', type: 'OUTCOME' }],
+    data: [
+      {
+        id: 'c1',
+        name: 'Food',
+        description: '',
+        type: 'OUTCOME',
+        icon: 'utensils',
+        color: 'amber',
+      },
+    ],
     isLoading: false,
     isError: false,
     error: null,
@@ -90,6 +99,8 @@ beforeEach(() => {
       subcategoryId: 's1',
       subcategoryName: 'Groceries',
       subcategoryDescription: '',
+      icon: null,
+      color: null,
     }],
     isLoading: false,
     isError: false,
@@ -110,8 +121,8 @@ describe('EditMovementScreen', () => {
   it('fmov06_prefills_values', async () => {
     const view = await render(<EditMovementScreen />);
 
-    expect(view.getByDisplayValue('42.5')).toBeTruthy();
-    expect(view.getByDisplayValue('2026-10-08')).toBeTruthy();
+    expect(view.getByDisplayValue('42,5')).toBeTruthy();
+    expect(view.getByText('Oct 8, 2026')).toBeTruthy();
     expect(view.getByDisplayValue('Lunch')).toBeTruthy();
   });
 

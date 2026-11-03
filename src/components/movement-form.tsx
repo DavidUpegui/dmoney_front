@@ -3,15 +3,19 @@ import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { ChipGroup } from '@/components/chip-group';
+import { CurrencyInput } from '@/components/currency-input';
+import { DateField } from '@/components/date-field';
 import { FormBanner } from '@/components/form-banner';
 import { FormSection } from '@/components/form-section';
 import { SegmentedControl } from '@/components/segmented-control';
+import { SelectField } from '@/components/select-field';
 import { TextInput } from '@/components/text-input';
 import { ThemedText } from '@/components/themed-text';
 import { useCategories, useSubcategories } from '@/lib/categories';
 import { useTags } from '@/lib/tags';
 import { layout, spacing, type } from '@/theme';
 import type { Movement, MovementType } from '@/types';
+import { formatMoneyValue, parseMoneyInput } from '@/utils/money';
 import {
   todayIsoDate,
   validateAmount,
@@ -77,7 +81,7 @@ export function MovementForm({
   const [categoryId, setCategoryId] = useState(defaultValues?.categoryId ?? '');
   const [subcategoryId, setSubcategoryId] = useState(defaultValues?.subcategoryId ?? '');
   const [amount, setAmount] = useState(
-    defaultValues != null ? String(defaultValues.amount) : '',
+    defaultValues != null ? formatMoneyValue(defaultValues.amount) : '',
   );
   const [date, setDate] = useState(defaultValues?.date ?? todayIsoDate());
   const [description, setDescription] = useState(defaultValues?.description ?? '');
@@ -86,16 +90,36 @@ export function MovementForm({
 
   const subcategories = useSubcategories(categoryId);
 
-  const categoryOptions = (categories.data ?? [])
-    .filter((category) => type === 'TRANSFER' || category.type === type)
-    .map((category) => ({ value: category.id, label: category.name }));
+  const filteredCategories = (categories.data ?? []).filter(
+    (category) => type === 'TRANSFER' || category.type === type,
+  );
+  const selectedCategory = filteredCategories.find((category) => category.id === categoryId);
+
+  const categoryOptions = filteredCategories.map((category) => ({
+    value: category.id,
+    label: category.name,
+    description: category.description,
+    icon: category.icon,
+    color: category.color,
+  }));
 
   const subcategoryOptions = (subcategories.data ?? []).map((subcategory) => ({
     value: subcategory.subcategoryId,
     label: subcategory.subcategoryName,
+    description: subcategory.subcategoryDescription,
+    icon: subcategory.icon ?? selectedCategory?.icon,
+    color: subcategory.color ?? selectedCategory?.color,
   }));
 
   const tagOptions = (tags.data ?? []).map((tag) => ({ value: tag.id, label: tag.name }));
+
+  const selectType = (next: MovementType) => {
+    if (next !== type) {
+      setType(next);
+      setCategoryId('');
+      setSubcategoryId('');
+    }
+  };
 
   const selectCategory = (next: string) => {
     if (next !== categoryId) {
@@ -127,7 +151,7 @@ export function MovementForm({
     onSubmit({
       categoryId,
       subcategoryId,
-      amount: Number(amount.trim().replace(',', '.')),
+      amount: parseMoneyInput(amount),
       type,
       description: trimmedDescription.length > 0 ? trimmedDescription : undefined,
       date: date.trim(),
@@ -148,63 +172,61 @@ export function MovementForm({
             accessibilityLabel="Type"
             options={TYPE_OPTIONS}
             value={type}
-            onChange={setType}
+            onChange={selectType}
             toneForValue={(value) => TYPE_TONE[value]}
             showDot
           />
         </View>
 
-        <View style={styles.field}>
-          <ThemedText variant="label" tone="secondary">
-            Category
-          </ThemedText>
-          <ChipGroup
-            options={categoryOptions}
-            selected={categoryId.length > 0 ? [categoryId] : []}
-            onToggle={selectCategory}
-            emptyLabel={categories.isLoading ? 'Loading…' : 'No categories — add one first'}
-          />
-          {errors.categoryId != null ? (
-            <ThemedText variant="caption" tone="danger">
-              {errors.categoryId}
-            </ThemedText>
-          ) : null}
-        </View>
+        <SelectField
+          label="Category"
+          value={categoryId.length > 0 ? categoryId : null}
+          options={categoryOptions}
+          onChange={selectCategory}
+          placeholder={
+            categories.isLoading
+              ? 'Loading…'
+              : categoryOptions.length === 0
+                ? 'No categories — add one first'
+                : 'Select a category'
+          }
+          emptyLabel="No categories yet"
+          disabled={categories.isLoading || categoryOptions.length === 0}
+          error={errors.categoryId}
+        />
 
-        <View style={styles.field}>
-          <ThemedText variant="label" tone="secondary">
-            Subcategory
-          </ThemedText>
-          <ChipGroup
-            options={subcategoryOptions}
-            selected={subcategoryId.length > 0 ? [subcategoryId] : []}
-            onToggle={setSubcategoryId}
-            emptyLabel={categoryId.length === 0 ? 'Pick a category first' : 'No subcategories'}
-          />
-          {errors.subcategoryId != null ? (
-            <ThemedText variant="caption" tone="danger">
-              {errors.subcategoryId}
-            </ThemedText>
-          ) : null}
-        </View>
+        <SelectField
+          label="Subcategory"
+          value={subcategoryId.length > 0 ? subcategoryId : null}
+          options={subcategoryOptions}
+          onChange={setSubcategoryId}
+          placeholder={
+            categoryId.length === 0
+              ? 'Pick a category first'
+              : subcategories.isLoading
+                ? 'Loading…'
+                : subcategoryOptions.length === 0
+                  ? 'No subcategories'
+                  : 'Select a subcategory'
+          }
+          emptyLabel="No subcategories"
+          disabled={
+            categoryId.length === 0 ||
+            subcategories.isLoading ||
+            subcategoryOptions.length === 0
+          }
+          error={errors.subcategoryId}
+        />
 
-        <TextInput
+        <CurrencyInput
           label="Amount"
           value={amount}
           onChangeText={setAmount}
           error={errors.amount}
-          keyboardType="decimal-pad"
           placeholder="0"
           style={styles.amount}
         />
-        <TextInput
-          label="Date"
-          value={date}
-          onChangeText={setDate}
-          error={errors.date}
-          autoCapitalize="none"
-          placeholder="YYYY-MM-DD"
-        />
+        <DateField label="Date" value={date} onChange={setDate} error={errors.date} />
         <TextInput
           label="Description"
           value={description}

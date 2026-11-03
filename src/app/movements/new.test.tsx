@@ -40,7 +40,16 @@ beforeEach(() => {
     error: null,
   });
   mockedUseCategories.mockReturnValue({
-    data: [{ id: 'c1', name: 'Food', description: '', type: 'OUTCOME' }],
+    data: [
+      {
+        id: 'c1',
+        name: 'Food',
+        description: '',
+        type: 'OUTCOME',
+        icon: 'utensils',
+        color: 'amber',
+      },
+    ],
     isLoading: false,
     isError: false,
     error: null,
@@ -52,6 +61,8 @@ beforeEach(() => {
       subcategoryId: 's1',
       subcategoryName: 'Groceries',
       subcategoryDescription: '',
+      icon: null,
+      color: null,
     }],
     isLoading: false,
     isError: false,
@@ -67,11 +78,15 @@ beforeEach(() => {
   });
 });
 
-async function fillForm(view: Awaited<ReturnType<typeof render>>, amount = '42.5') {
-  await fireEvent.press(view.getByText('Food'));
-  await fireEvent.press(view.getByText('Groceries'));
+async function fillForm(view: Awaited<ReturnType<typeof render>>, amount = '42,5') {
+  await fireEvent.press(view.getByLabelText('Category'));
+  await fireEvent.press(view.getByLabelText('Food'));
+  await fireEvent.press(view.getByLabelText('Subcategory'));
+  await fireEvent.press(view.getByLabelText('Groceries'));
   await fireEvent.changeText(view.getByLabelText('Amount'), amount);
-  await fireEvent.changeText(view.getByLabelText('Date'), '2026-10-08');
+  await fireEvent.press(view.getByLabelText('Date'));
+  await fireEvent.press(view.getByLabelText('Pick a date'));
+  await fireEvent.press(view.getByRole('button', { name: 'Done' }));
   await fireEvent.changeText(view.getByLabelText('Description'), 'Lunch');
 }
 
@@ -103,6 +118,74 @@ describe('NewMovementScreen', () => {
       expect.anything(),
     );
     expect(mockBack).toHaveBeenCalled();
+  });
+
+  it('fsys05_formats_the_amount_and_submits_the_number', async () => {
+    const mutate = jest.fn(
+      (_values: unknown, options?: { onSuccess?: () => void }) => options?.onSuccess?.(),
+    );
+    mockedUseCreateMovement.mockReturnValue({
+      mutate,
+      isPending: false,
+      error: null,
+    });
+
+    const view = await render(<NewMovementScreen />);
+    await fillForm(view, '12500');
+    await fireEvent.press(view.getByRole('button', { name: 'Create' }));
+
+    expect(view.getByDisplayValue('12.500')).toBeTruthy();
+    expect(mutate).toHaveBeenCalledWith(
+      expect.objectContaining({ amount: 12500 }),
+      expect.anything(),
+    );
+  });
+
+  it('fmov13_previews_the_inherited_category_appearance', async () => {
+    const view = await render(<NewMovementScreen />);
+
+    await fireEvent.press(view.getByLabelText('Category'));
+    await fireEvent.press(view.getByLabelText('Food'));
+    await fireEvent.press(view.getByLabelText('Subcategory'));
+
+    const tile = view.getByTestId('select-option-icon-s1', { includeHiddenElements: true }).parent;
+    const style = Array.isArray(tile?.props.style) ? tile.props.style : [tile?.props.style];
+
+    expect(
+      style.find((entry: { backgroundColor?: string } | undefined) => entry?.backgroundColor)
+        ?.backgroundColor,
+    ).toBe('#B4530929');
+  });
+
+  it('fmov13_prefers_the_subcategory_appearance', async () => {
+    mockedUseSubcategories.mockReturnValue({
+      data: [{
+        categoryId: 'c1',
+        subcategoryId: 's1',
+        subcategoryName: 'Groceries',
+        subcategoryDescription: '',
+        icon: 'carrot',
+        color: 'green',
+      }],
+      isLoading: false,
+      isError: false,
+      error: null,
+      refetch: jest.fn(),
+    });
+
+    const view = await render(<NewMovementScreen />);
+
+    await fireEvent.press(view.getByLabelText('Category'));
+    await fireEvent.press(view.getByLabelText('Food'));
+    await fireEvent.press(view.getByLabelText('Subcategory'));
+
+    const tile = view.getByTestId('select-option-icon-s1', { includeHiddenElements: true }).parent;
+    const style = Array.isArray(tile?.props.style) ? tile.props.style : [tile?.props.style];
+
+    expect(
+      style.find((entry: { backgroundColor?: string } | undefined) => entry?.backgroundColor)
+        ?.backgroundColor,
+    ).toBe('#15803D29');
   });
 
   it('fmov05_rejects_a_zero_amount', async () => {

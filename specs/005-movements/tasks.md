@@ -59,6 +59,6 @@
 - [x] **Validado** — `fmov13_*` (7 tests)
 
 ## FMOV14 — Category appearance on movement rows
-- [ ] Resolve the effective appearance from the loaded categories (`app`)
-- [ ] `MovementRow` renders the tinted icon (`components`)
-- [ ] **Validado** — `fmov14_*`
+- [x] Resolve the effective appearance from the loaded categories (`app`)
+- [x] `MovementRow` renders the tinted icon (`components`)
+- [x] **Validado** — `fmov14_*` (2 tests)
