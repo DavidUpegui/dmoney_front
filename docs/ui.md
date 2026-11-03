@@ -89,6 +89,7 @@ Loaded in `src/app/_layout.tsx` with `expo-font`. Amounts use
 
 | Token | Size / line | Weight | Family | Use |
 |---|---|---|---|---|
+| `largeTitle` | 34 / 46 | 800 | Display | Screen, sheet and form hero title |
 | `title` | 24 / 30 | 800 | Display | Screen and sheet title |
 | `headline` | 17 / 22 | 700 | Text | Section title |
 | `rowTitle` | 15 / 20 | 700 | Text | List row title |
