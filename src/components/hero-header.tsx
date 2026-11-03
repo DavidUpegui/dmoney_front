@@ -36,7 +36,7 @@ export function HeroHeader({ title, icon, eyebrow, leading, trailing }: HeroHead
             {eyebrow}
           </ThemedText>
         ) : null}
-        <ThemedText variant="largeTitle" numberOfLines={2}>
+        <ThemedText variant="largeTitle" numberOfLines={2} style={styles.title}>
           {title}
         </ThemedText>
       </View>
@@ -62,6 +62,8 @@ const styles = StyleSheet.create({
   },
   text: {
     flex: 1,
-    gap: spacing.xs,
+  },
+  title: {
+    marginTop: -4,
   },
 });
