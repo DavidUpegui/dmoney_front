@@ -2,6 +2,8 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { ErrorState } from '@/components/error-state';
+import { Header } from '@/components/header';
+import { IconButton } from '@/components/icon-button';
 import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
 import { TagForm } from '@/components/tag-form';
@@ -30,12 +32,20 @@ export default function EditTagScreen() {
       <Stack.Screen
         options={{
           title: 'Edit tag',
-          presentation: 'formSheet',
-          sheetAllowedDetents: [0.6],
-          sheetGrabberVisible: true,
+          headerShown: false,
         }}
       />
-      <Screen scroll>
+      <Screen
+        scroll
+        header={
+          <Header
+            title="Tag"
+            eyebrowIcon="tag"
+            eyebrow="EDIT"
+            leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
+          />
+        }
+      >
         <View style={styles.container}>
           {tag.isLoading ? (
             <Spinner />

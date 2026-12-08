@@ -2,6 +2,7 @@ import { ActivityIndicator, Pressable, type StyleProp, type ViewStyle } from 're
 
 import { useColors } from '@/lib/theme';
 import { control, radius, spacing, type ColorTokens } from '@/theme';
+import { Icon, type IconName } from './icon';
 import { ThemedText, type ThemedTextTone } from './themed-text';
 
 type Variant = 'primary' | 'secondary' | 'destructive' | 'ghost';
@@ -20,6 +21,7 @@ type ButtonProps = {
   loading?: boolean;
   disabled?: boolean;
   accessibilityLabel?: string;
+  icon?: IconName;
   style?: StyleProp<ViewStyle>;
   onPress?: () => void;
 };
@@ -47,6 +49,7 @@ export function Button({
   loading,
   disabled,
   accessibilityLabel,
+  icon,
   style,
   onPress,
 }: ButtonProps) {
@@ -68,8 +71,10 @@ export function Button({
           borderWidth: 1,
           borderRadius: radius.lg,
           borderCurve: 'continuous',
+          flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'center',
+          gap: spacing.sm,
           opacity: disabled ? 0.4 : pressed ? 0.78 : 1,
           ...sizeStyles[size],
         },
@@ -79,9 +84,12 @@ export function Button({
       {loading ? (
         <ActivityIndicator color={tone === 'onPrimary' ? colors.onPrimary : colors.primary} />
       ) : (
-        <ThemedText variant="button" tone={tone}>
-          {title}
-        </ThemedText>
+        <>
+          {icon != null ? <Icon name={icon} size={18} tone={tone} /> : null}
+          <ThemedText variant="button" tone={tone}>
+            {title}
+          </ThemedText>
+        </>
       )}
     </Pressable>
   );

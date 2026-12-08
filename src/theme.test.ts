@@ -54,6 +54,7 @@ describe('theme tokens', () => {
     expect(type.numeric.fontVariant).toContain('tabular-nums');
     expect(type.title.fontFamily).toBe(fonts.displayExtraBold);
     expect(type.body.fontFamily).toBe(fonts.text);
+    expect(type.largeTitle.lineHeight).toBeGreaterThan((type.largeTitle.fontSize ?? 0) * 1.3);
   });
 
   it('ffound04_radius_and_shadow', () => {

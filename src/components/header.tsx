@@ -2,6 +2,8 @@ import { type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { HeroHeader } from '@/components/hero-header';
+import { Icon, type IconName } from '@/components/icon';
 import { useColors } from '@/lib/theme';
 import { control, layout, radius, spacing } from '@/theme';
 import { ThemedText } from './themed-text';
@@ -9,9 +11,13 @@ import { ThemedText } from './themed-text';
 type HeaderProps = {
   title: string;
   action?: ReactNode;
+  icon?: IconName;
+  eyebrow?: string;
+  eyebrowIcon?: IconName;
+  leading?: ReactNode;
 };
 
-export function Header({ title, action }: HeaderProps) {
+export function Header({ title, action, icon, eyebrow, eyebrowIcon, leading }: HeaderProps) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
 
@@ -21,16 +27,20 @@ export function Header({ title, action }: HeaderProps) {
         styles.bar,
         {
           backgroundColor: colors.canvas,
-          paddingTop: insets.top + spacing.xs,
+          paddingTop: insets.top + spacing.lg,
           paddingLeft: insets.left + layout.screenPadding,
           paddingRight: insets.right + layout.screenPadding,
         },
       ]}
     >
-      <ThemedText variant="title" style={styles.title} numberOfLines={1}>
-        {title}
-      </ThemedText>
-      {action}
+      <HeroHeader
+        title={title}
+        icon={icon}
+        eyebrow={eyebrow}
+        eyebrowIcon={eyebrowIcon}
+        leading={leading}
+        trailing={action}
+      />
     </View>
   );
 }
@@ -39,9 +49,15 @@ type HeaderActionProps = {
   label: string;
   onPress?: () => void;
   accessibilityLabel?: string;
+  icon?: IconName;
 };
 
-export function HeaderAction({ label, onPress, accessibilityLabel }: HeaderActionProps) {
+export function HeaderAction({
+  label,
+  onPress,
+  accessibilityLabel,
+  icon,
+}: HeaderActionProps) {
   const colors = useColors();
 
   return (
@@ -56,6 +72,7 @@ export function HeaderAction({ label, onPress, accessibilityLabel }: HeaderActio
         pressed && styles.pressed,
       ]}
     >
+      {icon != null ? <Icon name={icon} size={16} tone="onPrimary" /> : null}
       <ThemedText variant="buttonSmall" tone="onPrimary">
         {label}
       </ThemedText>
@@ -65,19 +82,15 @@ export function HeaderAction({ label, onPress, accessibilityLabel }: HeaderActio
 
 const styles = StyleSheet.create({
   bar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
     paddingBottom: spacing.md,
-  },
-  title: {
-    flex: 1,
   },
   action: {
     minHeight: control.sm,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 14,
+    gap: spacing.xs + 2,
+    paddingHorizontal: spacing.md,
     borderRadius: radius.full,
     borderCurve: 'continuous',
   },

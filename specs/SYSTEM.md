@@ -10,6 +10,10 @@ They are written once here and never repeated in a capability spec.
 - **FSYS02** — A `401` clears the session and redirects to login.
 - **FSYS03** — API errors surface the server message via `errorMessage`, never
   the raw error object.
+- **FSYS04** — Every form sheet scrolls the focused field above the keyboard so
+  the field stays visible.
+- **FSYS05** — Every money input shows the peso symbol and formats thousands
+  with dots and decimals with a comma while typing, with at most two decimals.
 
 ## Out of Scope
 

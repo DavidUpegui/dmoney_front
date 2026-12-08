@@ -5,6 +5,6 @@ export function formatAmount(amount: number, currency: string = CURRENCY): strin
     style: 'currency',
     currency,
     minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
+    maximumFractionDigits: 2,
   }).format(amount);
 }

@@ -51,12 +51,20 @@ describe('TagsScreen', () => {
 
     expect(view.getByText('No tags yet')).toBeTruthy();
 
-    await fireEvent.press(view.getByText('New tag'));
+    await fireEvent.press(view.getByText('Create tag'));
 
     expect(mockPush).toHaveBeenCalledWith('/tags/new');
   });
 
-  it('ftag03_opens_create_from_the_header', async () => {
+  it('ftag02_hides_the_fab_when_empty', async () => {
+    mockedUseTags.mockReturnValue(list({ data: [] }));
+
+    const view = await render(<TagsScreen />);
+
+    expect(view.queryByLabelText('New tag')).toBeNull();
+  });
+
+  it('ftag03_opens_create_from_the_fab', async () => {
     mockedUseTags.mockReturnValue(list());
 
     const view = await render(<TagsScreen />);

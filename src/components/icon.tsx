@@ -1,8 +1,10 @@
 import type { LucideIcon } from 'lucide-react-native';
 import ArrowDown from 'lucide-react-native/icons/arrow-down';
+import ArrowLeftRight from 'lucide-react-native/icons/arrow-left-right';
 import ArrowUp from 'lucide-react-native/icons/arrow-up';
 import Calendar from 'lucide-react-native/icons/calendar';
 import Check from 'lucide-react-native/icons/check';
+import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import Circle from 'lucide-react-native/icons/circle';
 import LayoutGrid from 'lucide-react-native/icons/layout-grid';
@@ -13,6 +15,7 @@ import Search from 'lucide-react-native/icons/search';
 import Settings from 'lucide-react-native/icons/settings';
 import SlidersHorizontal from 'lucide-react-native/icons/sliders-horizontal';
 import Tag from 'lucide-react-native/icons/tag';
+import Trash from 'lucide-react-native/icons/trash';
 import Wallet from 'lucide-react-native/icons/wallet';
 import X from 'lucide-react-native/icons/x';
 
@@ -23,6 +26,7 @@ const ICONS = {
   tag: Tag,
   category: Tag,
   wallet: Wallet,
+  movements: ArrowLeftRight,
   calendar: Calendar,
   pencil: Pencil,
   plus: Plus,
@@ -30,11 +34,13 @@ const ICONS = {
   check: Check,
   chevron: ChevronRight,
   chevronRight: ChevronRight,
+  back: ChevronLeft,
   search: Search,
   filter: SlidersHorizontal,
   list: List,
   grid: LayoutGrid,
   settings: Settings,
+  trash: Trash,
   income: ArrowDown,
   outcome: ArrowUp,
   transfer: Circle,

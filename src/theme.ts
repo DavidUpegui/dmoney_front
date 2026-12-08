@@ -97,7 +97,7 @@ export const type = {
   largeTitle: {
     fontFamily: fonts.displayExtraBold,
     fontSize: 34,
-    lineHeight: 40,
+    lineHeight: 46,
     letterSpacing: -0.6,
   },
   title: {

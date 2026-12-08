@@ -42,12 +42,21 @@ const movement = {
   tagIds: ['t1'],
 };
 
-const category = { id: 'c1', name: 'Food', description: '', type: 'OUTCOME' as const };
+const category = {
+  id: 'c1',
+  name: 'Food',
+  description: '',
+  type: 'OUTCOME' as const,
+  icon: 'utensils',
+  color: 'amber',
+};
 const subcategory = {
   categoryId: 'c1',
   subcategoryId: 's1',
   subcategoryName: 'Groceries',
   subcategoryDescription: '',
+  icon: null,
+  color: null,
 };
 const tag = { id: 't1', name: 'work', description: '' };
 
@@ -99,6 +108,38 @@ describe('MovementsScreen', () => {
     expect(view.getAllByText(/12\.500/).length).toBeGreaterThan(0);
   });
 
+  it('fmov14_renders_the_inherited_category_icon', async () => {
+    const view = await render(<MovementsScreen />);
+
+    const tile = view.getByTestId('movement-icon-m1', { includeHiddenElements: true }).parent;
+    const style = Array.isArray(tile?.props.style) ? tile.props.style : [tile?.props.style];
+
+    expect(
+      style.find((entry: { backgroundColor?: string } | undefined) => entry?.backgroundColor)
+        ?.backgroundColor,
+    ).toBe('#B4530929');
+  });
+
+  it('fmov14_prefers_the_subcategory_appearance', async () => {
+    mockedUseAllSubcategories.mockReturnValue([
+      {
+        data: [{ ...subcategory, icon: 'carrot', color: 'green' }],
+        isLoading: false,
+        isError: false,
+      },
+    ]);
+
+    const view = await render(<MovementsScreen />);
+
+    const tile = view.getByTestId('movement-icon-m1', { includeHiddenElements: true }).parent;
+    const style = Array.isArray(tile?.props.style) ? tile.props.style : [tile?.props.style];
+
+    expect(
+      style.find((entry: { backgroundColor?: string } | undefined) => entry?.backgroundColor)
+        ?.backgroundColor,
+    ).toBe('#15803D29');
+  });
+
   it('fmov02_shows_empty_state_with_create_action', async () => {
     mockedUseMovements.mockReturnValue(movements({ data: [] }));
 
@@ -122,7 +163,15 @@ describe('MovementsScreen', () => {
     expect(mockedUseMovements).toHaveBeenLastCalledWith({ search: 'taxi' });
   });
 
-  it('fmov10_opens_the_create_sheet', async () => {
+  it('fmov10_hides_the_create_action_when_empty', async () => {
+    mockedUseMovements.mockReturnValue(movements({ data: [] }));
+
+    const view = await render(<MovementsScreen />);
+
+    expect(view.queryByLabelText('New movement')).toBeNull();
+  });
+
+  it('fmov10_opens_the_create_sheet_from_the_fab', async () => {
     const view = await render(<MovementsScreen />);
 
     await fireEvent.press(view.getByLabelText('New movement'));
@@ -130,12 +179,12 @@ describe('MovementsScreen', () => {
     expect(mockPush).toHaveBeenCalledWith('/movements/new');
   });
 
-  it('fmov10_opens_the_edit_sheet', async () => {
+  it('fmov10_opens_the_detail', async () => {
     const view = await render(<MovementsScreen />);
 
     await fireEvent.press(view.getByLabelText('Groceries Lunch'));
 
-    expect(mockPush).toHaveBeenCalledWith('/movements/m1/edit');
+    expect(mockPush).toHaveBeenCalledWith('/movements/m1');
   });
 
   it('fsys01_shows_loading_state', async () => {

@@ -1,10 +1,11 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { useColors } from '@/lib/theme';
+import { useColors, useTheme } from '@/lib/theme';
+import { categoryColorTint } from '@/lib/category-colors';
 import { layout, radius, spacing } from '@/theme';
 import type { Movement } from '@/types';
 import { AmountText } from './amount-text';
-import { Icon } from './icon';
+import { CategoryIcon } from './category-icon';
 import { Tag } from './tag';
 import { ThemedText } from './themed-text';
 
@@ -12,6 +13,8 @@ type MovementRowProps = {
   movement: Movement;
   categoryName: string;
   subcategoryName?: string;
+  categoryIcon?: string | null;
+  categoryColor?: string | null;
   tagNames: string[];
   divider?: boolean;
   onPress?: () => void;
@@ -21,18 +24,21 @@ export function MovementRow({
   movement,
   categoryName,
   subcategoryName,
+  categoryIcon,
+  categoryColor,
   tagNames,
   divider = false,
   onPress,
 }: MovementRowProps) {
   const colors = useColors();
+  const { scheme } = useTheme();
+  const iconTint = categoryColorTint(categoryColor, scheme);
 
   const title = subcategoryName ?? categoryName;
   const meta = [
     subcategoryName != null ? categoryName : undefined,
     movement.description.length > 0 ? movement.description : undefined,
   ].filter((value): value is string => value != null);
-
 
   return (
     <Pressable
@@ -46,8 +52,13 @@ export function MovementRow({
         pressed && styles.pressed,
       ]}
     >
-      <View style={[styles.iconTile, { backgroundColor: colors.sunken }]}>
-        <Icon name="tag" size={18} tone="faint" />
+      <View style={[styles.iconTile, { backgroundColor: iconTint ?? colors.sunken }]}>
+        <CategoryIcon
+          icon={categoryIcon}
+          color={categoryColor}
+          size={18}
+          testID={`movement-icon-${movement.movementId}`}
+        />
       </View>
       <View style={styles.text}>
         <ThemedText variant="rowTitle">{title}</ThemedText>

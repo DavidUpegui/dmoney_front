@@ -3,6 +3,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { CategoryForm } from '@/components/category-form';
 import { ErrorState } from '@/components/error-state';
+import { Header } from '@/components/header';
+import { IconButton } from '@/components/icon-button';
 import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
 import { useCategory, useEditCategory } from '@/lib/categories';
@@ -20,12 +22,20 @@ export default function EditCategoryScreen() {
       <Stack.Screen
         options={{
           title: 'Edit category',
-          presentation: 'formSheet',
-          sheetAllowedDetents: [0.75],
-          sheetGrabberVisible: true,
+          headerShown: false,
         }}
       />
-      <Screen scroll>
+      <Screen
+        scroll
+        header={
+          <Header
+            title="Category"
+            eyebrowIcon="grid"
+            eyebrow="EDIT"
+            leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
+          />
+        }
+      >
         <View style={styles.container}>
           {category.isLoading ? (
             <Spinner />
@@ -40,6 +50,8 @@ export default function EditCategoryScreen() {
                 name: category.data.name,
                 description: category.data.description,
                 type: category.data.type,
+                icon: category.data.icon,
+                color: category.data.color,
               }}
               submitLabel="Save"
               submitting={editCategory.isPending}
@@ -51,7 +63,17 @@ export default function EditCategoryScreen() {
                   : undefined
               }
               onSubmit={(values) =>
-                editCategory.mutate({ id, body: values }, { onSuccess: () => back() })
+                editCategory.mutate(
+                  {
+                    id,
+                    body: {
+                      ...values,
+                      icon: values.icon ?? '',
+                      color: values.color ?? '',
+                    },
+                  },
+                  { onSuccess: () => back() },
+                )
               }
             />
           )}

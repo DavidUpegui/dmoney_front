@@ -1,3 +1,5 @@
+import { parseMoneyInput } from './money';
+
 const DESCRIPTION_MAX_LENGTH = 500;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -14,8 +16,8 @@ export function validateAmount(value: string): string | undefined {
   if (trimmed.length === 0) {
     return 'Enter an amount';
   }
-  const amount = Number(trimmed.replace(',', '.'));
-  if (Number.isNaN(amount)) {
+  const amount = parseMoneyInput(trimmed);
+  if (!Number.isFinite(amount)) {
     return 'Enter a valid amount';
   }
   if (amount <= 0) {
@@ -43,8 +45,4 @@ export function validateMovementDescription(value: string): string | undefined {
   return undefined;
 }
 
-export function todayIsoDate(): string {
-  const now = new Date();
-  const local = new Date(now.getTime() - now.getTimezoneOffset() * 60_000);
-  return local.toISOString().slice(0, 10);
-}
+export { todayIsoDate } from './date';

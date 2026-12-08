@@ -2,6 +2,8 @@ import { Stack, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { CategoryForm } from '@/components/category-form';
+import { Header } from '@/components/header';
+import { IconButton } from '@/components/icon-button';
 import { Screen } from '@/components/screen';
 import { useCreateCategory } from '@/lib/categories';
 import { spacing } from '@/theme';
@@ -16,12 +18,20 @@ export default function NewCategoryScreen() {
       <Stack.Screen
         options={{
           title: 'New category',
-          presentation: 'formSheet',
-          sheetAllowedDetents: [0.75],
-          sheetGrabberVisible: true,
+          headerShown: false,
         }}
       />
-      <Screen scroll>
+      <Screen
+        scroll
+        header={
+          <Header
+            title="Category"
+            eyebrowIcon="grid"
+            eyebrow="NEW"
+            leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
+          />
+        }
+      >
         <View style={styles.container}>
           <CategoryForm
             submitLabel="Create"

@@ -2,6 +2,8 @@ import { Stack, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { MovementForm } from '@/components/movement-form';
+import { Header } from '@/components/header';
+import { IconButton } from '@/components/icon-button';
 import { Screen } from '@/components/screen';
 import { useCreateMovement } from '@/lib/movements';
 import { spacing } from '@/theme';
@@ -16,12 +18,20 @@ export default function NewMovementScreen() {
       <Stack.Screen
         options={{
           title: 'New movement',
-          presentation: 'formSheet',
-          sheetAllowedDetents: [0.9],
-          sheetGrabberVisible: true,
+          headerShown: false,
         }}
       />
-      <Screen scroll>
+      <Screen
+        scroll
+        header={
+          <Header
+            title="Movement"
+            eyebrowIcon="movements"
+            eyebrow="NEW"
+            leading={<IconButton name="back" accessibilityLabel="Back" onPress={back} />}
+          />
+        }
+      >
         <View style={styles.container}>
           <MovementForm
             submitLabel="Create"

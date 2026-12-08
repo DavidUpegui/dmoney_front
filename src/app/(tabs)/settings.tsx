@@ -25,7 +25,7 @@ export default function SettingsScreen() {
   };
 
   return (
-    <Screen header={<Header title="Settings" />}>
+    <Screen header={<Header title="Settings" icon="settings" eyebrow="APP" />}>
       <View style={styles.container}>
         <ListGroup title="Account">
           <ListRow title="You are signed in" />

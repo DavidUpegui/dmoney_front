@@ -32,7 +32,7 @@ by theme (vacation, work, family). A tag belongs to the authenticated user.
 - **FTAG01** — The tags tab lists the user's tags with name and description.
 - **FTAG02** — When there are no tags, the list shows an empty state with a
   create action.
-- **FTAG03** — The “Add” action opens the create sheet.
+- **FTAG03** — The floating create action opens the create sheet.
 - **FTAG04** — The form requires a non-blank name, trims the values before
   submitting, and disables the submit button while the request is pending.
 - **FTAG05** — A successful create refreshes the list and returns to the

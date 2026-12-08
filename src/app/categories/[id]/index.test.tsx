@@ -34,12 +34,21 @@ const mockedUseSubcategories = useSubcategories as jest.Mock;
 const mockedUseDeleteCategory = useDeleteCategory as jest.Mock;
 const mockedConfirm = confirmDestructive as jest.Mock;
 
-const category = { id: '1', name: 'Food', description: 'Meals', type: 'OUTCOME' };
+const category = {
+  id: '1',
+  name: 'Food',
+  description: 'Meals',
+  type: 'OUTCOME',
+  icon: 'utensils',
+  color: 'amber',
+};
 const subcategory = {
   categoryId: '1',
   subcategoryId: 's1',
   subcategoryName: 'Vegetables',
   subcategoryDescription: 'Fresh produce',
+  icon: null,
+  color: null,
 };
 
 beforeEach(() => {
@@ -66,7 +75,58 @@ beforeEach(() => {
   mockedConfirm.mockImplementation(() => {});
 });
 
+function tileBackground(
+  view: Awaited<ReturnType<typeof render>>,
+  testID: string,
+): string | undefined {
+  const tile = view.getByTestId(testID, { includeHiddenElements: true }).parent;
+  const style = Array.isArray(tile?.props.style) ? tile.props.style : [tile?.props.style];
+
+  return style.find((entry: { backgroundColor?: string } | undefined) => entry?.backgroundColor)
+    ?.backgroundColor;
+}
+
 describe('CategoryDetailScreen', () => {
+  it('fcat12_renders_the_category_icon_with_its_color', async () => {
+    const view = await render(<CategoryDetailScreen />);
+
+    expect(tileBackground(view, 'category-icon-1')).toBe('#B4530929');
+  });
+
+  it('fcat14_inherits_the_category_appearance', async () => {
+    const view = await render(<CategoryDetailScreen />);
+
+    expect(tileBackground(view, 'subcategory-icon-s1')).toBe('#B4530929');
+  });
+
+  it('fcat14_inherits_the_color_when_only_its_icon_is_set', async () => {
+    mockedUseSubcategories.mockReturnValue({
+      data: [{ ...subcategory, icon: 'carrot', color: null }],
+      isLoading: false,
+      isError: false,
+      error: null,
+      refetch: jest.fn(),
+    });
+
+    const view = await render(<CategoryDetailScreen />);
+
+    expect(tileBackground(view, 'subcategory-icon-s1')).toBe('#B4530929');
+  });
+
+  it('fcat14_uses_its_own_color_when_set', async () => {
+    mockedUseSubcategories.mockReturnValue({
+      data: [{ ...subcategory, icon: null, color: 'green' }],
+      isLoading: false,
+      isError: false,
+      error: null,
+      refetch: jest.fn(),
+    });
+
+    const view = await render(<CategoryDetailScreen />);
+
+    expect(tileBackground(view, 'subcategory-icon-s1')).toBe('#15803D29');
+  });
+
   it('fcat06_shows_subcategories', async () => {
     const view = await render(<CategoryDetailScreen />);
 
