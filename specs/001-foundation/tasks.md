@@ -24,5 +24,5 @@
 - [x] **Validado** — `ffound05_*` (1 tests)
 
 ## FFOUND06 — Amount formatting
-- [x] `formatAmount` with COP and zero decimals (`utils`)
-- [x] **Validado** — `ffound06_*` (2 tests)
+- [x] `formatAmount` with COP and 0–2 decimals (`utils`)
+- [x] **Validado** — `ffound06_*` (3 tests)

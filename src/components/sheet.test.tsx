@@ -24,6 +24,25 @@ describe('Sheet', () => {
     expect(view.queryByText('Sheet body')).toBeNull();
   });
 
+  it('fdes08_removes_the_panel_immediately_with_reduced_motion', async () => {
+    const onClose = jest.fn();
+    const view = await render(
+      <Sheet visible onClose={onClose}>
+        <Text>Sheet body</Text>
+      </Sheet>,
+    );
+
+    await act(async () => {
+      view.rerender(
+        <Sheet visible={false} onClose={onClose}>
+          <Text>Sheet body</Text>
+        </Sheet>,
+      );
+    });
+
+    expect(view.queryByText('Sheet body')).toBeNull();
+  });
+
   it('closes when the grabber is dragged down', async () => {
     const onClose = jest.fn();
     const view = await render(

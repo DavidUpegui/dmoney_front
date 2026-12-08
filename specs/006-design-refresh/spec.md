@@ -1,8 +1,4 @@
-# Feature: Design Refresh — "Tinta"
-
-- **Status:** `implemented`
-- **Folder:** `006-design-refresh`
-- **Related area:** `tracker` | `auth` (shared)
+# Design Refresh — "Tinta"
 
 ## UI / UX Directives
 
@@ -46,43 +42,30 @@ adds no backend or data behavior.
 
 ## 2. Requirements
 
-### Functional (FR)
+- **FDES01** — `ThemeProvider` resolves the palette from `useColorScheme()`
+  (dark only when the system is dark) and exposes it through `useColors()` /
+  `useTheme()`; rendering outside the provider falls back to the light palette
+  and never throws.
+- **FDES02** — `ThemedText` maps its `tone` prop to the active palette, with
+  `default` resolving to `ink`, for every supported tone.
+- **FDES03** — Shared components and screens read colors only through the
+  theme hooks; none import a static palette or hardcode a hex value.
+- **FDES04** — The Movements home tab has a persistent search field, a Filters
+  trigger with an active-count badge, day sections with a per-day net, and
+  amount-led rows.
+- **FDES05** — Applying or clearing filters inside the sheet preserves the
+  combined filter semantics: search, type, categories, subcategories, tags and
+  date range.
+- **FDES06** — Settings uses English copy, including a `Sign out` destructive
+  action.
+- **FDES07** — Interactive controls keep an accessibility role and label; the
+  header action is announced as a button with its label.
+- **FDES08** — Motion is user-triggered, animates transform/opacity only, and is
+  skipped when the system requests reduced motion.
 
-- **FR-1** — `src/theme.ts` exposes `lightColors` and `darkColors` token sets
-  (`ColorTokens`) plus non-color tokens (`spacing`, `radius`, `shadows`,
-  `layout`, `control`, `motion`, `type`). `type` carries no color; it defines
-  size/weight/line-height/letter-spacing only and includes a `numeric` variant
-  with tabular figures.
-- **FR-2** — A `ThemeProvider` + `useColors()` / `useThemedStyles()` (in
-  `src/lib/theme.tsx`) resolve the palette from `useColorScheme()`, defaulting
-  to light. Rendering outside the provider falls back to the light palette
-  (never throws).
-- **FR-3** — `ThemedText` gains a `tone` prop (`default | secondary | faint |
-  primary | income | outcome | transfer | danger | onPrimary`) mapped to color
-  tokens; the default tone is `ink`.
-- **FR-4** — The root layout mounts `ThemeProvider`, maps the Expo Router
-  navigation theme (light/dark) to the tokens, and sets the status bar style to
-  the active scheme.
-- **FR-5** — Every shared component in `src/components/` consumes the palette
-  via `useColors()`/`useThemedStyles()`; no component reads colors statically.
-- **FR-6** — The Movements home tab is restructured: persistent search field; a
-  **Filters** trigger with an active-count badge opening a bottom sheet
-  (type / categories / tags / date range); day sections with a per-day **net**
-  figure; amount-led rows with a small income/outcome/transfer marker.
-- **FR-7** — Filters move from an always-expanded card into the sheet; applying
-  or clearing filters preserves the existing combined filter semantics.
-- **FR-8** — UI copy is unified to English (e.g. `Sign out`).
-
-### Non-functional (NFR)
-
-- **NFR-1** — Accessibility: text/background contrast meets WCAG AA in both
-  schemes; every interactive control keeps its accessibility role/label/state.
-- **NFR-2** — Motion stays user-triggered only, respects reduced motion, and
-  animates transform/opacity only.
-- **NFR-3** — Maintainability: all colors/spacing/type/motion values live in
-  `@/theme`; screens contain no hardcoded visual values.
-- **NFR-4** — Dark mode is fully supported on native and web (no light-only
-  regressions).
+The token definitions themselves are owned by `FFOUND04`, and the root shell
+that mounts the providers is `FFOUND05`. This spec adds the refresh-specific
+behavior on top of them.
 
 ## 3. Navigation & Routes
 

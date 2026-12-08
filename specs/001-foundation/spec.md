@@ -34,7 +34,8 @@ four-tab navigation. This capability has no user-facing flow of its own.
 - **FFOUND05** — The root shell mounts the providers, the auth gate and a
   four-tab layout: Movements, Categories, Tags and Settings.
 - **FFOUND06** — `formatAmount` renders COP with `Intl.NumberFormat('es-CO')`,
-  thousands separators and zero decimals.
+  thousands separators and 0–2 decimals, showing cents only when the amount has
+  them.
 
 ## Routes & Screens
 

@@ -20,6 +20,14 @@ afterEach(() => {
 });
 
 describe('SettingsScreen', () => {
+  it('fdes06_uses_english_copy_for_the_sign_out_action', async () => {
+    mockedUseAuth.mockReturnValue({ signOut: jest.fn() });
+
+    const view = await render(<SettingsScreen />);
+
+    expect(view.getByText('Sign out')).toBeTruthy();
+  });
+
   it('fauth08_asks_confirmation_before_sign_out', async () => {
     const signOut = jest.fn();
     mockedUseAuth.mockReturnValue({ signOut });

@@ -2,31 +2,42 @@
 
 Checklist of work items. Mark `[x]` when done.
 
-## Spec
-- [x] `spec.md` written and reviewed
+## FDES01 — Theme resolution and light fallback
+- [x] `ThemeProvider`, `useColors`, `useThemedStyles` (`lib`)
+- [x] Dark palette only for the dark scheme; unknown schemes resolve to light (`lib`)
+- [x] **Validado** — `fdes01_*` (3 tests)
 
-## Theme
-- [x] `src/theme.ts` rewritten (light/dark palettes, type + numeric)
-- [x] `src/lib/theme.tsx` provider hooks
-- [x] Root layout mounts provider + nav theme + status bar
+## FDES02 — Themed text tones
+- [x] `tone` prop mapped to the active palette, defaulting to `ink` (`components`)
+- [x] **Validado** — `fdes02_*` (2 tests)
 
-## Components
-- [x] Primitives refactored to `useColors()` / `useThemedStyles()`
-- [x] New `BalanceSummary`, `FilterSheet`, `SearchField`, `FilterButton`
+## FDES03 — Palette through the theme hooks
+- [x] Components and screens read colors from `useColors()` / `useThemedStyles()` (`components`, `app`)
+- [x] No static palette imports or hardcoded hex values (`components`, `app`)
+- [x] **Validado** — `fdes03_*` (2 tests)
 
-## Screens
-- [x] Movements home (search, filter sheet, day net, rows)
-- [x] Categories / Tags / Settings
-- [x] Category / subcategory / tag / movement forms
-- [x] Auth login / register
+## FDES04 — Movements home structure
+- [x] Persistent search field and Filters trigger with an active-count badge (`app`)
+- [x] Day sections with the localized date and the per-day net (`app`)
+- [x] Amount-led rows (`components`)
+- [x] **Validado** — `fdes04_*` (1 test)
 
-## Config
-- [x] `app.json` splash + adaptive colors
+## FDES05 — Filter sheet semantics
+- [x] Applying a filter keeps the other active dimensions (`components`)
+- [x] Clearing removes every dimension at once (`components`)
+- [x] **Validado** — `fdes05_*` (2 tests)
 
-## Tests
-- [x] `theme.test.ts` updated
-- [x] `movement-filters.test.ts` added
-- [x] Remaining tests pass
+## FDES06 — English copy
+- [x] Settings uses `Sign out` for the destructive action (`app`)
+- [x] **Validado** — `fdes06_*` (1 test)
+
+## FDES07 — Accessible controls
+- [x] Header action exposes its role and label (`components`)
+- [x] **Validado** — `fdes07_*` (1 test)
+
+## FDES08 — Motion
+- [x] Reduced motion skips the sheet entrance/exit animation (`components`)
+- [x] **Validado** — `fdes08_*` (1 test)
 
 ## Verification
 - [x] `npm run typecheck` passes

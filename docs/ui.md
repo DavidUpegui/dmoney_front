@@ -6,8 +6,8 @@ covered, stop and add it here; never invent a value or a component.
 - Behaviour lives in `specs/`. This file is visual only.
 - This file is the source of truth for values. `src/theme.ts` implements them;
   `src/app/dev/ui.tsx` is the living specimen. Update all three together.
-- Status: **tokens, fonts, primitives and form controls implemented**
-  (2026-11-02). Screens still migrate one by one. See “Decision log”.
+- Status: **tokens, fonts, primitives and every screen implemented**
+  (2026-12-08). See “Decision log”.
 
 ## Principles
 
@@ -382,6 +382,12 @@ The images are the north star for layout and type. Ignore the invented content
 (avatar, “Personal Stash”, account, times) and the 10 px labels.
 
 ## Decision log
+
+**2026-12-08 — refresh complete.** Every screen now uses the Tinta system and
+the design spec is tracked as `specs/006-design-refresh/` with requirement IDs
+`FDES01`–`FDES08`. The remaining screens (movement detail, nested forms and the
+auth flows) moved to the editorial hero, the FAB and the shared sheet; no
+hardcoded colors remain outside `@/theme` and the category palette.
 
 **2026-11-02 — form controls and money.** Added the category icon/color model,
 the COP money input, the date picker, the icon-and-color select fields and the

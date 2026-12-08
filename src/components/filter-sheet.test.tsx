@@ -62,6 +62,33 @@ describe('FilterSheet', () => {
     expect(onChange).toHaveBeenCalledWith({ dateFrom: '2026-07-01' });
   });
 
+  it('fdes05_keeps_the_other_active_filters_when_toggling', async () => {
+    const { view, onChange } = setup({ type: 'OUTCOME', tagIds: ['t1'] });
+    const rendered = await view;
+
+    await fireEvent.press(rendered.getByText('Food'));
+
+    expect(onChange).toHaveBeenCalledWith({
+      type: 'OUTCOME',
+      tagIds: ['t1'],
+      categoryIds: ['c1'],
+    });
+  });
+
+  it('fdes05_clears_every_filter_dimension_at_once', async () => {
+    const { view, onChange } = setup({
+      type: 'OUTCOME',
+      categoryIds: ['c1'],
+      tagIds: ['t1'],
+      dateFrom: '2026-01-01',
+    });
+    const rendered = await view;
+
+    await fireEvent.press(rendered.getByLabelText('Clear filters'));
+
+    expect(onChange).toHaveBeenCalledWith({});
+  });
+
   it('fmov04_clears_the_filters', async () => {
     const { view, onChange } = setup({ type: 'OUTCOME' });
     const rendered = await view;
