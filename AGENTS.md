@@ -6,7 +6,7 @@
 
 ## Tech Stack
 
-- **Framework**: Expo (React Native), SDK 57
+- **Framework**: Expo (React Native), SDK 58
 - **Language**: TypeScript
 - **State management**: TanStack React Query (server state) + React context (auth)
 - **Navigation**: Expo Router (NativeTabs on native, JS tabs on web)

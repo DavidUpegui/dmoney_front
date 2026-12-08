@@ -102,6 +102,15 @@ describe('MovementsScreen', () => {
     expect(view.getByText('#work')).toBeTruthy();
   });
 
+  it('fdes04_renders_search_filters_the_day_header_and_its_net', async () => {
+    const view = await render(<MovementsScreen />);
+
+    expect(view.getByLabelText('Search')).toBeTruthy();
+    expect(view.getByLabelText('Filters')).toBeTruthy();
+    expect(view.getByText('Thursday, October 8')).toBeTruthy();
+    expect(view.getAllByText(/^−\$\s12\.500$/)).toHaveLength(2);
+  });
+
   it('fmov11_renders_the_formatted_amount', async () => {
     const view = await render(<MovementsScreen />);
 

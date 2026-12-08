@@ -11,7 +11,7 @@ every run so the gap stays visible.
 | tags | `tracker` | `specs/004-tags/` | modeled |
 | movements | `tracker` | `specs/005-movements/` | modeled |
 | foundation | `shell` | `specs/001-foundation/` | modeled |
-| design | `shell` | `specs/006-design-refresh/` | legacy |
+| design | `shell` | `specs/006-design-refresh/` | modeled |
 
 - **modeled** — requirements with IDs, audited by `requirementsCheck`.
 - **legacy** — predates the requirement model; skipped until retrofitted.
