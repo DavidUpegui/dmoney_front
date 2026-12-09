@@ -2,18 +2,21 @@ export class ApiError extends Error {
   readonly status: number;
   readonly error: string;
   readonly timestamp: string;
+  readonly details?: Record<string, unknown>;
 
   constructor(
     status: number,
     error: string,
     message: string,
     timestamp = new Date().toISOString(),
+    details?: Record<string, unknown>,
   ) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.error = error;
     this.timestamp = timestamp;
+    this.details = details;
   }
 }
 

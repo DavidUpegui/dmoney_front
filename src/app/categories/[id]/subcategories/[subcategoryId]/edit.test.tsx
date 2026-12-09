@@ -92,6 +92,58 @@ beforeEach(() => {
 });
 
 describe('EditSubcategoryScreen', () => {
+  it('fcat18_shows_the_movement_count_and_archives_from_the_blocked_state', async () => {
+    const archiveMutate = jest.fn();
+    mockedUseArchiveSubcategory.mockReturnValue({
+      mutate: archiveMutate,
+      isPending: false,
+      error: null,
+    });
+    mockedUseDeleteSubcategory.mockReturnValue({
+      mutate: jest.fn(),
+      isPending: false,
+      error: new ApiError(
+        409,
+        'Conflict',
+        'Subcategory is in use: it still has movements',
+        undefined,
+        { movementCount: 3, actions: ['archive', 'merge'] },
+      ),
+    });
+
+    const view = await render(<EditSubcategoryScreen />);
+
+    expect(view.getByText(/This subcategory has 3 movements/)).toBeTruthy();
+
+    await fireEvent.press(view.getByRole('button', { name: 'Archive instead' }));
+
+    expect(archiveMutate).toHaveBeenCalledWith({
+      categoryId: '1',
+      subcategoryId: 's1',
+      archived: true,
+    });
+  });
+
+  it('fcat18_opens_the_merge_screen_from_the_blocked_state', async () => {
+    mockedUseDeleteSubcategory.mockReturnValue({
+      mutate: jest.fn(),
+      isPending: false,
+      error: new ApiError(
+        409,
+        'Conflict',
+        'Subcategory is in use: it still has movements',
+        undefined,
+        { movementCount: 1, actions: ['archive', 'merge'] },
+      ),
+    });
+
+    const view = await render(<EditSubcategoryScreen />);
+
+    await fireEvent.press(view.getByRole('button', { name: 'Move movements' }));
+
+    expect(mockPush).toHaveBeenCalledWith('/categories/1/subcategories/s1/merge');
+  });
+
   it('fcat17_opens_the_merge_screen', async () => {
     const view = await render(<EditSubcategoryScreen />);
 

@@ -69,6 +69,7 @@ async function toApiError(response: Response): Promise<ApiError> {
       body.error ?? response.statusText,
       body.message ?? response.statusText,
       body.timestamp,
+      body.details,
     );
   } catch {
     return new ApiError(response.status, response.statusText, response.statusText);
