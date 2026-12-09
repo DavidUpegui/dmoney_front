@@ -4,6 +4,10 @@ import type {
   CreateSubcategoryRequest,
   EditCategoryRequest,
   EditSubcategoryRequest,
+  MergeCategoryRequest,
+  MergeCategoryResult,
+  MergeSubcategoryRequest,
+  MergeSubcategoryResult,
   Subcategory,
 } from '@/types';
 
@@ -78,5 +82,23 @@ export function unarchiveSubcategory(
 ): Promise<Subcategory> {
   return api.post<Subcategory>(
     `/api/categories/${categoryId}/subcategories/${subcategoryId}/unarchive`,
+  );
+}
+
+export function mergeCategory(
+  sourceCategoryId: string,
+  body: MergeCategoryRequest,
+): Promise<MergeCategoryResult> {
+  return api.post<MergeCategoryResult>(`/api/categories/${sourceCategoryId}/merge`, body);
+}
+
+export function mergeSubcategory(
+  categoryId: string,
+  sourceSubcategoryId: string,
+  body: MergeSubcategoryRequest,
+): Promise<MergeSubcategoryResult> {
+  return api.post<MergeSubcategoryResult>(
+    `/api/categories/${categoryId}/subcategories/${sourceSubcategoryId}/merge`,
+    body,
   );
 }

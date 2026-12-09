@@ -90,6 +90,24 @@ export type EditSubcategoryRequest = {
   color?: string | null;
 };
 
+export type MergeCategoryRequest = {
+  targetCategoryId: string;
+  targetSubcategoryId: string;
+};
+
+export type MergeSubcategoryRequest = {
+  targetSubcategoryId: string;
+};
+
+export type MergeCategoryResult = {
+  movedMovements: number;
+  deletedSubcategories: number;
+};
+
+export type MergeSubcategoryResult = {
+  movedMovements: number;
+};
+
 export type Tag = {
   id: string;
   name: string;
