@@ -1,11 +1,14 @@
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import * as categoriesApi from '@/lib/api/categories';
+import { movementKeys } from '@/lib/movements';
 import type {
   CreateCategoryRequest,
   CreateSubcategoryRequest,
   EditCategoryRequest,
   EditSubcategoryRequest,
+  MergeCategoryRequest,
+  MergeSubcategoryRequest,
 } from '@/types';
 
 export const categoryKeys = {
@@ -125,6 +128,40 @@ export function useArchiveCategory() {
     onSuccess: (_data, { id }) => {
       void queryClient.invalidateQueries({ queryKey: categoryKeys.all });
       void queryClient.invalidateQueries({ queryKey: categoryKeys.detail(id) });
+    },
+  });
+}
+
+export function useMergeCategory() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ sourceId, body }: { sourceId: string; body: MergeCategoryRequest }) =>
+      categoriesApi.mergeCategory(sourceId, body),
+    onSuccess: (_data, { sourceId }) => {
+      queryClient.removeQueries({ queryKey: categoryKeys.detail(sourceId) });
+      queryClient.removeQueries({ queryKey: categoryKeys.subcategories(sourceId) });
+      void queryClient.invalidateQueries({ queryKey: categoryKeys.all });
+      void queryClient.invalidateQueries({ queryKey: movementKeys.all });
+    },
+  });
+}
+
+export function useMergeSubcategory() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      categoryId,
+      sourceSubcategoryId,
+      body,
+    }: {
+      categoryId: string;
+      sourceSubcategoryId: string;
+      body: MergeSubcategoryRequest;
+    }) => categoriesApi.mergeSubcategory(categoryId, sourceSubcategoryId, body),
+    onSuccess: (_data, { categoryId }) => {
+      void queryClient.invalidateQueries({ queryKey: categoryKeys.subcategories(categoryId) });
+      void queryClient.invalidateQueries({ queryKey: categoryKeys.detail(categoryId) });
+      void queryClient.invalidateQueries({ queryKey: movementKeys.all });
     },
   });
 }

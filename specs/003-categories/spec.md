@@ -55,6 +55,12 @@ subcategories. Everything is scoped to the authenticated user.
 - **FCAT15** — A category or subcategory can be archived and restored; archived
   items are excluded from new movements, stay visible with an archived marker,
   and keep resolving in movement history.
+- **FCAT16** — A category can be merged into another active category of the same
+  type by choosing a target subcategory; the app warns that the source will be
+  deleted and returns to the list on success.
+- **FCAT17** — A subcategory can be merged into another active subcategory of
+  the same category; the app warns that the source will be deleted and returns
+  to the category on success.
 
 `FSYS01` covers the four states and `FSYS03` the server message; they are not
 duplicated here.
@@ -91,6 +97,8 @@ duplicated here.
 | `DELETE` | `/api/categories/{id}/subcategories/{subcategoryId}` | FCAT09 | `useDeleteSubcategory` | invalidates subcategories |
 | `POST` | `/api/categories/{id}/subcategories/{subcategoryId}/archive` | FCAT15 | `useArchiveSubcategory` | invalidates subcategories |
 | `POST` | `/api/categories/{id}/subcategories/{subcategoryId}/unarchive` | FCAT15 | `useArchiveSubcategory` | invalidates subcategories |
+| `POST` | `/api/categories/{sourceId}/merge` | FCAT16 | `useMergeCategory` | invalidates categories and movements |
+| `POST` | `/api/categories/{id}/subcategories/{sourceId}/merge` | FCAT17 | `useMergeSubcategory` | invalidates subcategories and movements |
 
 ### Status → UI
 
@@ -138,7 +146,5 @@ value; the UI resolves it and never writes the inherited value back.
 ## Out of Scope
 
 - Ordering of the category and subcategory lists.
-- Reassigning movements when a category or subcategory is deleted; the back-end
-  blocks it with `409` (see `OBSERVATIONS.md` in the back).
 - More than two levels of hierarchy.
 - Visual polish and manual cross-device checks; deferred to `docs/ui.md`.

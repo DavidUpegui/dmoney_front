@@ -95,6 +95,16 @@ function tileBackground(
 }
 
 describe('CategoryDetailScreen', () => {
+  it('fcat16_opens_the_merge_screen', async () => {
+    const view = await render(<CategoryDetailScreen />);
+
+    await fireEvent.press(
+      view.getByRole('button', { name: 'Move movements to another category' }),
+    );
+
+    expect(mockPush).toHaveBeenCalledWith('/categories/1/merge');
+  });
+
   it('fcat15_archives_the_category', async () => {
     const mutate = jest.fn();
     mockedUseArchiveCategory.mockReturnValue({ mutate, isPending: false, error: null });

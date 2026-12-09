@@ -21,7 +21,7 @@ import { errorMessage } from '@/utils/error-message';
 
 export default function EditSubcategoryScreen() {
   const { id, subcategoryId } = useLocalSearchParams<{ id: string; subcategoryId: string }>();
-  const { back } = useRouter();
+  const { back, push } = useRouter();
   const category = useCategory(id);
   const subcategories = useSubcategories(id);
   const editSubcategory = useEditSubcategory();
@@ -114,6 +114,9 @@ export default function EditSubcategoryScreen() {
               }
               archiving={archiveSubcategory.isPending}
               archiveLabel={subcategory.archivedAt == null ? 'Archive subcategory' : 'Restore subcategory'}
+              onMerge={() =>
+                push(`/categories/${id}/subcategories/${subcategoryId}/merge`)
+              }
               onSubmit={(values) =>
                 editSubcategory.mutate(
                   {

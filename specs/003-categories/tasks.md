@@ -74,3 +74,17 @@
 - [x] Archived marker in the category list and history (`app`)
 - [x] Movement form excludes archived categories and subcategories (`components`)
 - [x] **Validado** — `fcat15_*` (5 tests)
+
+## FCAT16 — Merge a category
+- [x] `useMergeCategory` invalidates categories and movements (`lib`)
+- [x] Merge screen with same-type, active target category and subcategory (`app`)
+- [x] Warning, validation and return to the list (`app`)
+- [x] Entry point from the category detail (`app`)
+- [x] **Validado** — `fcat16_*` (4 tests)
+
+## FCAT17 — Merge a subcategory
+- [x] `useMergeSubcategory` invalidates subcategories and movements (`lib`)
+- [x] Merge screen with an active target in the same category (`app`)
+- [x] Warning, validation and return to the category (`app`)
+- [x] Entry point from the subcategory edit screen (`app`)
+- [x] **Validado** — `fcat17_*` (3 tests)

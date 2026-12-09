@@ -128,6 +128,12 @@ export default function CategoryDetailScreen() {
           </View>
 
           <Button
+            title="Move movements to another category"
+            variant="secondary"
+            onPress={() => push(`/categories/${id}/merge`)}
+          />
+
+          <Button
             title="Delete"
             variant="destructive"
             loading={removeCategory.isPending}

@@ -34,6 +34,7 @@ type SubcategoryFormProps = {
   onArchive?: () => void;
   archiving?: boolean;
   archiveLabel?: string;
+  onMerge?: () => void;
   onSubmit: (values: SubcategoryFormValues) => void;
 };
 
@@ -49,6 +50,7 @@ export function SubcategoryForm({
   onArchive,
   archiving = false,
   archiveLabel = 'Archive subcategory',
+  onMerge,
   onSubmit,
 }: SubcategoryFormProps) {
   const colors = useColors();
@@ -144,6 +146,13 @@ export function SubcategoryForm({
 
       <View style={styles.actions}>
         <Button title={submitLabel} size="lg" loading={submitting} onPress={submit} />
+        {onMerge != null ? (
+          <Button
+            title="Move movements to another subcategory"
+            variant="secondary"
+            onPress={onMerge}
+          />
+        ) : null}
         {onArchive != null ? (
           <Button
             title={archiveLabel}

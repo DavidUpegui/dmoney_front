@@ -13,10 +13,11 @@ import { confirmDestructive } from '@/lib/confirm';
 import EditSubcategoryScreen from './edit';
 
 const mockBack = jest.fn();
+const mockPush = jest.fn();
 
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ id: '1', subcategoryId: 's1' }),
-  useRouter: () => ({ back: mockBack }),
+  useRouter: () => ({ back: mockBack, push: mockPush }),
   Stack: { Screen: () => null },
 }));
 
@@ -91,6 +92,16 @@ beforeEach(() => {
 });
 
 describe('EditSubcategoryScreen', () => {
+  it('fcat17_opens_the_merge_screen', async () => {
+    const view = await render(<EditSubcategoryScreen />);
+
+    await fireEvent.press(
+      view.getByRole('button', { name: 'Move movements to another subcategory' }),
+    );
+
+    expect(mockPush).toHaveBeenCalledWith('/categories/1/subcategories/s1/merge');
+  });
+
   it('fcat15_archives_the_subcategory', async () => {
     const mutate = jest.fn();
     mockedUseArchiveSubcategory.mockReturnValue({ mutate, isPending: false, error: null });
