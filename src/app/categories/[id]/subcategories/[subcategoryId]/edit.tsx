@@ -1,6 +1,7 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
+import { Button } from '@/components/button';
 import { ErrorState } from '@/components/error-state';
 import { Header } from '@/components/header';
 import { IconButton } from '@/components/icon-button';
@@ -17,7 +18,8 @@ import {
 } from '@/lib/categories';
 import { confirmDestructive } from '@/lib/confirm';
 import { spacing } from '@/theme';
-import { errorMessage } from '@/utils/error-message';
+import { ApiError } from '@/types';
+import { errorMessage, movementCountFromError } from '@/utils/error-message';
 
 export default function EditSubcategoryScreen() {
   const { id, subcategoryId } = useLocalSearchParams<{ id: string; subcategoryId: string }>();
@@ -31,6 +33,9 @@ export default function EditSubcategoryScreen() {
   const subcategory = (subcategories.data ?? []).find(
     (item) => item.subcategoryId === subcategoryId,
   );
+  const deleteBlocked =
+    deleteSubcategory.error instanceof ApiError && deleteSubcategory.error.status === 409;
+  const movementCount = movementCountFromError(deleteSubcategory.error);
 
   const onDelete = () => {
     confirmDestructive({
@@ -82,6 +87,44 @@ export default function EditSubcategoryScreen() {
                   Archived — not available for new movements. Existing movements keep it in
                   their history.
                 </ThemedText>
+              ) : null}
+              {deleteBlocked ? (
+                <View style={styles.blocked}>
+                  <ThemedText variant="subhead" tone="secondary">
+                    {movementCount != null
+                      ? `This subcategory has ${movementCount} ${
+                          movementCount === 1 ? 'movement' : 'movements'
+                        }. Archive it to keep the history, or move them to another subcategory.`
+                      : 'This subcategory still has movements. Archive it to keep the history, or move them to another subcategory.'}
+                  </ThemedText>
+                  <View style={styles.actions}>
+                    {subcategory.archivedAt == null ? (
+                      <Button
+                        title="Archive instead"
+                        variant="secondary"
+                        loading={archiveSubcategory.isPending}
+                        style={styles.actionButton}
+                        onPress={() => {
+                          deleteSubcategory.reset?.();
+                          archiveSubcategory.mutate({
+                            categoryId: id,
+                            subcategoryId,
+                            archived: true,
+                          });
+                        }}
+                      />
+                    ) : null}
+                    <Button
+                      title="Move movements"
+                      variant="secondary"
+                      style={styles.actionButton}
+                      onPress={() => {
+                        deleteSubcategory.reset?.();
+                        push(`/categories/${id}/subcategories/${subcategoryId}/merge`);
+                      }}
+                    />
+                  </View>
+                </View>
               ) : null}
               <SubcategoryForm
               defaultValues={{
@@ -146,5 +189,15 @@ const styles = StyleSheet.create({
   },
   form: {
     gap: spacing.sm,
+  },
+  blocked: {
+    gap: spacing.sm,
+  },
+  actions: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  actionButton: {
+    flex: 1,
   },
 });

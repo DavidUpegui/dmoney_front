@@ -88,3 +88,9 @@
 - [x] Warning, validation and return to the category (`app`)
 - [x] Entry point from the subcategory edit screen (`app`)
 - [x] **Validado** — `fcat17_*` (3 tests)
+
+## FCAT18 — Delete blocked in use
+- [x] `ApiError.details` parsed from the response (`types`, `lib`)
+- [x] Movement count and archive/move actions on the category detail (`app`)
+- [x] Movement count and archive/move actions on the subcategory edit (`app`)
+- [x] **Validado** — `fcat18_*` (4 tests)

@@ -61,6 +61,9 @@ subcategories. Everything is scoped to the authenticated user.
 - **FCAT17** — A subcategory can be merged into another active subcategory of
   the same category; the app warns that the source will be deleted and returns
   to the category on success.
+- **FCAT18** — When a delete is rejected because the category or subcategory is
+  in use, the app shows the movement count and offers archive and move actions
+  instead of leaving the user at a dead end.
 
 `FSYS01` covers the four states and `FSYS03` the server message; they are not
 duplicated here.
@@ -107,7 +110,8 @@ duplicated here.
 - `400` — inline validation
 - `401` — clear session and redirect (global, `FSYS02`)
 - `404` — error state
-- `409` — inline message (duplicate name or resource in use)
+- `409` — inline message (duplicate name or resource in use); an in-use delete
+  also reads `details.movementCount` and offers archive/move actions
 - `5xx` — retryable error state
 
 ## Local model

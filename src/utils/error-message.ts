@@ -18,3 +18,12 @@ export function errorMessage(
   }
   return DEFAULT_MESSAGE;
 }
+
+/** Machine-readable movement count from an in-use `409`, when present. */
+export function movementCountFromError(error: unknown): number | null {
+  if (error instanceof ApiError) {
+    const value = error.details?.movementCount;
+    return typeof value === 'number' ? value : null;
+  }
+  return null;
+}

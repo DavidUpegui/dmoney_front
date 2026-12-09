@@ -23,7 +23,8 @@ import { categoryColorTint } from '@/lib/category-colors';
 import { confirmDestructive } from '@/lib/confirm';
 import { useTheme } from '@/lib/theme';
 import { layout, spacing } from '@/theme';
-import { errorMessage } from '@/utils/error-message';
+import { ApiError } from '@/types';
+import { errorMessage, movementCountFromError } from '@/utils/error-message';
 
 export default function CategoryDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -45,6 +46,9 @@ export default function CategoryDetailScreen() {
   const subcategoryList = subcategories.data ?? [];
   const categoryData = category.data;
   const archived = categoryData?.archivedAt != null;
+  const deleteBlocked =
+    removeCategory.error instanceof ApiError && removeCategory.error.status === 409;
+  const movementCount = movementCountFromError(removeCategory.error);
   const ready = !category.isLoading && categoryData != null;
 
   return (
@@ -109,6 +113,41 @@ export default function CategoryDetailScreen() {
           ) : null}
           {archiveCategory.error != null ? (
             <FormBanner message={errorMessage(archiveCategory.error)} />
+          ) : null}
+
+          {deleteBlocked ? (
+            <View style={styles.blocked}>
+              <ThemedText variant="subhead" tone="secondary">
+                {movementCount != null
+                  ? `This category has ${movementCount} ${
+                      movementCount === 1 ? 'movement' : 'movements'
+                    }. Archive it to keep the history, or move them to another category.`
+                  : 'This category still has movements. Archive it to keep the history, or move them to another category.'}
+              </ThemedText>
+              <View style={styles.actions}>
+                {!archived ? (
+                  <Button
+                    title="Archive instead"
+                    variant="secondary"
+                    loading={archiveCategory.isPending}
+                    style={styles.actionButton}
+                    onPress={() => {
+                      removeCategory.reset?.();
+                      archiveCategory.mutate({ id, archived: true });
+                    }}
+                  />
+                ) : null}
+                <Button
+                  title="Move movements"
+                  variant="secondary"
+                  style={styles.actionButton}
+                  onPress={() => {
+                    removeCategory.reset?.();
+                    push(`/categories/${id}/merge`);
+                  }}
+                />
+              </View>
+            </View>
           ) : null}
 
           <View style={styles.actions}>
@@ -211,6 +250,9 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  blocked: {
+    gap: spacing.sm,
   },
   actions: {
     flexDirection: 'row',

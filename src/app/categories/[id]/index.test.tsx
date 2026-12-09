@@ -95,6 +95,54 @@ function tileBackground(
 }
 
 describe('CategoryDetailScreen', () => {
+  it('fcat18_shows_the_movement_count_and_archives_from_the_blocked_state', async () => {
+    const archiveMutate = jest.fn();
+    mockedUseArchiveCategory.mockReturnValue({
+      mutate: archiveMutate,
+      isPending: false,
+      error: null,
+    });
+    mockedUseDeleteCategory.mockReturnValue({
+      mutate: jest.fn(),
+      isPending: false,
+      error: new ApiError(
+        409,
+        'Conflict',
+        'Category is in use: it still has movements',
+        undefined,
+        { movementCount: 4, actions: ['archive', 'merge'] },
+      ),
+    });
+
+    const view = await render(<CategoryDetailScreen />);
+
+    expect(view.getByText(/This category has 4 movements/)).toBeTruthy();
+
+    await fireEvent.press(view.getByRole('button', { name: 'Archive instead' }));
+
+    expect(archiveMutate).toHaveBeenCalledWith({ id: '1', archived: true });
+  });
+
+  it('fcat18_opens_the_merge_screen_from_the_blocked_state', async () => {
+    mockedUseDeleteCategory.mockReturnValue({
+      mutate: jest.fn(),
+      isPending: false,
+      error: new ApiError(
+        409,
+        'Conflict',
+        'Category is in use: it still has movements',
+        undefined,
+        { movementCount: 2, actions: ['archive', 'merge'] },
+      ),
+    });
+
+    const view = await render(<CategoryDetailScreen />);
+
+    await fireEvent.press(view.getByRole('button', { name: 'Move movements' }));
+
+    expect(mockPush).toHaveBeenCalledWith('/categories/1/merge');
+  });
+
   it('fcat16_opens_the_merge_screen', async () => {
     const view = await render(<CategoryDetailScreen />);
 
