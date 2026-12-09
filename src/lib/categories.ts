@@ -116,3 +116,37 @@ export function useDeleteSubcategory() {
     },
   });
 }
+
+export function useArchiveCategory() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, archived }: { id: string; archived: boolean }) =>
+      archived ? categoriesApi.archiveCategory(id) : categoriesApi.unarchiveCategory(id),
+    onSuccess: (_data, { id }) => {
+      void queryClient.invalidateQueries({ queryKey: categoryKeys.all });
+      void queryClient.invalidateQueries({ queryKey: categoryKeys.detail(id) });
+    },
+  });
+}
+
+export function useArchiveSubcategory() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      categoryId,
+      subcategoryId,
+      archived,
+    }: {
+      categoryId: string;
+      subcategoryId: string;
+      archived: boolean;
+    }) =>
+      archived
+        ? categoriesApi.archiveSubcategory(categoryId, subcategoryId)
+        : categoriesApi.unarchiveSubcategory(categoryId, subcategoryId),
+    onSuccess: (_data, { categoryId }) => {
+      void queryClient.invalidateQueries({ queryKey: categoryKeys.subcategories(categoryId) });
+      void queryClient.invalidateQueries({ queryKey: categoryKeys.detail(categoryId) });
+    },
+  });
+}

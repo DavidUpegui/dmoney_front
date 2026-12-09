@@ -84,13 +84,21 @@ function CategoryGroup({ title, categories, onSelect }: CategoryGroupProps) {
     return null;
   }
 
+  const ordered = [...categories].sort(
+    (a, b) => Number(a.archivedAt != null) - Number(b.archivedAt != null),
+  );
+
   return (
     <ListGroup title={title}>
-      {categories.map((category, index) => (
+      {ordered.map((category, index) => (
         <ListRow
           key={category.id}
           title={category.name}
-          subtitle={category.description.length > 0 ? category.description : undefined}
+          subtitle={
+            [category.archivedAt != null ? 'Archived' : null, category.description]
+              .filter((part) => part != null && part.length > 0)
+              .join(' · ') || undefined
+          }
           icon={
             <CategoryIcon
               icon={category.icon}

@@ -13,7 +13,12 @@ import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
 import { ThemedText } from '@/components/themed-text';
 import { TypeBadge } from '@/components/type-badge';
-import { useCategory, useDeleteCategory, useSubcategories } from '@/lib/categories';
+import {
+  useArchiveCategory,
+  useCategory,
+  useDeleteCategory,
+  useSubcategories,
+} from '@/lib/categories';
 import { categoryColorTint } from '@/lib/category-colors';
 import { confirmDestructive } from '@/lib/confirm';
 import { useTheme } from '@/lib/theme';
@@ -27,6 +32,7 @@ export default function CategoryDetailScreen() {
   const category = useCategory(id);
   const subcategories = useSubcategories(id);
   const removeCategory = useDeleteCategory();
+  const archiveCategory = useArchiveCategory();
 
   const onDelete = () => {
     confirmDestructive({
@@ -38,6 +44,7 @@ export default function CategoryDetailScreen() {
 
   const subcategoryList = subcategories.data ?? [];
   const categoryData = category.data;
+  const archived = categoryData?.archivedAt != null;
   const ready = !category.isLoading && categoryData != null;
 
   return (
@@ -69,7 +76,14 @@ export default function CategoryDetailScreen() {
         />
       ) : (
         <View style={styles.container}>
-          <FormSection title="Category">
+          <FormSection
+            title="Category"
+            footer={
+              archived
+                ? 'Archived — not available for new movements. Existing movements keep it in their history.'
+                : undefined
+            }
+          >
             <ListRow
               title={categoryData.name}
               subtitle={categoryData.description.length > 0 ? categoryData.description : undefined}
@@ -93,6 +107,9 @@ export default function CategoryDetailScreen() {
               })}
             />
           ) : null}
+          {archiveCategory.error != null ? (
+            <FormBanner message={errorMessage(archiveCategory.error)} />
+          ) : null}
 
           <View style={styles.actions}>
             <Button
@@ -102,13 +119,20 @@ export default function CategoryDetailScreen() {
               onPress={() => push(`/categories/${id}/edit`)}
             />
             <Button
-              title="Delete"
-              variant="destructive"
-              loading={removeCategory.isPending}
+              title={archived ? 'Restore' : 'Archive'}
+              variant="secondary"
+              loading={archiveCategory.isPending}
               style={styles.actionButton}
-              onPress={onDelete}
+              onPress={() => archiveCategory.mutate({ id, archived: !archived })}
             />
           </View>
+
+          <Button
+            title="Delete"
+            variant="destructive"
+            loading={removeCategory.isPending}
+            onPress={onDelete}
+          />
 
           <FormSection title="Subcategories">
             {subcategories.isLoading ? (

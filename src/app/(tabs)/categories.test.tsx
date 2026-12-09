@@ -80,6 +80,16 @@ describe('CategoriesScreen', () => {
     expect(tileBackground(view, 'category-icon-3')).toBe('#F2EDE6');
   });
 
+  it('fcat15_marks_archived_categories', async () => {
+    mockedUseCategories.mockReturnValue(
+      list({ data: [{ ...outcome, archivedAt: '2026-12-08T10:15:30Z' }] }),
+    );
+
+    const view = await render(<CategoriesScreen />);
+
+    expect(view.getByText('Archived · Meals')).toBeTruthy();
+  });
+
   it('fcat01_renders_categories', async () => {
     mockedUseCategories.mockReturnValue(list());
 
