@@ -31,6 +31,9 @@ type SubcategoryFormProps = {
   error?: string;
   onDelete?: () => void;
   deleting?: boolean;
+  onArchive?: () => void;
+  archiving?: boolean;
+  archiveLabel?: string;
   onSubmit: (values: SubcategoryFormValues) => void;
 };
 
@@ -43,6 +46,9 @@ export function SubcategoryForm({
   error,
   onDelete,
   deleting = false,
+  onArchive,
+  archiving = false,
+  archiveLabel = 'Archive subcategory',
   onSubmit,
 }: SubcategoryFormProps) {
   const colors = useColors();
@@ -138,6 +144,14 @@ export function SubcategoryForm({
 
       <View style={styles.actions}>
         <Button title={submitLabel} size="lg" loading={submitting} onPress={submit} />
+        {onArchive != null ? (
+          <Button
+            title={archiveLabel}
+            variant="secondary"
+            loading={archiving}
+            onPress={onArchive}
+          />
+        ) : null}
         {onDelete != null ? (
           <Button
             title="Delete subcategory"

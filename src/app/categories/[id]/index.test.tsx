@@ -2,6 +2,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 
 import { ApiError } from '@/types';
 import {
+  useArchiveCategory,
   useCategory,
   useDeleteCategory,
   useSubcategories,
@@ -23,6 +24,7 @@ jest.mock('@/lib/categories', () => ({
   useCategory: jest.fn(),
   useSubcategories: jest.fn(),
   useDeleteCategory: jest.fn(),
+  useArchiveCategory: jest.fn(),
 }));
 
 jest.mock('@/lib/confirm', () => ({
@@ -32,6 +34,7 @@ jest.mock('@/lib/confirm', () => ({
 const mockedUseCategory = useCategory as jest.Mock;
 const mockedUseSubcategories = useSubcategories as jest.Mock;
 const mockedUseDeleteCategory = useDeleteCategory as jest.Mock;
+const mockedUseArchiveCategory = useArchiveCategory as jest.Mock;
 const mockedConfirm = confirmDestructive as jest.Mock;
 
 const category = {
@@ -72,6 +75,11 @@ beforeEach(() => {
     isPending: false,
     error: null,
   });
+  mockedUseArchiveCategory.mockReturnValue({
+    mutate: jest.fn(),
+    isPending: false,
+    error: null,
+  });
   mockedConfirm.mockImplementation(() => {});
 });
 
@@ -87,6 +95,37 @@ function tileBackground(
 }
 
 describe('CategoryDetailScreen', () => {
+  it('fcat15_archives_the_category', async () => {
+    const mutate = jest.fn();
+    mockedUseArchiveCategory.mockReturnValue({ mutate, isPending: false, error: null });
+
+    const view = await render(<CategoryDetailScreen />);
+
+    await fireEvent.press(view.getByRole('button', { name: 'Archive' }));
+
+    expect(mutate).toHaveBeenCalledWith({ id: '1', archived: true });
+  });
+
+  it('fcat15_restores_and_marks_an_archived_category', async () => {
+    const mutate = jest.fn();
+    mockedUseArchiveCategory.mockReturnValue({ mutate, isPending: false, error: null });
+    mockedUseCategory.mockReturnValue({
+      data: { ...category, archivedAt: '2026-12-08T10:15:30Z' },
+      isLoading: false,
+      isError: false,
+      error: null,
+      refetch: jest.fn(),
+    });
+
+    const view = await render(<CategoryDetailScreen />);
+
+    expect(view.getByText(/Archived — not available for new movements/)).toBeTruthy();
+
+    await fireEvent.press(view.getByRole('button', { name: 'Restore' }));
+
+    expect(mutate).toHaveBeenCalledWith({ id: '1', archived: false });
+  });
+
   it('fcat12_renders_the_category_icon_with_its_color', async () => {
     const view = await render(<CategoryDetailScreen />);
 

@@ -29,6 +29,14 @@ export function deleteCategory(id: string): Promise<void> {
   return api.delete<void>(`/api/categories/${id}`);
 }
 
+export function archiveCategory(id: string): Promise<Category> {
+  return api.post<Category>(`/api/categories/${id}/archive`);
+}
+
+export function unarchiveCategory(id: string): Promise<Category> {
+  return api.post<Category>(`/api/categories/${id}/unarchive`);
+}
+
 export function listSubcategories(categoryId: string): Promise<Subcategory[]> {
   return api.get<Subcategory[]>(`/api/categories/${categoryId}/subcategories`);
 }
@@ -53,4 +61,22 @@ export function editSubcategory(
 
 export function deleteSubcategory(categoryId: string, subcategoryId: string): Promise<void> {
   return api.delete<void>(`/api/categories/${categoryId}/subcategories/${subcategoryId}`);
+}
+
+export function archiveSubcategory(
+  categoryId: string,
+  subcategoryId: string,
+): Promise<Subcategory> {
+  return api.post<Subcategory>(
+    `/api/categories/${categoryId}/subcategories/${subcategoryId}/archive`,
+  );
+}
+
+export function unarchiveSubcategory(
+  categoryId: string,
+  subcategoryId: string,
+): Promise<Subcategory> {
+  return api.post<Subcategory>(
+    `/api/categories/${categoryId}/subcategories/${subcategoryId}/unarchive`,
+  );
 }

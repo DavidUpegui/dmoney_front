@@ -2,6 +2,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 
 import { ApiError } from '@/types';
 import {
+  useArchiveSubcategory,
   useCategory,
   useDeleteSubcategory,
   useEditSubcategory,
@@ -24,6 +25,7 @@ jest.mock('@/lib/categories', () => ({
   useSubcategories: jest.fn(),
   useEditSubcategory: jest.fn(),
   useDeleteSubcategory: jest.fn(),
+  useArchiveSubcategory: jest.fn(),
 }));
 
 jest.mock('@/lib/confirm', () => ({
@@ -34,6 +36,7 @@ const mockedUseCategory = useCategory as jest.Mock;
 const mockedUseSubcategories = useSubcategories as jest.Mock;
 const mockedUseEditSubcategory = useEditSubcategory as jest.Mock;
 const mockedUseDeleteSubcategory = useDeleteSubcategory as jest.Mock;
+const mockedUseArchiveSubcategory = useArchiveSubcategory as jest.Mock;
 const mockedConfirm = confirmDestructive as jest.Mock;
 
 const category = {
@@ -79,10 +82,30 @@ beforeEach(() => {
     isPending: false,
     error: null,
   });
+  mockedUseArchiveSubcategory.mockReturnValue({
+    mutate: jest.fn(),
+    isPending: false,
+    error: null,
+  });
   mockedConfirm.mockImplementation(() => {});
 });
 
 describe('EditSubcategoryScreen', () => {
+  it('fcat15_archives_the_subcategory', async () => {
+    const mutate = jest.fn();
+    mockedUseArchiveSubcategory.mockReturnValue({ mutate, isPending: false, error: null });
+
+    const view = await render(<EditSubcategoryScreen />);
+
+    await fireEvent.press(view.getByRole('button', { name: 'Archive subcategory' }));
+
+    expect(mutate).toHaveBeenCalledWith({
+      categoryId: '1',
+      subcategoryId: 's1',
+      archived: true,
+    });
+  });
+
   it('fcat08_prefills_values', async () => {
     const view = await render(<EditSubcategoryScreen />);
 

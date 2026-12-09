@@ -7,7 +7,9 @@ import { IconButton } from '@/components/icon-button';
 import { Screen } from '@/components/screen';
 import { Spinner } from '@/components/spinner';
 import { SubcategoryForm } from '@/components/subcategory-form';
+import { ThemedText } from '@/components/themed-text';
 import {
+  useArchiveSubcategory,
   useCategory,
   useDeleteSubcategory,
   useEditSubcategory,
@@ -24,6 +26,7 @@ export default function EditSubcategoryScreen() {
   const subcategories = useSubcategories(id);
   const editSubcategory = useEditSubcategory();
   const deleteSubcategory = useDeleteSubcategory();
+  const archiveSubcategory = useArchiveSubcategory();
 
   const subcategory = (subcategories.data ?? []).find(
     (item) => item.subcategoryId === subcategoryId,
@@ -73,7 +76,14 @@ export default function EditSubcategoryScreen() {
               onRetry={() => void subcategories.refetch()}
             />
           ) : (
-            <SubcategoryForm
+            <View style={styles.form}>
+              {subcategory.archivedAt != null ? (
+                <ThemedText variant="caption" tone="secondary">
+                  Archived — not available for new movements. Existing movements keep it in
+                  their history.
+                </ThemedText>
+              ) : null}
+              <SubcategoryForm
               defaultValues={{
                 name: subcategory.subcategoryName,
                 description: subcategory.subcategoryDescription,
@@ -95,6 +105,15 @@ export default function EditSubcategoryScreen() {
               }
               onDelete={onDelete}
               deleting={deleteSubcategory.isPending}
+              onArchive={() =>
+                archiveSubcategory.mutate({
+                  categoryId: id,
+                  subcategoryId,
+                  archived: subcategory.archivedAt == null,
+                })
+              }
+              archiving={archiveSubcategory.isPending}
+              archiveLabel={subcategory.archivedAt == null ? 'Archive subcategory' : 'Restore subcategory'}
               onSubmit={(values) =>
                 editSubcategory.mutate(
                   {
@@ -110,6 +129,7 @@ export default function EditSubcategoryScreen() {
                 )
               }
             />
+            </View>
           )}
         </View>
       </Screen>
@@ -120,5 +140,8 @@ export default function EditSubcategoryScreen() {
 const styles = StyleSheet.create({
   container: {
     paddingVertical: spacing.lg,
+  },
+  form: {
+    gap: spacing.sm,
   },
 });

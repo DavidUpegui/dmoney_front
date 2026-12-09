@@ -91,6 +91,72 @@ async function fillForm(view: Awaited<ReturnType<typeof render>>, amount = '42,5
 }
 
 describe('NewMovementScreen', () => {
+  it('fcat15_excludes_archived_categories_and_subcategories', async () => {
+    mockedUseCategories.mockReturnValue({
+      data: [
+        {
+          id: 'c1',
+          name: 'Food',
+          description: '',
+          type: 'OUTCOME',
+          icon: 'utensils',
+          color: 'amber',
+          archivedAt: null,
+        },
+        {
+          id: 'c2',
+          name: 'Old food',
+          description: '',
+          type: 'OUTCOME',
+          icon: 'utensils',
+          color: 'amber',
+          archivedAt: '2026-12-08T10:15:30Z',
+        },
+      ],
+      isLoading: false,
+      isError: false,
+      error: null,
+      refetch: jest.fn(),
+    });
+    mockedUseSubcategories.mockReturnValue({
+      data: [
+        {
+          categoryId: 'c1',
+          subcategoryId: 's1',
+          subcategoryName: 'Groceries',
+          subcategoryDescription: '',
+          icon: null,
+          color: null,
+          archivedAt: null,
+        },
+        {
+          categoryId: 'c1',
+          subcategoryId: 's2',
+          subcategoryName: 'Old groceries',
+          subcategoryDescription: '',
+          icon: null,
+          color: null,
+          archivedAt: '2026-12-08T10:15:30Z',
+        },
+      ],
+      isLoading: false,
+      isError: false,
+      error: null,
+      refetch: jest.fn(),
+    });
+
+    const view = await render(<NewMovementScreen />);
+
+    await fireEvent.press(view.getByLabelText('Category'));
+    expect(view.getByLabelText('Food')).toBeTruthy();
+    expect(view.queryByLabelText('Old food')).toBeNull();
+
+    await fireEvent.press(view.getByLabelText('Food'));
+    await fireEvent.press(view.getByLabelText('Subcategory'));
+    expect(view.getByLabelText('Groceries')).toBeTruthy();
+    expect(view.queryByLabelText('Old groceries')).toBeNull();
+  });
+
   it('fmov05_submits_a_movement', async () => {
     const mutate = jest.fn(
       (_values: unknown, options?: { onSuccess?: () => void }) => options?.onSuccess?.(),

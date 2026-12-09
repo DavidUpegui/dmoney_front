@@ -67,3 +67,10 @@
 ## FCAT14 — Render the effective subcategory appearance
 - [x] Subcategory rows inherit the category's icon and color (`app`)
 - [x] **Validado** — `fcat14_*` (3 tests)
+
+## FCAT15 — Archive and restore categories and subcategories
+- [x] `archivedAt` on the local model and API client (`types`, `lib`)
+- [x] Archive/restore actions on the category detail and subcategory edit screens (`app`)
+- [x] Archived marker in the category list and history (`app`)
+- [x] Movement form excludes archived categories and subcategories (`components`)
+- [x] **Validado** — `fcat15_*` (5 tests)

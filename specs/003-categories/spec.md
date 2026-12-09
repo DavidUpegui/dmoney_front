@@ -52,6 +52,9 @@ subcategories. Everything is scoped to the authenticated user.
   palette color, or explicitly inherit the category's, both optional.
 - **FCAT14** — Subcategory rows render their effective icon and color,
   inheriting the category's value for whichever field is unset.
+- **FCAT15** — A category or subcategory can be archived and restored; archived
+  items are excluded from new movements, stay visible with an archived marker,
+  and keep resolving in movement history.
 
 `FSYS01` covers the four states and `FSYS03` the server message; they are not
 duplicated here.
@@ -80,10 +83,14 @@ duplicated here.
 | `GET` | `/api/categories/{id}` | FCAT06 | `useCategory` | `['categories', id]` |
 | `PATCH` | `/api/categories/{id}` | FCAT04 | `useEditCategory` | invalidates `['categories']`, `['categories', id]` |
 | `DELETE` | `/api/categories/{id}` | FCAT05 | `useDeleteCategory` | removes detail, invalidates list |
+| `POST` | `/api/categories/{id}/archive` | FCAT15 | `useArchiveCategory` | invalidates list and detail |
+| `POST` | `/api/categories/{id}/unarchive` | FCAT15 | `useArchiveCategory` | invalidates list and detail |
 | `GET` | `/api/categories/{id}/subcategories` | FCAT06 | `useSubcategories` | `['categories', id, 'subcategories']` |
 | `POST` | `/api/categories/{id}/subcategories` | FCAT07 | `useCreateSubcategory` | invalidates subcategories |
 | `PATCH` | `/api/categories/{id}/subcategories/{subcategoryId}` | FCAT08 | `useEditSubcategory` | invalidates subcategories |
 | `DELETE` | `/api/categories/{id}/subcategories/{subcategoryId}` | FCAT09 | `useDeleteSubcategory` | invalidates subcategories |
+| `POST` | `/api/categories/{id}/subcategories/{subcategoryId}/archive` | FCAT15 | `useArchiveSubcategory` | invalidates subcategories |
+| `POST` | `/api/categories/{id}/subcategories/{subcategoryId}/unarchive` | FCAT15 | `useArchiveSubcategory` | invalidates subcategories |
 
 ### Status → UI
 
@@ -106,6 +113,7 @@ type Category = {
   type: CategoryType;
   icon: string | null;
   color: string | null;
+  archivedAt: string | null;
 };
 type Subcategory = {
   categoryId: string;
@@ -114,6 +122,7 @@ type Subcategory = {
   subcategoryDescription: string;
   icon: string | null;
   color: string | null;
+  archivedAt: string | null;
 };
 ```
 

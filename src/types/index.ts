@@ -47,6 +47,7 @@ export type Category = {
   type: CategoryType;
   icon: string | null;
   color: string | null;
+  archivedAt?: string | null;
 };
 
 export type Subcategory = {
@@ -56,6 +57,7 @@ export type Subcategory = {
   subcategoryDescription: string;
   icon: string | null;
   color: string | null;
+  archivedAt?: string | null;
 };
 
 export type CreateCategoryRequest = {

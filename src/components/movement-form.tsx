@@ -91,7 +91,9 @@ export function MovementForm({
   const subcategories = useSubcategories(categoryId);
 
   const filteredCategories = (categories.data ?? []).filter(
-    (category) => type === 'TRANSFER' || category.type === type,
+    (category) =>
+      (type === 'TRANSFER' || category.type === type) &&
+      (category.archivedAt == null || category.id === defaultValues?.categoryId),
   );
   const selectedCategory = filteredCategories.find((category) => category.id === categoryId);
 
@@ -103,13 +105,19 @@ export function MovementForm({
     color: category.color,
   }));
 
-  const subcategoryOptions = (subcategories.data ?? []).map((subcategory) => ({
-    value: subcategory.subcategoryId,
-    label: subcategory.subcategoryName,
-    description: subcategory.subcategoryDescription,
-    icon: subcategory.icon ?? selectedCategory?.icon,
-    color: subcategory.color ?? selectedCategory?.color,
-  }));
+  const subcategoryOptions = (subcategories.data ?? [])
+    .filter(
+      (subcategory) =>
+        subcategory.archivedAt == null ||
+        subcategory.subcategoryId === defaultValues?.subcategoryId,
+    )
+    .map((subcategory) => ({
+      value: subcategory.subcategoryId,
+      label: subcategory.subcategoryName,
+      description: subcategory.subcategoryDescription,
+      icon: subcategory.icon ?? selectedCategory?.icon,
+      color: subcategory.color ?? selectedCategory?.color,
+    }));
 
   const tagOptions = (tags.data ?? []).map((tag) => ({ value: tag.id, label: tag.name }));
 
