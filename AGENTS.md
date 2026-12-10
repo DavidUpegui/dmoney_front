@@ -10,7 +10,7 @@
 - **Language**: TypeScript
 - **State management**: TanStack React Query (server state) + React context (auth)
 - **Navigation**: Expo Router (NativeTabs on native, JS tabs on web)
-- **Storage**: `expo-secure-store` (JWT)
+- **Storage**: `expo-secure-store` (JWT), with a `localStorage` fallback on web
 
 ## Repository
 

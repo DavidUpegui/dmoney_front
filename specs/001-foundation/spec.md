@@ -19,9 +19,11 @@ four-tab navigation. This capability has no user-facing flow of its own.
 
 ## Requirements
 
-- **FFOUND01** — The JWT is persisted only through `expo-secure-store`, behind a
-  `tokenStore` with `get`, `set` and `clear`; a storage failure behaves as
-  logged out.
+- **FFOUND01** — The JWT is persisted behind a `tokenStore` with `get`, `set`
+  and `clear`: `expo-secure-store` on iOS/Android and `localStorage` on web,
+  where the secure-store module does not exist. A read failure behaves as
+  logged out; a blocked write keeps the session usable for the current page
+  without persisting it.
 - **FFOUND02** — The API client sends JSON to the configured base URL, attaches
   `Authorization: Bearer <token>` when a token exists, maps every non-2xx to a
   typed `ApiError`, maps network failures to the same shape, and returns
