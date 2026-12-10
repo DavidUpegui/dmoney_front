@@ -72,6 +72,22 @@ src/
 - **Styling**: tokens from `@/theme` only — no hardcoded colors/spacing/font sizes in screens
 - **Data screens** implement four states: loading, error, empty, content
 
+## Looking at the UI
+
+When a change is visual, render the screen you are working on in a phone-sized
+Chromium (390×844) and look at it before saying it works: typecheck and RNTL
+cannot see spacing, overflow, contrast, truncation, or a state that renders
+empty. `playwright` is a dev dependency; a fresh machine needs
+`npx playwright install chromium` once, since the browser does not ship with
+the package.
+
+Do it ad hoc, for that screen: mock whatever data it needs in a throwaway
+script, keep nothing in the repo, and delete the screenshots once you have read
+them. No fixtures, no baselines, no per-screen commands.
+
+It renders the web target, so it proves layout, typography, colour and states —
+not native sheets, gestures, safe areas or the native tab bar icons.
+
 ## Notes
 
 - The back-end is a separate repository/concern. The shared HTTP contract lives
