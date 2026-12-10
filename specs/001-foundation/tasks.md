@@ -3,7 +3,8 @@
 ## FFOUND01 — Secure token storage
 - [x] `tokenStore` over `expo-secure-store` (`lib`)
 - [x] Storage failure behaves as logged out (`lib`)
-- [x] **Validado** — `ffound01_*` (4 tests)
+- [x] `localStorage` fallback on web; blocked writes keep the session (`lib`)
+- [x] **Validado** — `ffound01_*` (6 tests)
 
 ## FFOUND02 — Typed API client
 - [x] JSON + base URL + Bearer header (`lib`)
